@@ -1,0 +1,13 @@
+services:
+  prod-server:
+    container_name: ai_server
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile.server
+    volumes:
+      - .:/app
+    restart: always
+    working_dir: /app/server
+    ports:
+      - target: 8000
+        published: 8000
