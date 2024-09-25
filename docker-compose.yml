@@ -1,9 +1,9 @@
 services:
   prod-server:
-    container_name: ai_server
+    container_name: ai_webserver
     build:
       context: .
-      dockerfile: ./server/Dockerfile.server
+      dockerfile: ./webserver/Dockerfile
     volumes:
       - .:/app
     restart: always

@@ -1,24 +1,87 @@
+# external services
+# * ai-webserver: 6200
+# * ai-webui: 3000, 24678
+# * ai-taskserver-api:6199
+# * flow: 5555
+# * redis_insight: 5380
+# * mlflow: 5673
+# * mongo-express: 5675
+
+# internal services
+# * redis: 5379
+# * rabbitmq: 5672, 15672
+# * mongodb: 27017
+
 services:
-  dev-server:
-    container_name: dev_server
+  ai-taskserver-0:
+    container_name: ai_taskserver_0
+    image: dev-taskserver-api
+    environment:
+      # use by taskserver
+      - AI_GPU_INDEX=0
+      - CELERY_BOKER=${CELERY_BOKER}
+      - CELERY_BACKEND=${CELERY_BACKEND}
+
+      # use by modols
+      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
+      - MONGODB_HOST=${MONGODB_HOST}
+      - MLFLOW_HOST=${MLFLOW_HOST}
+    volumes:
+      - ./taskserver:/app/taskserver
+    working_dir: /app/taskserver
+    command: bash -c "./run_task.sh"
+    depends_on:
+      - rabbitmq
+      - redis
+      - mongodb
+    networks:
+      - ai_task
+
+  ai-taskserver-api:
+    container_name: ai_taskserver_api
     build:
       context: .
-      dockerfile: ./server/Dockerfile.server
+      dockerfile: ./taskserver/Dockerfile
+    environment:
+      - CELERY_BOKER=${CELERY_BOKER}
+      - CELERY_BACKEND=${CELERY_BACKEND}
+    volumes:
+      - ./taskserver:/app/taskserver
+    working_dir: /app/taskserver
+    ports:
+      - "6199:8000"
+    command: bash -c "./run_api.sh"
+    depends_on:
+      - rabbitmq
+      - redis
+
+  ai-webserver:
+    container_name: ai_webserver
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile
+    environment:
+      - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
+      - MONGODB_HOST=${MONGODB_HOST}
     volumes:
       - .:/app
-    working_dir: /app/server
+    working_dir: /app/webserver
     ports:
-      - target: 8000
-        published: 8000
+      - "6200:8000"
+    depends_on:
+      - ai-taskserver-api
+      - mongodb
+    networks:
+      - ai_web
 
-  dev-client:
-    container_name: dev_client
+  ai-webui:
+    container_name: ai_webui
     build:
       context: .
-      dockerfile: ./client/Dockerfile.client.dev
+      dockerfile: ./webui/Dockerfile
     volumes:
-      - ./client:/app/client
-    working_dir: /app/client
+      - ./webui:/app/webui
+    working_dir: /app/webui
     command: bash -c "bun run dev -- --host 0.0.0.0 --port 3000"
     ports:
       - "3000:3000"
@@ -26,4 +89,93 @@ services:
       # See https://github.com/sveltejs/kit/issues/1468 and https://github.com/sveltejs/kit/issues/1134.
       - "24678:24678"
     depends_on:
-      - dev-server
+      - ai-webserver
+    networks:
+      - ai_web
+
+  flow:
+    container_name: flow
+    image: dev-taskserver-api
+    volumes:
+      - ./taskserver:/app/taskserver
+    environment:
+      - CELERY_BOKER=${CELERY_BOKER}
+      - CELERY_BACKEND=${CELERY_BACKEND}
+    working_dir: /app/taskserver
+    ports:
+      - "5555:5555"
+    command: bash -c "./run_flower.sh"
+    depends_on:
+      - rabbitmq
+      - redis
+
+  redis:
+    image: redis
+    container_name: redis
+    restart: always
+    ports:
+      - "5379:6379"
+    volumes:
+      - ${DATA_ROOT:.}/redis_data:/data
+
+  redis_insight:
+    image: redis/redisinsight
+    container_name: redis_insight
+    restart: always
+    ports:
+      - "5380:5540"
+
+  mlflow:
+    image: erictsai90/mlflow-server
+    restart: always
+    container_name: mlflow
+    ports:
+      - "5673:8080"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    restart: always
+    hostname: ver_rabbit
+    container_name: rabbitmq
+    configs:
+      - source: rabbit_config
+        target: /etc/rabbitmq/rabbitmq.conf
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASS}
+    ports:
+      - "27017:27017"
+    volumes:
+      - ${DATA_ROOT:.}/mongodb:/data/db
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express
+    restart: always
+    environment:
+      ME_CONFIG_MONGODB_URL: ${MONGODB_URL}
+      ME_CONFIG_BASICAUTH: true
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASS}
+    ports:
+      - "5675:8081"
+    depends_on:
+      - mongodb
+
+configs:
+  rabbit_config:
+    file: ./rabbitmq.conf
+
+networks:
+  ai_web:
+    driver: bridge
+  ai_task:
+    external: true

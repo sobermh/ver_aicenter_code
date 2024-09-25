@@ -1,0 +1,9 @@
+[submodule "webserver"]
+	path = webserver
+	url = http://git.3dbox.com/ai/aicenter.webserver.git
+[submodule "taskserver"]
+	path = taskserver
+	url = http://git.3dbox.com/ai/aicenter.taskserver.git
+[submodule "webui"]
+	path = webui
+	url = http://git.3dbox.com/ai/aicenter.webui.git
