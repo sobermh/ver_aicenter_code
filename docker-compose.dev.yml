@@ -34,7 +34,7 @@ services:
       # CELERY
       - C_FORCE_ROOT=true
     volumes:
-      - ./taskserver:/app/taskserver
+      - .:/app:ro
     working_dir: /app/taskserver
     command: bash -c "./run_task.sh"
     depends_on:
@@ -67,7 +67,7 @@ services:
       # CELERY
       - C_FORCE_ROOT=true
     volumes:
-      - ./taskserver:/app/taskserver
+      - .:/app:ro
     working_dir: /app/taskserver
     ports:
       - "6199:6199"
@@ -85,7 +85,7 @@ services:
       - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
       - MONGODB_URL=${MONGODB_URL}
     volumes:
-      - .:/app
+      - .:/app:ro
     working_dir: /app/webserver
     ports:
       - "6200:8000"
@@ -117,8 +117,9 @@ services:
   flow:
     container_name: flow
     image: aicenter-ai-taskserver-api
+    restart: always
     volumes:
-      - ./taskserver:/app/taskserver
+      - ./taskserver:/app/taskserver:ro
     environment:
       # use by taskserver
       - AI_GPU_INDEX=0
