@@ -17,6 +17,7 @@ services:
     container_name: ai_taskserver_0
     image: aicenter-ai-taskserver-api
     environment:
+      - ENV=${ENV}
       # use by taskserver
       - AI_GPU_INDEX=0
       - CELERY_BOKER=${CELERY_BOKER}
@@ -50,6 +51,8 @@ services:
       context: .
       dockerfile: ./taskserver/Dockerfile
     environment:
+      - ENV=${ENV}
+
       # use by taskserver
       - AI_GPU_INDEX=0
       - CELERY_BOKER=${CELERY_BOKER}
@@ -82,6 +85,7 @@ services:
       context: .
       dockerfile: ./webserver/Dockerfile
     environment:
+      - ENV=${ENV}
       - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
       - MONGODB_URL=${MONGODB_URL}
     volumes:
