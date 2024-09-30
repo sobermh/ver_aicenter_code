@@ -83,7 +83,7 @@ services:
     container_name: ai_webserver
     build:
       context: .
-      dockerfile: ./webserver/Dockerfile
+      dockerfile: ./webserver/Dockerfile.dev
     environment:
       - ENV=${ENV}
       - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
@@ -92,10 +92,12 @@ services:
       - .:/app:ro
     working_dir: /app/webserver
     ports:
-      - "6200:8000"
+      - "6200:6200"
+      - "6333:6333"
     depends_on:
       - ai-taskserver-api
       - mongodb
+    command: bash -c "./start_server_dev.sh"
     networks:
       - ai_web
 
