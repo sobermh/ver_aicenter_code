@@ -7,3 +7,6 @@
 [submodule "webui"]
 	path = webui
 	url = http://git.3dbox.com/ai/aicenter.webui.git
+[submodule "dockerbridge"]
+	path = dockerbridge
+	url = http://git.3dbox.com/ai/aicenter.dockerbridge.git
