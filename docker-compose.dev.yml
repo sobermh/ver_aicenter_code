@@ -15,6 +15,7 @@
 services:
   ai-taskserver-0:
     container_name: ai_taskserver_0
+    restart: always
     image: aicenter-ai-taskserver-api
     environment:
       - ENV=${ENV}
@@ -47,6 +48,7 @@ services:
 
   ai-taskserver-api:
     container_name: ai_taskserver_api
+    restart: always
     build:
       context: .
       dockerfile: ./taskserver/Dockerfile
@@ -81,6 +83,7 @@ services:
 
   ai-webserver:
     container_name: ai_webserver
+    restart: always
     build:
       context: .
       dockerfile: ./webserver/Dockerfile.dev
