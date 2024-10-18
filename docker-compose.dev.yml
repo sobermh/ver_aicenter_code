@@ -1,7 +1,8 @@
 # external services
-# * ai-webserver: 6200
+# * ai-webserver: 6200, 7200(debugpy)
 # * ai-webui: 3000, 24678
-# * ai-taskserver-api:6199
+# * ai-taskserver-api:6199, 7199(debugpy)
+# * ai-taskserver:7198(debugpy)
 # * flow: 5555
 # * redis_insight: 5380
 # * mlflow: 5673
@@ -73,7 +74,7 @@ services:
     image: ai-taskserver-dev:latest
     container_name: ai_taskserver_dev
     restart: always
-    environment:
+    environment: &env
       - ENV=${ENV}
       # use by taskserver
       - AI_GPU_INDEX=0
@@ -82,6 +83,7 @@ services:
 
       # use by modols
       - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
+      - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
       - MONGODB_URL=${MONGODB_URL}
       - MLFLOW_HOST=${MLFLOW_HOST}
 
@@ -99,6 +101,8 @@ services:
       - mongodb
     networks:
       - ai_task
+    ports:
+      - "7198:5678"
     command:
       [
         "bash",
@@ -110,29 +114,12 @@ services:
     image: ai-taskserver-dev:latest
     container_name: ai_taskserver_api_dev
     restart: always
-    environment:
-      - ENV=${ENV}
-
-      # use by taskserver
-      - AI_GPU_INDEX=0
-      - CELERY_BOKER=${CELERY_BOKER}
-      - CELERY_BACKEND=${CELERY_BACKEND}
-
-      # use by modols
-      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
-      - MONGODB_URL=${MONGODB_URL}
-      - MLFLOW_HOST=${MLFLOW_HOST}
-
-      # use by docker
-      - IMAGES_ROOT=${IMAGES_ROOT}
-      - DATA_ROOT=${DATA_ROOT}
-
-      # CELERY
-      - C_FORCE_ROOT=true
+    environment: *env
     volumes:
       - ./taskserver:/app/taskserver:slave
     ports:
       - "6199:6199"
+      - "7199:5678"
     depends_on:
       - rabbitmq
       - redis
@@ -147,16 +134,13 @@ services:
     image: ai-webserver-dev:latest
     container_name: ai_webserver_dev
     restart: always
-    environment:
-      - ENV=${ENV}
-      - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
-      - MONGODB_URL=${MONGODB_URL}
+    environment: *env
     volumes:
       - ./webserver:/app/webserver:slave
       - ./webui/build:/app/webui/build:ro
     ports:
       - "6200:6200"
-      - "6333:6333"
+      - "7200:5678"
     depends_on:
       mongodb:
         condition: service_healthy
@@ -175,20 +159,7 @@ services:
     restart: always
     volumes:
       - ./taskserver:/app/taskserver:slave
-    environment:
-      # use by taskserver
-      - AI_GPU_INDEX=0
-      - CELERY_BOKER=${CELERY_BOKER}
-      - CELERY_BACKEND=${CELERY_BACKEND}
-
-      # use by modols
-      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
-      - MONGODB_URL=${MONGODB_URL}
-      - MLFLOW_HOST=${MLFLOW_HOST}
-
-      # use by docker
-      - IMAGES_ROOT=${IMAGES_ROOT}
-      - DATA_ROOT=${DATA_ROOT}
+    environment: *env
     working_dir: /app/taskserver
     ports:
       - "5555:5555"
