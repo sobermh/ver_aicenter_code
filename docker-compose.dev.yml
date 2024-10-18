@@ -13,10 +13,66 @@
 # * mongodb: 27017
 
 services:
-  ai-taskserver-0:
-    container_name: ai_taskserver_0
+  ai-taskserver-base:
+    image: ai-taskserver-base:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile
+    profiles:
+      - base
+
+  ai-taskserver-dev-build:
+    image: ai-taskserver-dev:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile.dev
+    depends_on:
+      - ai-taskserver-base
+    profiles:
+      - dev
+
+  ai-taskserver:
+    image: ai-taskserver:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile.export
+    depends_on:
+      - ai-taskserver-base
+    profiles:
+      - export
+
+  ai-webserver-base:
+    image: ai-webserver-base:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile
+    profiles:
+      - base
+
+  ai-webserver-dev-build:
+    image: ai-webserver-dev:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile.dev
+    depends_on:
+      - ai-webserver-base
+    profiles:
+      - dev
+
+  ai-webserver:
+    image: ai-webserver:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile.export
+    depends_on:
+      - ai-webserver-base
+    profiles:
+      - export
+
+  ai-taskserver-dev:
+    image: ai-taskserver-dev:latest
+    container_name: ai_taskserver_dev
     restart: always
-    image: aicenter-ai-taskserver-api
     environment:
       - ENV=${ENV}
       # use by taskserver
@@ -36,22 +92,24 @@ services:
       # CELERY
       - C_FORCE_ROOT=true
     volumes:
-      - .:/app:ro
-    working_dir: /app/taskserver
-    command: bash -c "./run_task.sh"
+      - ./taskserver:/app/taskserver:slave
     depends_on:
       - rabbitmq
       - redis
       - mongodb
     networks:
       - ai_task
+    command:
+      [
+        "bash",
+        "-c",
+        'poetry run python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(poetry env info -p)/bin/celery" -A taskmanager.celery_tasks.celery worker --concurrency=1 --prefetch-multiplier=1 --pool=prefork -E',
+      ]
 
-  ai-taskserver-api:
-    container_name: ai_taskserver_api
+  ai-taskserver-api-dev:
+    image: ai-taskserver-dev:latest
+    container_name: ai_taskserver_api_dev
     restart: always
-    build:
-      context: .
-      dockerfile: ./taskserver/Dockerfile
     environment:
       - ENV=${ENV}
 
@@ -72,63 +130,51 @@ services:
       # CELERY
       - C_FORCE_ROOT=true
     volumes:
-      - .:/app:ro
-    working_dir: /app/taskserver
+      - ./taskserver:/app/taskserver:slave
     ports:
       - "6199:6199"
-    command: bash -c "./run_api.sh"
     depends_on:
       - rabbitmq
       - redis
+    command:
+      [
+        "bash",
+        "-c",
+        'poetry run python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(poetry env info -p)/bin/uvicorn" taskmanager.app:app --host 0.0.0.0 --port 6199 --reload',
+      ]
 
-  ai-webserver:
-    container_name: ai_webserver
+  ai-webserver-dev:
+    image: ai-webserver-dev:latest
+    container_name: ai_webserver_dev
     restart: always
-    build:
-      context: .
-      dockerfile: ./webserver/Dockerfile.dev
     environment:
       - ENV=${ENV}
       - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
       - MONGODB_URL=${MONGODB_URL}
     volumes:
-      - .:/app:ro
-    working_dir: /app/webserver
+      - ./webserver:/app/webserver:slave
+      - ./webui/build:/app/webui/build:ro
     ports:
       - "6200:6200"
       - "6333:6333"
     depends_on:
-      - ai-taskserver-api
-      - mongodb
-    command: bash -c "./start_server_dev.sh"
+      mongodb:
+        condition: service_healthy
     networks:
       - ai_web
-
-  # ai-webui:
-  #   container_name: ai_webui
-  #   build:
-  #     context: .
-  #     dockerfile: ./webui/Dockerfile
-  #   volumes:
-  #     - ./webui:/app/webui
-  #   working_dir: /app/webui
-  #   command: bash -c "bun run dev -- --host 0.0.0.0 --port 3000"
-  #   ports:
-  #     - "3000:3000"
-  #     # Configuring the ports "24678:24678" will prevent the browser from constantly reloading.
-  #     # See https://github.com/sveltejs/kit/issues/1468 and https://github.com/sveltejs/kit/issues/1134.
-  #     - "24678:24678"
-  #   depends_on:
-  #     - ai-webserver
-  #   networks:
-  #     - ai_web
+    command:
+      [
+        "bash",
+        "-c",
+        'poetry run python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(poetry env info -p)/bin/uvicorn" main:app --host=0.0.0.0 --port=6200 --reload',
+      ]
 
   flow:
     container_name: flow
-    image: aicenter-ai-taskserver-api
+    image: ai-taskserver-dev:latest
     restart: always
     volumes:
-      - ./taskserver:/app/taskserver:ro
+      - ./taskserver:/app/taskserver:slave
     environment:
       # use by taskserver
       - AI_GPU_INDEX=0
@@ -146,10 +192,17 @@ services:
     working_dir: /app/taskserver
     ports:
       - "5555:5555"
-    command: bash -c "./run_flower.sh"
     depends_on:
       - rabbitmq
       - redis
+    command:
+      [
+        "bash",
+        "-c",
+        'poetry run "$(poetry env info -p)/bin/celery" -A taskmanager.celery_tasks.celery flower',
+      ]
+
+  # third party ---
 
   redis:
     image: redis
@@ -190,6 +243,20 @@ services:
     image: mongo
     container_name: mongodb
     restart: always
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--eval",
+          '"db.runCommand("ping").ok"',
+          "localhost:27017/test",
+          "--quiet",
+        ]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 10s
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASS}
