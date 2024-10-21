@@ -137,6 +137,7 @@ services:
     environment: *env
     volumes:
       - ./webserver:/app/webserver:slave
+      - ./sslcert:/app/sslcert:ro
       - ./webui/build:/app/webui/build:ro
     ports:
       - "6200:6200"
@@ -150,7 +151,7 @@ services:
       [
         "bash",
         "-c",
-        'poetry run python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(poetry env info -p)/bin/uvicorn" main:app --host=0.0.0.0 --port=6200 --reload',
+        'poetry run python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(poetry env info -p)/bin/hypercorn" main:app --config ./config/hypercorn.dev.toml',
       ]
 
   flow:
