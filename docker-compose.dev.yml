@@ -138,7 +138,7 @@ services:
     volumes:
       - ./webserver:/app/webserver:slave
       - ./sslcert:/app/sslcert:ro
-      - ./webui/build:/app/webui/build:ro
+      - ./webui:/app/webui:ro
     ports:
       - "6200:6200"
       - "7200:5678"
