@@ -85,7 +85,7 @@ services:
       - AI_FILE_SERVER=${AI_FILE_SERVER}
       - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
       - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
-      - MONGODB_URL=mongodb://${MONGODB_USER}:${MONGODB_PASS}@${MONGODB_HOST}
+      - MONGODB_URL=mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
       - MLFLOW_HOST=${MLFLOW_HOST}
 
       # use by docker
@@ -243,7 +243,7 @@ services:
     container_name: mongo-express
     restart: always
     environment:
-      ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASS}@${MONGODB_HOST}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
       ME_CONFIG_BASICAUTH: true
       ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
       ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASS}
