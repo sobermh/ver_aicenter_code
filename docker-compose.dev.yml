@@ -252,6 +252,15 @@ services:
     depends_on:
       - mongodb
 
+  apt-cacher-ng:
+    restart: always
+    image: sameersbn/apt-cacher-ng:latest
+    init: true
+    ports:
+      - "3142:3142"
+    volumes:
+      - ${DATA_ROOT}/apt-cacher-ng:/var/cache/apt-cacher-ng
+
 configs:
   rabbit_config:
     file: ./rabbitmq.conf
