@@ -16,3 +16,6 @@
 [submodule "nodemanager"]
 	path = nodemanager
 	url = http://git.3dbox.com/ai/aicenter.nodemanager
+[submodule "taskui"]
+	path = taskui
+	url = http://git.3dbox.com/ai/aicenter.taskui
