@@ -10,3 +10,6 @@
 [submodule "dockerbridge"]
 	path = dockerbridge
 	url = http://git.3dbox.com/ai/aicenter.dockerbridge.git
+[submodule "dockerbridge_tmp"]
+	path = dockerbridge_tmp
+	url = http://git.3dbox.com/ai/aicenter.dockerbridge.tmp.git
