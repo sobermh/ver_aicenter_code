@@ -13,3 +13,6 @@
 [submodule "dockerbridge_tmp"]
 	path = dockerbridge_tmp
 	url = http://git.3dbox.com/ai/aicenter.dockerbridge.tmp.git
+[submodule "nodemanager"]
+	path = nodemanager
+	url = http://git.3dbox.com/ai/aicenter.nodemanager
