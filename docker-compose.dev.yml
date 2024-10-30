@@ -177,22 +177,6 @@ services:
 
   # third party ---
 
-  redis:
-    image: redis
-    container_name: redis
-    restart: always
-    ports:
-      - "5379:6379"
-    volumes:
-      - ${DATA_ROOT:-.}/redis_data:/data
-
-  redis_insight:
-    image: redis/redisinsight
-    container_name: redis_insight
-    restart: always
-    ports:
-      - "5380:5540"
-
   mlflow:
     image: erictsai90/mlflow-server
     restart: always
