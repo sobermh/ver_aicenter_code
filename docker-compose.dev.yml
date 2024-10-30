@@ -88,17 +88,12 @@ services:
       - MONGODB_URL=mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
       - MLFLOW_HOST=${MLFLOW_HOST}
 
-      # use by docker
-      - IMAGES_ROOT=${IMAGES_ROOT}
-      - DATA_ROOT=${DATA_ROOT}
-
       # CELERY
       - C_FORCE_ROOT=true
     volumes:
       - ./taskserver:/app/taskserver:slave
     depends_on:
       - rabbitmq
-      - redis
       - mongodb
     networks:
       - ai_task
@@ -123,7 +118,7 @@ services:
       - "7199:5678"
     depends_on:
       - rabbitmq
-      - redis
+      - mongodb
     command:
       [
         "bash",
@@ -167,7 +162,6 @@ services:
       - "5555:5555"
     depends_on:
       - rabbitmq
-      - redis
     command:
       [
         "bash",
@@ -220,7 +214,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ${DATA_ROOT:-.}/mongodb:/data/db
+      - ${AI_DOCKER__DATA_ROOT:-.}/mongodb:/data/db
 
   mongo-express:
     image: mongo-express
@@ -243,7 +237,7 @@ services:
     ports:
       - "3142:3142"
     volumes:
-      - ${DATA_ROOT}/apt-cacher-ng:/var/cache/apt-cacher-ng
+      - ${AI_DOCKER__DATA_ROOT}/apt-cacher-ng:/var/cache/apt-cacher-ng
 
 configs:
   rabbit_config:

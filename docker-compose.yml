@@ -80,9 +80,6 @@ services:
       - MONGODB_URL=${MONGODB_URL}
       - MLFLOW_HOST=${MLFLOW_HOST}
 
-      # use by docker
-      - IMAGES_ROOT=${IMAGES_ROOT}
-      - DATA_ROOT=${DATA_ROOT}
     ports:
       - "5555:5555"
     depends_on:
