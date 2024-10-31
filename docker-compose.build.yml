@@ -1,0 +1,52 @@
+services:
+  ai-taskserver-base:
+    image: ai-taskserver-base:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile
+
+  ai-taskserver-dev-build:
+    image: ai-taskserver-dev:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile.dev
+    depends_on:
+      - ai-taskserver-base
+    profiles:
+      - dev
+
+  ai-taskserver:
+    image: ai-taskserver:latest
+    build:
+      context: .
+      dockerfile: ./taskserver/Dockerfile.export
+    depends_on:
+      - ai-taskserver-base
+    profiles:
+      - export
+
+  ai-webserver-base:
+    image: ai-webserver-base:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile
+
+  ai-webserver-dev-build:
+    image: ai-webserver-dev:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile.dev
+    depends_on:
+      - ai-webserver-base
+    profiles:
+      - dev
+
+  ai-webserver:
+    image: ai-webserver:latest
+    build:
+      context: .
+      dockerfile: ./webserver/Dockerfile.export
+    depends_on:
+      - ai-webserver-base
+    profiles:
+      - export

@@ -14,133 +14,70 @@
 # * mongodb: 27017
 
 services:
-  ai-taskserver-base:
-    image: ai-taskserver-base:latest
-    build:
-      context: .
-      dockerfile: ./taskserver/Dockerfile
-    profiles:
-      - base
-
-  ai-taskserver-dev-build:
+  ai-taskserver-node-dev:
     image: ai-taskserver-dev:latest
-    build:
-      context: .
-      dockerfile: ./taskserver/Dockerfile.dev
-    depends_on:
-      - ai-taskserver-base
-    profiles:
-      - dev
-
-  ai-taskserver:
-    image: ai-taskserver:latest
-    build:
-      context: .
-      dockerfile: ./taskserver/Dockerfile.export
-    depends_on:
-      - ai-taskserver-base
-    profiles:
-      - export
-
-  ai-webserver-base:
-    image: ai-webserver-base:latest
-    build:
-      context: .
-      dockerfile: ./webserver/Dockerfile
-    profiles:
-      - base
-
-  ai-webserver-dev-build:
-    image: ai-webserver-dev:latest
-    build:
-      context: .
-      dockerfile: ./webserver/Dockerfile.dev
-    depends_on:
-      - ai-webserver-base
-    profiles:
-      - dev
-
-  ai-webserver:
-    image: ai-webserver:latest
-    build:
-      context: .
-      dockerfile: ./webserver/Dockerfile.export
-    depends_on:
-      - ai-webserver-base
-    profiles:
-      - export
-
-  ai-taskserver-dev:
-    image: ai-taskserver-dev:latest
-    container_name: ai_taskserver_dev
+    container_name: ai_taskserver_node_dev
     restart: always
-    environment: &env
-      - ENV=${ENV}
-      # use by taskserver
-      - AI_GPU_INDEX=0
-      - CELERY_BOKER=${CELERY_BOKER}
-      - CELERY_BACKEND=${CELERY_BACKEND}
-
-      # use by modols
-      - AI_FILE_SERVER=${AI_FILE_SERVER}
-      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
-      - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
-      - MONGODB_URL=mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
-      - MLFLOW_HOST=${MLFLOW_HOST}
-
-      # CELERY
-      - C_FORCE_ROOT=true
     volumes:
       - ./taskserver:/app/taskserver:slave
+    configs:
+      - source: env_config
+        target: /app/.env
     depends_on:
       - rabbitmq
       - mongodb
+      - ai-webserver-dev # file server
     networks:
-      - ai_task
+      - ai_node
     ports:
       - "7198:5678"
     command:
       [
         "bash",
         "-c",
-        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/celery" -A taskmanager.celery_tasks.celery worker --concurrency=1 --prefetch-multiplier=1 --pool=prefork -E',
+        "python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 node.py",
       ]
 
   ai-taskserver-api-dev:
     image: ai-taskserver-dev:latest
     container_name: ai_taskserver_api_dev
     restart: always
-    environment: *env
     volumes:
       - ./taskserver:/app/taskserver:slave
+    configs:
+      - source: env_config
+        target: /app/.env
     ports:
       - "6199:6199"
       - "7199:5678"
     depends_on:
       - rabbitmq
       - mongodb
+      - ai-webserver-dev # file server
     command:
       [
         "bash",
         "-c",
-        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" taskmanager.app:app --host 0.0.0.0 --port 6199 --reload',
+        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload',
       ]
 
   ai-webserver-dev:
     image: ai-webserver-dev:latest
     container_name: ai_webserver_dev
     restart: always
-    environment: *env
     volumes:
       - ./webserver:/app/webserver:slave
       - ./sslcert:/app/sslcert:ro
       - ./webui:/app/webui:ro
+    configs:
+      - source: env_config
+        target: /app/.env
     ports:
       - "6200:6200"
       - "7200:5678"
     depends_on:
-      mongodb:
-        condition: service_healthy
+      - rabbitmq
+      - mongodb
     networks:
       - ai_web
     command:
@@ -148,25 +85,6 @@ services:
         "bash",
         "-c",
         'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/hypercorn" main:app --config ./config/hypercorn.dev.toml',
-      ]
-
-  flow:
-    container_name: flow
-    image: ai-taskserver-dev:latest
-    restart: always
-    volumes:
-      - ./taskserver:/app/taskserver:slave
-    environment: *env
-    working_dir: /app/taskserver
-    ports:
-      - "5555:5555"
-    depends_on:
-      - rabbitmq
-    command:
-      [
-        "bash",
-        "-c",
-        'python "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/celery" -A taskmanager.celery_tasks.celery flower',
       ]
 
   # third party ---
@@ -214,7 +132,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ${AI_DOCKER__DATA_ROOT:-.}/mongodb:/data/db
+      - ${DOCKER__DATA_ROOT:-.}/mongodb:/data/db
 
   mongo-express:
     image: mongo-express
@@ -230,6 +148,7 @@ services:
     depends_on:
       - mongodb
 
+  # TODO: move out
   apt-cacher-ng:
     restart: always
     image: sameersbn/apt-cacher-ng:latest
@@ -237,14 +156,16 @@ services:
     ports:
       - "3142:3142"
     volumes:
-      - ${AI_DOCKER__DATA_ROOT}/apt-cacher-ng:/var/cache/apt-cacher-ng
+      - ${DOCKER__DATA_ROOT:-.}/apt-cacher-ng:/var/cache/apt-cacher-ng
 
 configs:
   rabbit_config:
     file: ./rabbitmq.conf
+  env_config:
+    file: ./.env
 
 networks:
   ai_web:
     driver: bridge
-  ai_task:
+  ai_node:
     external: true
