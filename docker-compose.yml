@@ -17,25 +17,15 @@ services:
     image: ai-taskserver:latest
     container_name: ai_taskserver_api
     restart: always
-    environment:
-      - ENV=${ENV}
+    environment: &env
+      - AI_ENV=${ENV}
 
-      # use by taskserver
-      - AI_GPU_INDEX=0
-      - CELERY_BOKER=${CELERY_BOKER}
-      - CELERY_BACKEND=${CELERY_BACKEND}
-
-      # use by modols
-      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
+      - FILE_SERVER_URL=${FILE_SERVER_URL}
+      - TASK_MANAGER_HOST=${TASK_MANAGER_HOST}
+      - RABBITMQ_URL=${RABBITMQ_URL}
       - MONGODB_URL=${MONGODB_URL}
       - MLFLOW_HOST=${MLFLOW_HOST}
 
-      # use by docker
-      - IMAGES_ROOT=${IMAGES_ROOT}
-      - DATA_ROOT=${DATA_ROOT}
-
-      # CELERY
-      - C_FORCE_ROOT=true
     ports:
       - "6199:6199"
     depends_on:
@@ -52,10 +42,7 @@ services:
     image: ai-webserver:latest
     container_name: ai_webserver
     restart: always
-    environment:
-      - ENV=${ENV}
-      - AI_TASKSERVER_API_HOST=${AI_TASKSERVER_API_HOST}
-      - MONGODB_URL=${MONGODB_URL}
+    environment: *env
     ports:
       - "6200:6200"
       - "6333:6333"
@@ -65,33 +52,6 @@ services:
     networks:
       - ai_web
 
-  flow:
-    container_name: flow
-    image: ai-taskserver:latest
-    restart: always
-    environment:
-      # use by taskserver
-      - AI_GPU_INDEX=0
-      - CELERY_BOKER=${CELERY_BOKER}
-      - CELERY_BACKEND=${CELERY_BACKEND}
-
-      # use by modols
-      - AI_WEBSERVER_HOST=${AI_WEBSERVER_HOST}
-      - MONGODB_URL=${MONGODB_URL}
-      - MLFLOW_HOST=${MLFLOW_HOST}
-
-    ports:
-      - "5555:5555"
-    depends_on:
-      - rabbitmq
-      - redis
-    command:
-      [
-        "bash",
-        "-c",
-        'poetry run "$(poetry env info -p)/bin/celery" -A taskmanager.celery_tasks.celery flower',
-      ]
-
   mlflow:
     image: erictsai90/mlflow-server
     restart: always
@@ -100,7 +60,7 @@ services:
       - "5673:8080"
 
   rabbitmq:
-    image: rabbitmq:3-management
+    image: rabbitmq:4-management
     restart: always
     hostname: ver_rabbit
     container_name: rabbitmq

@@ -69,6 +69,7 @@ services:
       - ./webserver:/app/webserver:slave
       - ./sslcert:/app/sslcert:ro
       - ./webui:/app/webui:ro
+      - ${DOCKER__DATA_ROOT:-.}/fileserver:/tmp/aicenter
     configs:
       - source: env_config
         target: /app/.env
@@ -97,7 +98,7 @@ services:
       - "5673:8080"
 
   rabbitmq:
-    image: rabbitmq:3-management
+    image: rabbitmq:4-management
     restart: always
     hostname: ver_rabbit
     container_name: rabbitmq
