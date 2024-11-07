@@ -35,7 +35,7 @@ services:
       [
         "bash",
         "-c",
-        "python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 node.py",
+        "python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 start_node.py",
       ]
 
   ai-taskserver-api-dev:
@@ -58,7 +58,7 @@ services:
       [
         "bash",
         "-c",
-        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload',
+        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload ',
       ]
 
   ai-webserver-dev:
