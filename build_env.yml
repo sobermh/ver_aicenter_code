@@ -1,0 +1,11 @@
+include:
+  - ../registry-mirror/docker-compose.yaml
+services:
+  apt-cacher-ng:
+    restart: always
+    image: sameersbn/apt-cacher-ng:latest
+    init: true
+    ports:
+      - "3142:3142"
+    volumes:
+      - ${DOCKER__DATA_ROOT:-.}/apt-cacher-ng:/var/cache/apt-cacher-ng
