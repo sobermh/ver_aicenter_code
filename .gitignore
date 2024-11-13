@@ -8,3 +8,11 @@ Thumbs.db
 # dev cache
 node_modules
 .svelte-kit
+
+# tmp dir
+/sessions/**/*
+!/sessions/__HOLDER__
+/fscaches/**/*
+!/fscaches/__HOLDER__
+/uploads/**/*
+!/uploads/__HOLDER__

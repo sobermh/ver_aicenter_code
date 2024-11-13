@@ -1,5 +1,5 @@
 include:
-  - ../registry-mirror/docker-compose.yaml
+  - ../../registry-mirror/docker-compose.yaml
 services:
   apt-cacher-ng:
     restart: always
