@@ -1,2 +1,9 @@
 node_modules
 npm-debug.log
+.logfire
+.pytest_cache
+.vscode
+__pycache__
+.git
+.env
+
