@@ -16,6 +16,8 @@ node_modules
 !/fscaches/__HOLDER__
 /uploads/**/*
 !/uploads/__HOLDER__
+/gradio/**/*
+!/gradio/__HOLDER__
 
 # for test
 filemapper
