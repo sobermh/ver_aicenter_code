@@ -22,6 +22,7 @@ services:
       - ./taskserver:/app/taskserver:slave
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
     configs:
       - source: env_config
         target: /app/.env
