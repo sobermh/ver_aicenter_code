@@ -82,8 +82,6 @@ services:
     depends_on:
       - rabbitmq
       - mongodb
-    networks:
-      - ai_web
     command:
       [
         "bash",
@@ -159,7 +157,5 @@ configs:
     file: ./.env
 
 networks:
-  ai_web:
-    driver: bridge
   ai_node:
     external: true

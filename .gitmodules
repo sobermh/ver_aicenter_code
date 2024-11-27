@@ -19,3 +19,6 @@
 [submodule "taskui"]
 	path = taskui
 	url = http://git.3dbox.com/ai/aicenter.taskui
+[submodule "portal_cliet"]
+	path = portal_cliet
+	url = http://git.3dbox.com/ai/aicenter.portal_client.git

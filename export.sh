@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo 'build web ui ...' &&
-  pushd && cd webui && bun run build && popd &&
+  pushd webui && bun run build && popd &&
   echo 'build docker ...' &&
   sudo docker compose -f docker-compose.build.yml \
     --profile export \

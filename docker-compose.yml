@@ -1,6 +1,5 @@
 # external services
 # * ai-webserver: 6200
-# * ai-webui: 3000, 24678
 # * ai-taskserver-api:6199
 # * flow: 5555
 # * redis_insight: 5380
@@ -17,40 +16,45 @@ services:
     image: ai-taskserver:latest
     container_name: ai_taskserver_api
     restart: always
-    environment: &env
-      - AI_ENV=${ENV}
-
-      - FILE_SERVER_URL=${FILE_SERVER_URL}
-      - TASK_MANAGER_HOST=${TASK_MANAGER_HOST}
-      - RABBITMQ_URL=${RABBITMQ_URL}
-      - MONGODB_URL=${MONGODB_URL}
-      - MLFLOW_HOST=${MLFLOW_HOST}
-
+    configs:
+      - source: env_config
+        target: /app/.env
     ports:
       - "6199:6199"
     depends_on:
       - rabbitmq
-      - redis
+      - mongodb
+      - ai-webserver # file server
     command:
       [
         "bash",
         "-c",
-        'poetry run "$(poetry env info -p)/bin/uvicorn" taskmanager.app:app --host 0.0.0.0 --port 6199',
+        '"$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199',
       ]
 
   ai-webserver:
     image: ai-webserver:latest
     container_name: ai_webserver
     restart: always
-    environment: *env
+    volumes:
+      - ./sslcert:/app/sslcert:ro
+      - ./uploads:/tmp/aicenter/uploads
+    configs:
+      - source: env_config
+        target: /app/.env
     ports:
       - "6200:6200"
-      - "6333:6333"
     depends_on:
-      mongodb:
-        condition: service_healthy
-    networks:
-      - ai_web
+      - rabbitmq
+      - mongodb
+    command:
+      [
+        "bash",
+        "-c",
+        '"$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/hypercorn" main:app --config ./config/hypercorn.dev.toml',
+      ]
+
+  # third party ---
 
   mlflow:
     image: erictsai90/mlflow-server
@@ -78,6 +82,7 @@ services:
     healthcheck:
       test:
         [
+          "CMD",
           "mongosh",
           "--eval",
           '"db.runCommand("ping").ok"',
@@ -94,14 +99,14 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ${DATA_ROOT:-.}/mongodb:/data/db
+      - ${DOCKER__DATA_ROOT:-.}/mongodb:/data/db
 
   mongo-express:
     image: mongo-express
     container_name: mongo-express
     restart: always
     environment:
-      ME_CONFIG_MONGODB_URL: ${MONGODB_URL}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
       ME_CONFIG_BASICAUTH: true
       ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
       ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASS}
@@ -113,9 +118,5 @@ services:
 configs:
   rabbit_config:
     file: ./rabbitmq.conf
-
-networks:
-  ai_web:
-    driver: bridge
-  ai_task:
-    external: true
+  env_config:
+    file: ./.env

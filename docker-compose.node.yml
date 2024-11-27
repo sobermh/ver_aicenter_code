@@ -1,0 +1,23 @@
+services:
+  ai-taskserver-node:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+configs:
+  env_config:
+    file: ./.env
+
+networks:
+  ai_node:
+    external: true
