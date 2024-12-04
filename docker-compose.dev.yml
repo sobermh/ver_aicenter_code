@@ -61,7 +61,7 @@ services:
       [
         "bash",
         "-c",
-        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude */node/*',
+        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude */node/* --reload-exclude */tests/*',
       ]
 
   ai-webserver-dev:

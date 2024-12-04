@@ -51,7 +51,7 @@ services:
       [
         "bash",
         "-c",
-        '"$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/hypercorn" main:app --config ./config/hypercorn.dev.toml',
+        '"$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/hypercorn" main:app --config ./config/hypercorn.toml',
       ]
 
   # third party ---
