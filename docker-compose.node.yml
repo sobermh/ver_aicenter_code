@@ -1,7 +1,7 @@
 services:
-  ai-taskserver-node:
+  ai-taskserver-node-0:
     image: ai-taskserver:latest
-    container_name: ai_taskserver_node
+    container_name: ai_taskserver_node_0
     restart: always
     volumes:
       - ./fscaches:/tmp/aicenter/fscaches
@@ -10,6 +10,127 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 0
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-1:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_1
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 1
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-2:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_2
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 2
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-3:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_3
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 3
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-4:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_4
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 4
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-5:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_5
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 5
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-6:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_6
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 6
+    networks:
+      - ai_node
+    command: ["bash", "-c", "python  -m node.main"]
+
+  ai-taskserver-node-7:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_7
+    restart: always
+    volumes:
+      - ./fscaches:/tmp/aicenter/fscaches
+      - ./sessions:/tmp/aicenter/sessions
+      - ./gradio:/tmp/gradio
+    configs:
+      - source: env_config
+        target: /app/.env
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 7
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
