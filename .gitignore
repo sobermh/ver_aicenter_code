@@ -22,3 +22,5 @@ node_modules
 # for test
 filemapper
 mongodb
+.env.master
+.env.node
