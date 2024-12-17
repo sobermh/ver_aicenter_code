@@ -18,8 +18,6 @@ services:
     image: ai-taskserver-dev:latest
     container_name: ai_taskserver_node_dev
     restart: always
-    environment:
-      ENV: development
     volumes:
       - ./taskserver:/app/taskserver:slave
       - ./fscaches:/tmp/aicenter/fscaches
@@ -47,8 +45,6 @@ services:
     image: ai-taskserver-dev:latest
     container_name: ai_taskserver_api_dev
     restart: always
-    environment:
-      ENV: development
     volumes:
       - ./taskserver:/app/taskserver:slave
     configs:
@@ -72,8 +68,6 @@ services:
     image: ai-webserver-dev:latest
     container_name: ai_webserver_dev
     restart: always
-    environment:
-      ENV: development
     volumes:
       - ./webserver:/app/webserver:slave
       - ./sslcert:/app/sslcert:ro
