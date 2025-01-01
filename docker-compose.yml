@@ -2,12 +2,10 @@
 # * ai-webserver: 6200
 # * ai-taskserver-api:6199
 # * flow: 5555
-# * redis_insight: 5380
 # * mlflow: 5673
 # * mongo-express: 5675
 
 # internal services
-# * redis: 5379
 # * rabbitmq: 5672, 15672
 # * mongodb: 27017
 
@@ -22,9 +20,19 @@ services:
     ports:
       - "6199:6199"
     depends_on:
-      - rabbitmq
-      - mongodb
-      - ai-webserver # file server
+      rabbitmq:
+        condition: service_healthy
+        restart: true
+      mongodb:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6199/api/healthcheck"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
     command:
       [
         "bash",
@@ -45,8 +53,23 @@ services:
     ports:
       - "6200:6200"
     depends_on:
-      - rabbitmq
-      - mongodb
+      rabbitmq:
+        condition: service_healthy
+        restart: true
+      mongodb:
+        condition: service_healthy
+        restart: true
+      ai-taskserver-api-dev:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test:
+        ["CMD", "curl", "-k", "-f", "https://localhost:6200/api/healthcheck"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
     command:
       [
         "bash",
@@ -74,6 +97,12 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
 
   mongodb:
     image: mongo

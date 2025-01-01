@@ -27,9 +27,14 @@ services:
       - source: env_config
         target: /app/.env
     depends_on:
-      - rabbitmq
-      - mongodb
-      - ai-webserver-dev # file server
+      rabbitmq:
+        condition: service_healthy
+        restart: true
+      mongodb:
+        condition: service_healthy
+        restart: true
+      ai-webserver-dev: # file server
+        condition: service_healthy
     networks:
       - ai_node
     ports:
@@ -54,9 +59,19 @@ services:
       - "6199:6199"
       - "7199:5678"
     depends_on:
-      - rabbitmq
-      - mongodb
-      - ai-webserver-dev # file server
+      rabbitmq:
+        condition: service_healthy
+        restart: true
+      mongodb:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6199/api/healthcheck"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
     command:
       [
         "bash",
@@ -80,8 +95,23 @@ services:
       - "6200:6200"
       - "7200:5678"
     depends_on:
-      - rabbitmq
-      - mongodb
+      rabbitmq:
+        condition: service_healthy
+        restart: true
+      mongodb:
+        condition: service_healthy
+        restart: true
+      ai-taskserver-api-dev:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test:
+        ["CMD", "curl", "-k", "-f", "https://localhost:6200/api/healthcheck"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
     command:
       [
         "bash",
@@ -109,6 +139,12 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
 
   mongodb:
     image: mongo
@@ -149,6 +185,25 @@ services:
       - "5675:8081"
     depends_on:
       - mongodb
+
+  rabbitmq_health_check:
+    image: appropriate/curl
+    container_name: rabbitmq_health_check
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://${RABBITMQ_HOST}/api/overview",
+          "-u",
+          "${RABBITMQ_USER}:${RABBITMQ_PASS}",
+        ]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
 
 configs:
   rabbit_config:

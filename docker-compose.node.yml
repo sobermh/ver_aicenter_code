@@ -15,6 +15,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-1:
     image: ai-taskserver:latest
@@ -32,6 +35,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-2:
     image: ai-taskserver:latest
@@ -49,6 +55,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-3:
     image: ai-taskserver:latest
@@ -66,6 +75,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-4:
     image: ai-taskserver:latest
@@ -83,6 +95,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-5:
     image: ai-taskserver:latest
@@ -100,6 +115,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-6:
     image: ai-taskserver:latest
@@ -117,6 +135,9 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
 
   ai-taskserver-node-7:
     image: ai-taskserver:latest
@@ -134,6 +155,27 @@ services:
     networks:
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
+    depends_on:
+      rabbitmq_health_check:
+        condition: service_healthy
+
+  rabbitmq_health_check:
+    image: appropriate/curl
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://${RABBITMQ_HOST}/api/overview",
+          "-u",
+          "${RABBITMQ_USER}:${RABBITMQ_PASS}",
+        ]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
 
 configs:
   env_config:
