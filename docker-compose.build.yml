@@ -50,3 +50,12 @@ services:
       - ai-webserver-base
     profiles:
       - export
+
+  rabbitmq_ver:
+    image: rabbitmq_ver:4-management
+    build:
+      context: .
+      dockerfile: ./builddepends/Dockerfile.rabbitmq
+    profiles:
+      - dev
+      - export

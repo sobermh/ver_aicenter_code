@@ -129,7 +129,7 @@ services:
       - "5673:8080"
 
   rabbitmq:
-    image: rabbitmq:4-management
+    image: rabbitmq_ver:4-management
     restart: always
     hostname: ver_rabbit
     container_name: rabbitmq
