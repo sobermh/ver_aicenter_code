@@ -36,6 +36,7 @@ services:
       ai-webserver-dev: # file server
         condition: service_healthy
     networks:
+      - default
       - ai_node
     ports:
       - "7198:5678"

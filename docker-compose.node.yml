@@ -13,6 +13,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 0
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -33,6 +34,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 1
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -53,6 +55,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 2
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -73,6 +76,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 3
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -93,6 +97,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 4
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -113,6 +118,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 5
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -133,6 +139,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 6
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
@@ -153,6 +160,7 @@ services:
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 7
     networks:
+      - default
       - ai_node
     command: ["bash", "-c", "python  -m node.main"]
     # depends_on:
