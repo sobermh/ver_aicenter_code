@@ -24,3 +24,4 @@ filemapper
 mongodb
 .env.master
 .env.node
+rabbitmq

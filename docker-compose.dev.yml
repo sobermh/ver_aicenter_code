@@ -134,6 +134,8 @@ services:
     restart: always
     hostname: ver_rabbit
     container_name: rabbitmq
+    volumes:
+      - ./rabbitmq:/var/lib/rabbitmq
     configs:
       - source: rabbit_config
         target: /etc/rabbitmq/rabbitmq.conf
