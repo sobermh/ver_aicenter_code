@@ -1,0 +1,28 @@
+services:
+  open-webui:
+    container_name: open-webui
+    image: ghcr.io/open-webui/open-webui:cuda
+    restart: always
+    ports:
+      - "3008:8080"
+    volumes:
+      - ./open-webui:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://10.30.14.102:11434
+      - HF_ENDPOINT=https://hf-mirror.com
+      # - ALL_PROXY="socks5://10.10.30.203:20173"
+      # - all_proxy="socks5://10.10.30.203:20173"
+      # - http_proxy="http://10.10.30.203:20172"
+      # - HTTP_PROXY="http://10.10.30.203:20172"
+      # - https_proxy="http://10.10.30.203:20172"
+      # - HTTPS_PROXY="http://10.10.30.203:20172"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "api.openai.com:127.0.0.1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
