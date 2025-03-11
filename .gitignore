@@ -25,3 +25,5 @@ mongodb
 .env.master
 .env.node
 rabbitmq
+builddepends/open-webui
+builddepends/cache.tar
