@@ -95,6 +95,7 @@ services:
       - source: rabbit_config
         target: /etc/rabbitmq/rabbitmq.conf
     ports:
+      - "5671:5671"
       - "5672:5672"
       - "15672:15672"
     healthcheck:

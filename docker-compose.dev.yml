@@ -141,8 +141,8 @@ services:
       - source: rabbit_config
         target: /etc/rabbitmq/rabbitmq.conf
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "6672:5672"
+      - "16672:15672"
     healthcheck:
       test: rabbitmq-diagnostics check_port_connectivity
       interval: 10s
@@ -169,6 +169,9 @@ services:
       retries: 5
       start_period: 30s
       timeout: 10s
+    configs:
+      - source: mongod_config
+        target: /etc/mongo/mongod.conf
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASS}
@@ -214,6 +217,8 @@ services:
 configs:
   rabbit_config:
     file: ./rabbitmq.conf
+  mongod_config:
+    file: ./mongod.conf
   env_config:
     file: ./.env
 
