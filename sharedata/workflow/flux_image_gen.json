@@ -1,0 +1,6162 @@
+{
+  "6": {
+    "inputs": {
+      "text": [
+        "293",
+        0
+      ],
+      "clip": [
+        "769",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "280",
+        3
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "10": {
+    "inputs": {
+      "vae_name": "flux_ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "11": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "12": {
+    "inputs": {
+      "unet_name": "flux1-dev.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "13": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "368",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "17",
+        0
+      ],
+      "latent_image": [
+        "280",
+        6
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "16": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "17": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": [
+        "305",
+        0
+      ],
+      "denoise": [
+        "306",
+        0
+      ],
+      "model": [
+        "30",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "25": {
+    "inputs": {
+      "noise_seed": [
+        "280",
+        8
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "27": {
+    "inputs": {
+      "width": [
+        "47",
+        0
+      ],
+      "height": [
+        "48",
+        0
+      ],
+      "batch_size": [
+        "357",
+        0
+      ]
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "30": {
+    "inputs": {
+      "max_shift": 1.15,
+      "base_shift": 0,
+      "width": [
+        "152",
+        2
+      ],
+      "height": [
+        "152",
+        1
+      ],
+      "model": [
+        "280",
+        1
+      ]
+    },
+    "class_type": "ModelSamplingFlux",
+    "_meta": {
+      "title": "ModelSamplingFlux"
+    }
+  },
+  "46": {
+    "inputs": {
+      "label": "prompt",
+      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "47": {
+    "inputs": {
+      "label": "width",
+      "value": 1024,
+      "default": 1024,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 8000,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "48": {
+    "inputs": {
+      "label": "height",
+      "value": 1024,
+      "default": 1024,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 8000,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "54": {
+    "inputs": {
+      "label": "images",
+      "output_dir": "",
+      "nullable": false,
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "ai: Image Output",
+    "_meta": {
+      "title": "Image Output"
+    }
+  },
+  "55": {
+    "inputs": {
+      "label": "steps",
+      "value": 28,
+      "default": 20,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 50,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "57": {
+    "inputs": {
+      "label": "cfg",
+      "value": 3.500000000000001,
+      "default": 3.5,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "59": {
+    "inputs": {
+      "label": "denoise",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "64": {
+    "inputs": {
+      "pixels": [
+        "69",
+        0
+      ],
+      "vae": [
+        "282",
+        3
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "68": {
+    "inputs": {
+      "label": "I2I",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "Bool Input"
+    }
+  },
+  "69": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": [
+        "47",
+        0
+      ],
+      "height": [
+        "48",
+        0
+      ],
+      "crop": "disabled",
+      "image": [
+        "282",
+        7
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Upscale Image"
+    }
+  },
+  "118": {
+    "inputs": {
+      "label": "batch_size",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 4,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "144": {
+    "inputs": {
+      "label": "I2I_use_imagesize",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "Bool Input"
+    }
+  },
+  "152": {
+    "inputs": {
+      "value": [
+        "280",
+        6
+      ]
+    },
+    "class_type": "ai: LatentInfo",
+    "_meta": {
+      "title": "Get Latent Info"
+    }
+  },
+  "153": {
+    "inputs": {
+      "label": "seed",
+      "value": 579,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "163": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": "",
+      "required": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "171": {
+    "inputs": {
+      "amount": [
+        "357",
+        0
+      ],
+      "samples": [
+        "64",
+        0
+      ]
+    },
+    "class_type": "RepeatLatentBatch",
+    "_meta": {
+      "title": "Repeat Latent Batch"
+    }
+  },
+  "172": {
+    "inputs": {
+      "unet_name": "flux1-fill-dev.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "173": {
+    "inputs": {
+      "model": [
+        "172",
+        0
+      ]
+    },
+    "class_type": "DifferentialDiffusion",
+    "_meta": {
+      "title": "Differential Diffusion"
+    }
+  },
+  "174": {
+    "inputs": {
+      "noise_mask": false,
+      "positive": [
+        "274",
+        4
+      ],
+      "negative": [
+        "274",
+        5
+      ],
+      "vae": [
+        "274",
+        3
+      ],
+      "pixels": [
+        "186",
+        0
+      ],
+      "mask": [
+        "186",
+        1
+      ]
+    },
+    "class_type": "InpaintModelConditioning",
+    "_meta": {
+      "title": "InpaintModelConditioning"
+    }
+  },
+  "179": {
+    "inputs": {
+      "text": [
+        "302",
+        0
+      ],
+      "clip": [
+        "769",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "181": {
+    "inputs": {
+      "label": "neg_prompt",
+      "value": "",
+      "default": "",
+      "required": false,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "186": {
+    "inputs": {
+      "left": [
+        "212",
+        0
+      ],
+      "top": [
+        "213",
+        0
+      ],
+      "right": [
+        "214",
+        0
+      ],
+      "bottom": [
+        "215",
+        0
+      ],
+      "feathering": [
+        "216",
+        0
+      ],
+      "image": [
+        "274",
+        7
+      ]
+    },
+    "class_type": "ImagePadForOutpaint",
+    "_meta": {
+      "title": "Pad Image for Outpainting"
+    }
+  },
+  "207": {
+    "inputs": {
+      "value": "gen",
+      "discriminator": true
+    },
+    "class_type": "ai: Input Root",
+    "_meta": {
+      "title": "Root"
+    }
+  },
+  "208": {
+    "inputs": {
+      "label": "gen",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "207",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "209": {
+    "inputs": {
+      "label": "fill",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "207",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "210": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": "",
+      "required": true,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "212": {
+    "inputs": {
+      "label": "left",
+      "value": 100,
+      "default": 0,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "213": {
+    "inputs": {
+      "label": "top",
+      "value": 50,
+      "default": 0,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "214": {
+    "inputs": {
+      "label": "right",
+      "value": 50,
+      "default": 0,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "215": {
+    "inputs": {
+      "label": "bottom",
+      "value": 100,
+      "default": 0,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "216": {
+    "inputs": {
+      "label": "feathering",
+      "value": 40,
+      "default": 40,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "217": {
+    "inputs": {
+      "label": "prompt",
+      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "default": "",
+      "required": false,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "264": {
+    "inputs": {
+      "select": [
+        "331",
+        0
+      ],
+      "input0": [
+        "841",
+        0
+      ],
+      "input1": [
+        "272",
+        0
+      ],
+      "input2": [
+        "342",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "266": {
+    "inputs": {
+      "model": [
+        "12",
+        0
+      ],
+      "vae": [
+        "10",
+        0
+      ],
+      "positive": [
+        "366",
+        0
+      ],
+      "negative": [
+        "179",
+        0
+      ],
+      "images": [
+        "964",
+        0
+      ],
+      "seed": [
+        "294",
+        0
+      ]
+    },
+    "class_type": "ai: Context",
+    "_meta": {
+      "title": "ShareCTX"
+    }
+  },
+  "269": {
+    "inputs": {
+      "base_ctx": [
+        "282",
+        0
+      ],
+      "latent": [
+        "448",
+        0
+      ]
+    },
+    "class_type": "ai: Context",
+    "_meta": {
+      "title": "GenCTX"
+    }
+  },
+  "272": {
+    "inputs": {
+      "base_ctx": [
+        "274",
+        0
+      ],
+      "model": [
+        "173",
+        0
+      ],
+      "positive": [
+        "174",
+        0
+      ],
+      "negative": [
+        "174",
+        1
+      ],
+      "latent": [
+        "174",
+        2
+      ]
+    },
+    "class_type": "ai: Context",
+    "_meta": {
+      "title": "FillCTX"
+    }
+  },
+  "274": {
+    "inputs": {
+      "base_ctx": [
+        "266",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "280": {
+    "inputs": {
+      "base_ctx": [
+        "264",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "282": {
+    "inputs": {
+      "base_ctx": [
+        "266",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "291": {
+    "inputs": {
+      "label": "seed",
+      "value": 579,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "293": {
+    "inputs": {
+      "any_0": [
+        "46",
+        0
+      ],
+      "any_1": [
+        "217",
+        0
+      ],
+      "any_2": [
+        "351",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "294": {
+    "inputs": {
+      "any_0": [
+        "153",
+        0
+      ],
+      "any_1": [
+        "291",
+        0
+      ],
+      "any_2": [
+        "353",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "299": {
+    "inputs": {
+      "any_0": [
+        "163",
+        0
+      ],
+      "any_1": [
+        "210",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "301": {
+    "inputs": {
+      "label": "neg_prompt",
+      "value": "",
+      "default": "",
+      "required": false,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "302": {
+    "inputs": {
+      "any_0": [
+        "181",
+        0
+      ],
+      "any_1": [
+        "301",
+        0
+      ],
+      "any_2": [
+        "352",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "303": {
+    "inputs": {
+      "label": "steps",
+      "value": 28,
+      "default": 20,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 50,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "304": {
+    "inputs": {
+      "label": "denoise",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "305": {
+    "inputs": {
+      "any_0": [
+        "55",
+        0
+      ],
+      "any_1": [
+        "303",
+        0
+      ],
+      "any_2": [
+        "355",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "306": {
+    "inputs": {
+      "any_0": [
+        "59",
+        0
+      ],
+      "any_1": [
+        "304",
+        0
+      ],
+      "any_2": [
+        "354",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "309": {
+    "inputs": {
+      "label": "cfg",
+      "value": 3.500000000000001,
+      "default": 3.5,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "310": {
+    "inputs": {
+      "any_0": [
+        "57",
+        0
+      ],
+      "any_1": [
+        "309",
+        0
+      ],
+      "any_2": [
+        "356",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "331": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "208",
+        0
+      ],
+      "group_1": [
+        "209",
+        0
+      ],
+      "group_2": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "341": {
+    "inputs": {
+      "base_ctx": [
+        "266",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "342": {
+    "inputs": {
+      "base_ctx": [
+        "341",
+        0
+      ],
+      "positive": [
+        "687",
+        1
+      ],
+      "latent": [
+        "698",
+        0
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "346": {
+    "inputs": {
+      "label": "redux",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "207",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "351": {
+    "inputs": {
+      "label": "prompt",
+      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "default": "",
+      "required": false,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "352": {
+    "inputs": {
+      "label": "neg_prompt",
+      "value": "",
+      "default": "",
+      "required": false,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "353": {
+    "inputs": {
+      "label": "seed",
+      "value": 579,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "354": {
+    "inputs": {
+      "label": "denoise",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "355": {
+    "inputs": {
+      "label": "steps",
+      "value": 28,
+      "default": 20,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 50,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "356": {
+    "inputs": {
+      "label": "cfg",
+      "value": 3.500000000000001,
+      "default": 3.5,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "357": {
+    "inputs": {
+      "any_0": [
+        "118",
+        0
+      ],
+      "any_1": [
+        "358",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "358": {
+    "inputs": {
+      "label": "batch_size",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 4,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "366": {
+    "inputs": {
+      "guidance": [
+        "310",
+        0
+      ],
+      "conditioning": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "368": {
+    "inputs": {
+      "model": [
+        "280",
+        1
+      ],
+      "conditioning": [
+        "280",
+        4
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "371": {
+    "inputs": {
+      "conditioning": [
+        "341",
+        4
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "439": {
+    "inputs": {
+      "base_ctx": [
+        "442",
+        0
+      ],
+      "positive": [
+        "712",
+        2
+      ],
+      "negative": [
+        "712",
+        3
+      ]
+    },
+    "class_type": "ai: Context",
+    "_meta": {
+      "title": "GenCTX"
+    }
+  },
+  "442": {
+    "inputs": {
+      "base_ctx": [
+        "269",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "448": {
+    "inputs": {
+      "cond": [
+        "68",
+        0
+      ],
+      "tt_value": [
+        "171",
+        0
+      ],
+      "ff_value": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "658": {
+    "inputs": {
+      "value1": [
+        "1108",
+        0
+      ],
+      "value2": [
+        "1110:4",
+        0
+      ],
+      "value3": [
+        "1111:4",
+        0
+      ],
+      "value4": [
+        "1112:4",
+        0
+      ]
+    },
+    "class_type": "ai: MakeListNode",
+    "_meta": {
+      "title": "Make List"
+    }
+  },
+  "660": {
+    "inputs": {
+      "list": [
+        "658",
+        0
+      ]
+    },
+    "class_type": "ai: ListToAccumulationNode",
+    "_meta": {
+      "title": "List to Accumulation"
+    }
+  },
+  "685": {
+    "inputs": {
+      "accumulation": [
+        "660",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetLengthNode",
+    "_meta": {
+      "title": "Accumulation Get Length"
+    }
+  },
+  "686": {
+    "inputs": {
+      "remaining": [
+        "685",
+        0
+      ],
+      "initial_value1": [
+        "660",
+        0
+      ],
+      "initial_value2": [
+        "371",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopOpen",
+    "_meta": {
+      "title": "For Loop Open"
+    }
+  },
+  "687": {
+    "inputs": {
+      "flow_control": [
+        "686",
+        0
+      ],
+      "initial_value1": [
+        "686",
+        2
+      ],
+      "initial_value2": [
+        "693",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopClose",
+    "_meta": {
+      "title": "For Loop Close"
+    }
+  },
+  "688": {
+    "inputs": {
+      "index": [
+        "700",
+        0
+      ],
+      "accumulation": [
+        "686",
+        2
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "689": {
+    "inputs": {
+      "clip_name": "sigclip_vision_patch14_384.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load CLIP Vision"
+    }
+  },
+  "690": {
+    "inputs": {
+      "style_model_name": "flux1-redux-dev.safetensors"
+    },
+    "class_type": "StyleModelLoader",
+    "_meta": {
+      "title": "Load Style Model"
+    }
+  },
+  "691": {
+    "inputs": {
+      "crop": "none",
+      "clip_vision": [
+        "689",
+        0
+      ],
+      "image": [
+        "692",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP Vision Encode"
+    }
+  },
+  "692": {
+    "inputs": {
+      "label": "image",
+      "object": [
+        "688",
+        0
+      ]
+    },
+    "class_type": "ai: GetImage",
+    "_meta": {
+      "title": "Get Image"
+    }
+  },
+  "693": {
+    "inputs": {
+      "strength": [
+        "694",
+        0
+      ],
+      "strength_type": "multiply",
+      "conditioning": [
+        "686",
+        3
+      ],
+      "style_model": [
+        "690",
+        0
+      ],
+      "clip_vision_output": [
+        "691",
+        0
+      ]
+    },
+    "class_type": "StyleModelApply",
+    "_meta": {
+      "title": "Apply Style Model"
+    }
+  },
+  "694": {
+    "inputs": {
+      "label": "strength",
+      "object": [
+        "688",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "695": {
+    "inputs": {
+      "index": 0,
+      "accumulation": [
+        "660",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "696": {
+    "inputs": {
+      "label": "image",
+      "object": [
+        "695",
+        0
+      ]
+    },
+    "class_type": "ai: GetImage",
+    "_meta": {
+      "title": "Get Image"
+    }
+  },
+  "697": {
+    "inputs": {
+      "value": [
+        "696",
+        0
+      ]
+    },
+    "class_type": "ai: ImageInfo",
+    "_meta": {
+      "title": "Get Image Info"
+    }
+  },
+  "698": {
+    "inputs": {
+      "width": [
+        "697",
+        2
+      ],
+      "height": [
+        "697",
+        1
+      ],
+      "batch_size": [
+        "357",
+        0
+      ]
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "700": {
+    "inputs": {
+      "a": [
+        "686",
+        1
+      ],
+      "b": 1,
+      "operation": "subtract"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "707": {
+    "inputs": {
+      "value1": [
+        "1099",
+        0
+      ],
+      "value2": [
+        "1101:7",
+        0
+      ],
+      "value3": [
+        "1102:7",
+        0
+      ],
+      "value4": [
+        "1103:7",
+        0
+      ]
+    },
+    "class_type": "ai: MakeListNode",
+    "_meta": {
+      "title": "Make List"
+    }
+  },
+  "711": {
+    "inputs": {
+      "remaining": [
+        "715",
+        0
+      ],
+      "initial_value1": [
+        "714",
+        0
+      ],
+      "initial_value2": [
+        "442",
+        3
+      ],
+      "initial_value3": [
+        "442",
+        4
+      ],
+      "initial_value4": [
+        "442",
+        5
+      ]
+    },
+    "class_type": "ai: ForLoopOpen",
+    "_meta": {
+      "title": "For Loop Open"
+    }
+  },
+  "712": {
+    "inputs": {
+      "flow_control": [
+        "711",
+        0
+      ],
+      "initial_value1": [
+        "711",
+        2
+      ],
+      "initial_value2": [
+        "711",
+        3
+      ],
+      "initial_value3": [
+        "718",
+        0
+      ],
+      "initial_value4": [
+        "718",
+        1
+      ]
+    },
+    "class_type": "ai: ForLoopClose",
+    "_meta": {
+      "title": "For Loop Close"
+    }
+  },
+  "714": {
+    "inputs": {
+      "list": [
+        "707",
+        0
+      ]
+    },
+    "class_type": "ai: ListToAccumulationNode",
+    "_meta": {
+      "title": "List to Accumulation"
+    }
+  },
+  "715": {
+    "inputs": {
+      "accumulation": [
+        "714",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetLengthNode",
+    "_meta": {
+      "title": "Accumulation Get Length"
+    }
+  },
+  "716": {
+    "inputs": {
+      "a": [
+        "711",
+        1
+      ],
+      "b": 1,
+      "operation": "subtract"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "717": {
+    "inputs": {
+      "index": [
+        "716",
+        0
+      ],
+      "accumulation": [
+        "711",
+        2
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "718": {
+    "inputs": {
+      "strength": [
+        "723",
+        0
+      ],
+      "start_percent": [
+        "724",
+        0
+      ],
+      "end_percent": [
+        "725",
+        0
+      ],
+      "positive": [
+        "711",
+        4
+      ],
+      "negative": [
+        "711",
+        5
+      ],
+      "control_net": [
+        "719",
+        0
+      ],
+      "image": [
+        "722",
+        0
+      ],
+      "vae": [
+        "711",
+        3
+      ]
+    },
+    "class_type": "ControlNetApplyAdvanced",
+    "_meta": {
+      "title": "Apply ControlNet"
+    }
+  },
+  "719": {
+    "inputs": {
+      "control_net_name": [
+        "721",
+        0
+      ]
+    },
+    "class_type": "ControlNetLoader",
+    "_meta": {
+      "title": "Load ControlNet Model"
+    }
+  },
+  "721": {
+    "inputs": {
+      "label": "nettype",
+      "object": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "ai: GetAny",
+    "_meta": {
+      "title": "Get Any"
+    }
+  },
+  "722": {
+    "inputs": {
+      "label": "image",
+      "object": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "ai: GetImage",
+    "_meta": {
+      "title": "Get Image"
+    }
+  },
+  "723": {
+    "inputs": {
+      "label": "strength",
+      "object": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "724": {
+    "inputs": {
+      "label": "start_percent",
+      "object": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "725": {
+    "inputs": {
+      "label": "end_percent",
+      "object": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "753": {
+    "inputs": {
+      "value1": [
+        "855:4",
+        0
+      ],
+      "value2": [
+        "856:4",
+        0
+      ],
+      "value3": [
+        "857:4",
+        0
+      ],
+      "value4": [
+        "858:4",
+        0
+      ]
+    },
+    "class_type": "ai: MakeListNode",
+    "_meta": {
+      "title": "Make List"
+    }
+  },
+  "757": {
+    "inputs": {
+      "list": [
+        "753",
+        0
+      ]
+    },
+    "class_type": "ai: ListToAccumulationNode",
+    "_meta": {
+      "title": "List to Accumulation"
+    }
+  },
+  "759": {
+    "inputs": {
+      "remaining": [
+        "762",
+        0
+      ],
+      "initial_value1": [
+        "757",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopOpen",
+    "_meta": {
+      "title": "For Loop Open"
+    }
+  },
+  "760": {
+    "inputs": {
+      "flow_control": [
+        "759",
+        0
+      ],
+      "initial_value1": [
+        "759",
+        2
+      ],
+      "initial_value2": [
+        "765",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopClose",
+    "_meta": {
+      "title": "For Loop Close"
+    }
+  },
+  "762": {
+    "inputs": {
+      "accumulation": [
+        "757",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetLengthNode",
+    "_meta": {
+      "title": "Accumulation Get Length"
+    }
+  },
+  "763": {
+    "inputs": {
+      "a": [
+        "759",
+        1
+      ],
+      "b": 1,
+      "operation": "subtract"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "764": {
+    "inputs": {
+      "index": [
+        "763",
+        0
+      ],
+      "accumulation": [
+        "759",
+        2
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "765": {
+    "inputs": {
+      "lora_name": [
+        "766",
+        0
+      ],
+      "strength_model": [
+        "767",
+        0
+      ],
+      "prev_hooks": [
+        "759",
+        3
+      ]
+    },
+    "class_type": "CreateHookLoraModelOnly",
+    "_meta": {
+      "title": "Create Hook LoRA (MO)"
+    }
+  },
+  "766": {
+    "inputs": {
+      "label": "nettype",
+      "object": [
+        "764",
+        0
+      ]
+    },
+    "class_type": "ai: GetAny",
+    "_meta": {
+      "title": "Get Any"
+    }
+  },
+  "767": {
+    "inputs": {
+      "label": "strength",
+      "object": [
+        "764",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "768": {
+    "inputs": {
+      "apply_to_conds": true,
+      "schedule_clip": false,
+      "clip": [
+        "11",
+        0
+      ],
+      "hooks": [
+        "760",
+        1
+      ]
+    },
+    "class_type": "SetClipHooks",
+    "_meta": {
+      "title": "Set CLIP Hooks"
+    }
+  },
+  "769": {
+    "inputs": {
+      "cond": [
+        "776",
+        0
+      ],
+      "tt_value": [
+        "768",
+        0
+      ],
+      "ff_value": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "776": {
+    "inputs": {
+      "operator": "and",
+      "bool_a": [
+        "996",
+        0
+      ],
+      "bool_b": [
+        "778",
+        0
+      ]
+    },
+    "class_type": "ai: LogicalOperators",
+    "_meta": {
+      "title": "Logical Operators"
+    }
+  },
+  "778": {
+    "inputs": {
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: GroupToBoolean",
+    "_meta": {
+      "title": "Group To Boolean"
+    }
+  },
+  "781": {
+    "inputs": {
+      "base_ctx": [
+        "896",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "788": {
+    "inputs": {
+      "base_ctx": [
+        "781",
+        0
+      ],
+      "model": [
+        "842",
+        2
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "789": {
+    "inputs": {
+      "weight": [
+        "846",
+        0
+      ],
+      "start_percent": [
+        "847",
+        0
+      ],
+      "end_percent": [
+        "848",
+        0
+      ],
+      "model": [
+        "838",
+        4
+      ],
+      "ipadapter_flux": [
+        "838",
+        3
+      ],
+      "image": [
+        "845",
+        0
+      ]
+    },
+    "class_type": "ApplyIPAdapterFlux",
+    "_meta": {
+      "title": "Apply IPAdapter Flux Model"
+    }
+  },
+  "791": {
+    "inputs": {
+      "cond": [
+        "999",
+        0
+      ],
+      "tt_value": [
+        "439",
+        0
+      ],
+      "ff_value": [
+        "442",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "796": {
+    "inputs": {
+      "ipadapter": "ip-adapter.bin",
+      "clip_vision": "./models/google/siglip-so400m-patch14-384",
+      "provider": "cuda"
+    },
+    "class_type": "ai: IPAdapterFluxLoaderFixed",
+    "_meta": {
+      "title": "IPAdapterFluxLoader Fixed"
+    }
+  },
+  "809": {
+    "inputs": {
+      "value1": [
+        "1087",
+        0
+      ],
+      "value2": [
+        "1089:6",
+        0
+      ],
+      "value3": [
+        "1090:6",
+        0
+      ],
+      "value4": [
+        "1091:6",
+        0
+      ]
+    },
+    "class_type": "ai: MakeListNode",
+    "_meta": {
+      "title": "Make List"
+    }
+  },
+  "810": {
+    "inputs": {
+      "list": [
+        "809",
+        0
+      ]
+    },
+    "class_type": "ai: ListToAccumulationNode",
+    "_meta": {
+      "title": "List to Accumulation"
+    }
+  },
+  "838": {
+    "inputs": {
+      "remaining": [
+        "840",
+        0
+      ],
+      "initial_value1": [
+        "810",
+        0
+      ],
+      "initial_value2": [
+        "796",
+        0
+      ],
+      "initial_value3": [
+        "781",
+        1
+      ]
+    },
+    "class_type": "ai: ForLoopOpen",
+    "_meta": {
+      "title": "For Loop Open"
+    }
+  },
+  "840": {
+    "inputs": {
+      "accumulation": [
+        "810",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetLengthNode",
+    "_meta": {
+      "title": "Accumulation Get Length"
+    }
+  },
+  "841": {
+    "inputs": {
+      "cond": [
+        "993",
+        0
+      ],
+      "tt_value": [
+        "788",
+        0
+      ],
+      "ff_value": [
+        "781",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "842": {
+    "inputs": {
+      "flow_control": [
+        "838",
+        0
+      ],
+      "initial_value1": [
+        "838",
+        2
+      ],
+      "initial_value2": [
+        "838",
+        3
+      ],
+      "initial_value3": [
+        "789",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopClose",
+    "_meta": {
+      "title": "For Loop Close"
+    }
+  },
+  "843": {
+    "inputs": {
+      "a": [
+        "838",
+        1
+      ],
+      "b": 1,
+      "operation": "subtract"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "844": {
+    "inputs": {
+      "index": [
+        "843",
+        0
+      ],
+      "accumulation": [
+        "838",
+        2
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "845": {
+    "inputs": {
+      "label": "image",
+      "object": [
+        "844",
+        0
+      ]
+    },
+    "class_type": "ai: GetImage",
+    "_meta": {
+      "title": "Get Image"
+    }
+  },
+  "846": {
+    "inputs": {
+      "label": "weight",
+      "object": [
+        "844",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "847": {
+    "inputs": {
+      "label": "start_percent",
+      "object": [
+        "844",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "848": {
+    "inputs": {
+      "label": "end_percent",
+      "object": [
+        "844",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "864": {
+    "inputs": {
+      "pulid_file": "pulid_flux_v0.9.1.safetensors"
+    },
+    "class_type": "PulidFluxModelLoader",
+    "_meta": {
+      "title": "Load PuLID Flux Model"
+    }
+  },
+  "865": {
+    "inputs": {
+      "provider": "CUDA"
+    },
+    "class_type": "PulidFluxInsightFaceLoader",
+    "_meta": {
+      "title": "Load InsightFace (PuLID Flux)"
+    }
+  },
+  "866": {
+    "inputs": {},
+    "class_type": "PulidFluxEvaClipLoader",
+    "_meta": {
+      "title": "Load Eva Clip (PuLID Flux)"
+    }
+  },
+  "867": {
+    "inputs": {
+      "weight": [
+        "900",
+        0
+      ],
+      "start_at": [
+        "902",
+        0
+      ],
+      "end_at": [
+        "903",
+        0
+      ],
+      "model": [
+        "892",
+        3
+      ],
+      "pulid_flux": [
+        "864",
+        0
+      ],
+      "eva_clip": [
+        "866",
+        0
+      ],
+      "face_analysis": [
+        "865",
+        0
+      ],
+      "image": [
+        "899",
+        0
+      ],
+      "attn_mask": [
+        "1061",
+        0
+      ],
+      "options": [
+        "868",
+        0
+      ]
+    },
+    "class_type": "ApplyPulidFlux",
+    "_meta": {
+      "title": "Apply PuLID Flux"
+    }
+  },
+  "868": {
+    "inputs": {
+      "input_faces_order": [
+        "1056",
+        0
+      ],
+      "input_faces_index": [
+        "901",
+        0
+      ],
+      "input_faces_align_mode": [
+        "904",
+        0
+      ]
+    },
+    "class_type": "PulidFluxOptions",
+    "_meta": {
+      "title": "Pulid Flux Options"
+    }
+  },
+  "869": {
+    "inputs": {
+      "face_analysis": [
+        "865",
+        0
+      ],
+      "image": [
+        "899",
+        0
+      ],
+      "options": [
+        "868",
+        0
+      ]
+    },
+    "class_type": "PulidFluxFaceDetector",
+    "_meta": {
+      "title": "Pulid Flux Face Detector"
+    }
+  },
+  "871": {
+    "inputs": {
+      "images": [
+        "869",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "872": {
+    "inputs": {
+      "images": [
+        "869",
+        1
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "873": {
+    "inputs": {
+      "images": [
+        "869",
+        2
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "875": {
+    "inputs": {
+      "base_ctx": [
+        "791",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "876": {
+    "inputs": {
+      "base_ctx": [
+        "875",
+        0
+      ],
+      "model": [
+        "893",
+        1
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "889": {
+    "inputs": {
+      "value1": [
+        "1052",
+        0
+      ],
+      "value2": [
+        "1078:11",
+        0
+      ],
+      "value3": [
+        "1079:11",
+        0
+      ],
+      "value4": [
+        "1080:11",
+        0
+      ]
+    },
+    "class_type": "ai: MakeListNode",
+    "_meta": {
+      "title": "Make List"
+    }
+  },
+  "890": {
+    "inputs": {
+      "list": [
+        "889",
+        0
+      ]
+    },
+    "class_type": "ai: ListToAccumulationNode",
+    "_meta": {
+      "title": "List to Accumulation"
+    }
+  },
+  "892": {
+    "inputs": {
+      "remaining": [
+        "895",
+        0
+      ],
+      "initial_value1": [
+        "890",
+        0
+      ],
+      "initial_value2": [
+        "875",
+        1
+      ]
+    },
+    "class_type": "ai: ForLoopOpen",
+    "_meta": {
+      "title": "For Loop Open"
+    }
+  },
+  "893": {
+    "inputs": {
+      "flow_control": [
+        "892",
+        0
+      ],
+      "initial_value1": [
+        "892",
+        2
+      ],
+      "initial_value2": [
+        "867",
+        0
+      ]
+    },
+    "class_type": "ai: ForLoopClose",
+    "_meta": {
+      "title": "For Loop Close"
+    }
+  },
+  "895": {
+    "inputs": {
+      "accumulation": [
+        "890",
+        0
+      ]
+    },
+    "class_type": "ai: AccumulationGetLengthNode",
+    "_meta": {
+      "title": "Accumulation Get Length"
+    }
+  },
+  "896": {
+    "inputs": {
+      "cond": [
+        "990",
+        0
+      ],
+      "tt_value": [
+        "876",
+        0
+      ],
+      "ff_value": [
+        "875",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "897": {
+    "inputs": {
+      "index": [
+        "898",
+        0
+      ],
+      "accumulation": [
+        "892",
+        2
+      ]
+    },
+    "class_type": "ai: AccumulationGetItemNode",
+    "_meta": {
+      "title": "Accumulation Get Item"
+    }
+  },
+  "898": {
+    "inputs": {
+      "a": [
+        "892",
+        1
+      ],
+      "b": 1,
+      "operation": "subtract"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "899": {
+    "inputs": {
+      "label": "image",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetImage",
+    "_meta": {
+      "title": "Get Image"
+    }
+  },
+  "900": {
+    "inputs": {
+      "label": "weight",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "901": {
+    "inputs": {
+      "label": "faces_index",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetInt",
+    "_meta": {
+      "title": "Get Int"
+    }
+  },
+  "902": {
+    "inputs": {
+      "label": "start_at",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "903": {
+    "inputs": {
+      "label": "end_at",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "904": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetInt",
+    "_meta": {
+      "title": "Get Int"
+    }
+  },
+  "964": {
+    "inputs": {
+      "mode": "True",
+      "signal": [
+        "299",
+        0
+      ],
+      "cond": [
+        "68",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "986": {
+    "inputs": {
+      "neg": false,
+      "any_0": [
+        "1052",
+        0
+      ],
+      "any_1": [
+        "1078:11",
+        0
+      ],
+      "any_2": [
+        "1079:11",
+        0
+      ],
+      "any_3": [
+        "1080:11",
+        0
+      ]
+    },
+    "class_type": "ai: Any True",
+    "_meta": {
+      "title": "Any True"
+    }
+  },
+  "990": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "986",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "992": {
+    "inputs": {
+      "neg": false,
+      "any_0": [
+        "1087",
+        0
+      ],
+      "any_1": [
+        "1089:6",
+        0
+      ],
+      "any_2": [
+        "1090:6",
+        0
+      ],
+      "any_3": [
+        "1091:6",
+        0
+      ]
+    },
+    "class_type": "ai: Any True",
+    "_meta": {
+      "title": "Any True"
+    }
+  },
+  "993": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "992",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "995": {
+    "inputs": {
+      "neg": false,
+      "any_0": [
+        "855:4",
+        0
+      ],
+      "any_1": [
+        "856:4",
+        0
+      ],
+      "any_2": [
+        "857:4",
+        0
+      ],
+      "any_3": [
+        "858:4",
+        0
+      ]
+    },
+    "class_type": "ai: Any True",
+    "_meta": {
+      "title": "Any True"
+    }
+  },
+  "996": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "995",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "998": {
+    "inputs": {
+      "neg": false,
+      "any_0": [
+        "1099",
+        0
+      ],
+      "any_1": [
+        "1101:7",
+        0
+      ],
+      "any_2": [
+        "1102:7",
+        0
+      ],
+      "any_3": [
+        "1103:7",
+        0
+      ]
+    },
+    "class_type": "ai: Any True",
+    "_meta": {
+      "title": "Any True"
+    }
+  },
+  "999": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "998",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "1005": {
+    "inputs": {
+      "output": "",
+      "source": [
+        "996",
+        0
+      ]
+    },
+    "class_type": "ai: Display Any",
+    "_meta": {
+      "title": "Display Any"
+    }
+  },
+  "1008": {
+    "inputs": {
+      "label": "last_seed",
+      "value": [
+        "294",
+        0
+      ],
+      "nullable": false,
+      "output": ""
+    },
+    "class_type": "ai: IntOutput",
+    "_meta": {
+      "title": "Int Output"
+    }
+  },
+  "1012": {
+    "inputs": {
+      "mask": [
+        "1037",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "InvertMask"
+    }
+  },
+  "1013": {
+    "inputs": {
+      "label": "invert_mask",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetBoolean",
+    "_meta": {
+      "title": "Get Boolean"
+    }
+  },
+  "1014": {
+    "inputs": {
+      "cond": [
+        "1013",
+        0
+      ],
+      "tt_value": [
+        "1012",
+        0
+      ],
+      "ff_value": [
+        "1037",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "1015": {
+    "inputs": {
+      "image": "hgrident.png",
+      "channel": "alpha"
+    },
+    "class_type": "LoadImageMask",
+    "_meta": {
+      "title": "Load Image (as Mask)"
+    }
+  },
+  "1037": {
+    "inputs": {
+      "label": "mask",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetMask",
+    "_meta": {
+      "title": "Get Mask"
+    }
+  },
+  "1039": {
+    "inputs": {
+      "images": [
+        "1040",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "1040": {
+    "inputs": {
+      "mask": [
+        "1061",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "Convert Mask to Image"
+    }
+  },
+  "1042": {
+    "inputs": {
+      "label": "id01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1043": {
+    "inputs": {
+      "label": "image",
+      "image": "mediu.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1044": {
+    "inputs": {
+      "label": "weight",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1045": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start At Input"
+    }
+  },
+  "1046": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End At Input"
+    }
+  },
+  "1047": {
+    "inputs": {
+      "label": "faces_order",
+      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
+      "value_type": "String",
+      "value": "large-small",
+      "default": "large-small",
+      "required": false,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Faces Order"
+    }
+  },
+  "1048": {
+    "inputs": {
+      "label": "faces_index",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Index"
+    }
+  },
+  "1049": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Align Mode"
+    }
+  },
+  "1050": {
+    "inputs": {
+      "label": "mask",
+      "image": "hgrident.png",
+      "channel": "blue",
+      "actived": true,
+      "required": false,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: MaskInput",
+    "_meta": {
+      "title": "Mask Input"
+    }
+  },
+  "1051": {
+    "inputs": {
+      "field0": [
+        "1043",
+        2
+      ],
+      "field1": [
+        "1044",
+        1
+      ],
+      "field2": [
+        "1045",
+        1
+      ],
+      "field3": [
+        "1046",
+        1
+      ],
+      "field4": [
+        "1047",
+        1
+      ],
+      "field5": [
+        "1048",
+        1
+      ],
+      "field6": [
+        "1049",
+        1
+      ],
+      "field7": [
+        "1050",
+        1
+      ],
+      "field8": [
+        "1054",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1052": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1051",
+        0
+      ],
+      "cond": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1054": {
+    "inputs": {
+      "label": "invert_mask",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "1042",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "invert_mask"
+    }
+  },
+  "1056": {
+    "inputs": {
+      "label": "faces_order",
+      "object": [
+        "897",
+        0
+      ]
+    },
+    "class_type": "ai: GetAny",
+    "_meta": {
+      "title": "Get Any"
+    }
+  },
+  "1061": {
+    "inputs": {
+      "cond": [
+        "1076",
+        0
+      ],
+      "tt_value": [
+        "1037",
+        0
+      ],
+      "ff_value": [
+        "1014",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "1076": {
+    "inputs": {
+      "neg": false,
+      "value": [
+        "1037",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "1081": {
+    "inputs": {
+      "label": "ip01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1082": {
+    "inputs": {
+      "label": "image",
+      "image": "s9.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1081",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1083": {
+    "inputs": {
+      "label": "weight",
+      "value": 0.9990000000000002,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1081",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1084": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0.10000000000000002,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1081",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent Input"
+    }
+  },
+  "1085": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1081",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent Input"
+    }
+  },
+  "1086": {
+    "inputs": {
+      "field0": [
+        "1082",
+        2
+      ],
+      "field1": [
+        "1083",
+        1
+      ],
+      "field2": [
+        "1084",
+        1
+      ],
+      "field3": [
+        "1085",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1087": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1086",
+        0
+      ],
+      "cond": [
+        "1081",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1092": {
+    "inputs": {
+      "label": "cnet01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1093": {
+    "inputs": {
+      "label": "image",
+      "image": "depth.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1094": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1095": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent"
+    }
+  },
+  "1096": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent"
+    }
+  },
+  "1097": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
+      "value_type": "String",
+      "value": "depth",
+      "default": "depth",
+      "required": true,
+      "group": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "1098": {
+    "inputs": {
+      "field0": [
+        "1097",
+        1
+      ],
+      "field1": [
+        "1093",
+        2
+      ],
+      "field2": [
+        "1094",
+        1
+      ],
+      "field3": [
+        "1095",
+        1
+      ],
+      "field4": [
+        "1096",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1099": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1098",
+        0
+      ],
+      "cond": [
+        "1092",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1104": {
+    "inputs": {
+      "label": "src01",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": false,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1105": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1104",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1106": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1104",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1107": {
+    "inputs": {
+      "field0": [
+        "1105",
+        2
+      ],
+      "field1": [
+        "1106",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1108": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1107",
+        0
+      ],
+      "cond": [
+        "1104",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "855:0": {
+    "inputs": {
+      "label": "lora01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "855:1": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "anime:anime_lora_comfy_converted.safetensors\nart:art_lora_comfy_converted.safetensors\ndisney:disney_lora_comfy_converted.safetensors\nfurry:furry_lora_comfy_converted.safetensors\nmjv6:mjv6_lora_comfy_converted.safetensors\nrealism:realism_lora_comfy_converted.safetensors\nscenery:scenery_lora_comfy_converted.safetensors",
+      "value_type": "String",
+      "value": "furry",
+      "default": "",
+      "required": true,
+      "group": [
+        "855:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Net Type"
+    }
+  },
+  "855:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 0.9900000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "855:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "855:3": {
+    "inputs": {
+      "field0": [
+        "855:1",
+        1
+      ],
+      "field1": [
+        "855:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "855:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "855:3",
+        0
+      ],
+      "cond": [
+        "855:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "856:0": {
+    "inputs": {
+      "label": "lora02",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "856:1": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "anime:anime_lora_comfy_converted.safetensors\nart:art_lora_comfy_converted.safetensors\ndisney:disney_lora_comfy_converted.safetensors\nfurry:furry_lora_comfy_converted.safetensors\nmjv6:mjv6_lora_comfy_converted.safetensors\nrealism:realism_lora_comfy_converted.safetensors\nscenery:scenery_lora_comfy_converted.safetensors",
+      "value_type": "String",
+      "value": "furry",
+      "default": "",
+      "required": true,
+      "group": [
+        "856:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Net Type"
+    }
+  },
+  "856:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 0.9900000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "856:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "856:3": {
+    "inputs": {
+      "field0": [
+        "856:1",
+        1
+      ],
+      "field1": [
+        "856:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "856:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "856:3",
+        0
+      ],
+      "cond": [
+        "856:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "857:0": {
+    "inputs": {
+      "label": "lora03",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "857:1": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "anime:anime_lora_comfy_converted.safetensors\nart:art_lora_comfy_converted.safetensors\ndisney:disney_lora_comfy_converted.safetensors\nfurry:furry_lora_comfy_converted.safetensors\nmjv6:mjv6_lora_comfy_converted.safetensors\nrealism:realism_lora_comfy_converted.safetensors\nscenery:scenery_lora_comfy_converted.safetensors",
+      "value_type": "String",
+      "value": "furry",
+      "default": "",
+      "required": true,
+      "group": [
+        "857:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Net Type"
+    }
+  },
+  "857:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 0.9900000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "857:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "857:3": {
+    "inputs": {
+      "field0": [
+        "857:1",
+        1
+      ],
+      "field1": [
+        "857:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "857:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "857:3",
+        0
+      ],
+      "cond": [
+        "857:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "858:0": {
+    "inputs": {
+      "label": "lora04",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "858:1": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "anime:anime_lora_comfy_converted.safetensors\nart:art_lora_comfy_converted.safetensors\ndisney:disney_lora_comfy_converted.safetensors\nfurry:furry_lora_comfy_converted.safetensors\nmjv6:mjv6_lora_comfy_converted.safetensors\nrealism:realism_lora_comfy_converted.safetensors\nscenery:scenery_lora_comfy_converted.safetensors",
+      "value_type": "String",
+      "value": "furry",
+      "default": "",
+      "required": true,
+      "group": [
+        "858:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Net Type"
+    }
+  },
+  "858:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 0.9900000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "858:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "858:3": {
+    "inputs": {
+      "field0": [
+        "858:1",
+        1
+      ],
+      "field1": [
+        "858:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "858:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "858:3",
+        0
+      ],
+      "cond": [
+        "858:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1078:0": {
+    "inputs": {
+      "label": "id02",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1078:1": {
+    "inputs": {
+      "label": "image",
+      "image": "adog.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1078:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1078:3": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start At Input"
+    }
+  },
+  "1078:4": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End At Input"
+    }
+  },
+  "1078:5": {
+    "inputs": {
+      "label": "faces_order",
+      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
+      "value_type": "String",
+      "value": "large-small",
+      "default": "large-small",
+      "required": false,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Faces Order"
+    }
+  },
+  "1078:6": {
+    "inputs": {
+      "label": "faces_index",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Index"
+    }
+  },
+  "1078:7": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Align Mode"
+    }
+  },
+  "1078:8": {
+    "inputs": {
+      "label": "mask",
+      "image": "hgrident.png",
+      "channel": "blue",
+      "actived": true,
+      "required": false,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: MaskInput",
+    "_meta": {
+      "title": "Mask Input"
+    }
+  },
+  "1078:9": {
+    "inputs": {
+      "label": "invert_mask",
+      "value": true,
+      "default": false,
+      "required": false,
+      "group": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "invert_mask"
+    }
+  },
+  "1078:10": {
+    "inputs": {
+      "field0": [
+        "1078:1",
+        2
+      ],
+      "field1": [
+        "1078:2",
+        1
+      ],
+      "field2": [
+        "1078:3",
+        1
+      ],
+      "field3": [
+        "1078:4",
+        1
+      ],
+      "field4": [
+        "1078:5",
+        1
+      ],
+      "field5": [
+        "1078:6",
+        1
+      ],
+      "field6": [
+        "1078:7",
+        1
+      ],
+      "field7": [
+        "1078:8",
+        1
+      ],
+      "field8": [
+        "1078:9",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1078:11": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1078:10",
+        0
+      ],
+      "cond": [
+        "1078:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1079:0": {
+    "inputs": {
+      "label": "id03",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1079:1": {
+    "inputs": {
+      "label": "image",
+      "image": "mediu.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1079:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1079:3": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start At Input"
+    }
+  },
+  "1079:4": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End At Input"
+    }
+  },
+  "1079:5": {
+    "inputs": {
+      "label": "faces_order",
+      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
+      "value_type": "String",
+      "value": "large-small",
+      "default": "large-small",
+      "required": false,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Faces Order"
+    }
+  },
+  "1079:6": {
+    "inputs": {
+      "label": "faces_index",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Index"
+    }
+  },
+  "1079:7": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Align Mode"
+    }
+  },
+  "1079:8": {
+    "inputs": {
+      "label": "mask",
+      "image": "hgrident.png",
+      "channel": "blue",
+      "actived": true,
+      "required": false,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: MaskInput",
+    "_meta": {
+      "title": "Mask Input"
+    }
+  },
+  "1079:9": {
+    "inputs": {
+      "label": "invert_mask",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "invert_mask"
+    }
+  },
+  "1079:10": {
+    "inputs": {
+      "field0": [
+        "1079:1",
+        2
+      ],
+      "field1": [
+        "1079:2",
+        1
+      ],
+      "field2": [
+        "1079:3",
+        1
+      ],
+      "field3": [
+        "1079:4",
+        1
+      ],
+      "field4": [
+        "1079:5",
+        1
+      ],
+      "field5": [
+        "1079:6",
+        1
+      ],
+      "field6": [
+        "1079:7",
+        1
+      ],
+      "field7": [
+        "1079:8",
+        1
+      ],
+      "field8": [
+        "1079:9",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1079:11": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1079:10",
+        0
+      ],
+      "cond": [
+        "1079:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1080:0": {
+    "inputs": {
+      "label": "id04",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1080:1": {
+    "inputs": {
+      "label": "image",
+      "image": "mediu.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1080:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1080:3": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start At Input"
+    }
+  },
+  "1080:4": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End At Input"
+    }
+  },
+  "1080:5": {
+    "inputs": {
+      "label": "faces_order",
+      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
+      "value_type": "String",
+      "value": "large-small",
+      "default": "large-small",
+      "required": false,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Faces Order"
+    }
+  },
+  "1080:6": {
+    "inputs": {
+      "label": "faces_index",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Index"
+    }
+  },
+  "1080:7": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Align Mode"
+    }
+  },
+  "1080:8": {
+    "inputs": {
+      "label": "mask",
+      "image": "hgrident.png",
+      "channel": "blue",
+      "actived": true,
+      "required": false,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: MaskInput",
+    "_meta": {
+      "title": "Mask Input"
+    }
+  },
+  "1080:9": {
+    "inputs": {
+      "label": "invert_mask",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "invert_mask"
+    }
+  },
+  "1080:10": {
+    "inputs": {
+      "field0": [
+        "1080:1",
+        2
+      ],
+      "field1": [
+        "1080:2",
+        1
+      ],
+      "field2": [
+        "1080:3",
+        1
+      ],
+      "field3": [
+        "1080:4",
+        1
+      ],
+      "field4": [
+        "1080:5",
+        1
+      ],
+      "field5": [
+        "1080:6",
+        1
+      ],
+      "field6": [
+        "1080:7",
+        1
+      ],
+      "field7": [
+        "1080:8",
+        1
+      ],
+      "field8": [
+        "1080:9",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1080:11": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1080:10",
+        0
+      ],
+      "cond": [
+        "1080:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1089:0": {
+    "inputs": {
+      "label": "ip02",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1089:1": {
+    "inputs": {
+      "label": "image",
+      "image": "s9.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1089:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1089:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 0.9990000000000002,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1089:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1089:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0.10000000000000002,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1089:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent Input"
+    }
+  },
+  "1089:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1089:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent Input"
+    }
+  },
+  "1089:5": {
+    "inputs": {
+      "field0": [
+        "1089:1",
+        2
+      ],
+      "field1": [
+        "1089:2",
+        1
+      ],
+      "field2": [
+        "1089:3",
+        1
+      ],
+      "field3": [
+        "1089:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1089:6": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1089:5",
+        0
+      ],
+      "cond": [
+        "1089:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1090:0": {
+    "inputs": {
+      "label": "ip03",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1090:1": {
+    "inputs": {
+      "label": "image",
+      "image": "s9.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1090:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1090:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 0.9990000000000002,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1090:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1090:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0.10000000000000002,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1090:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent Input"
+    }
+  },
+  "1090:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1090:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent Input"
+    }
+  },
+  "1090:5": {
+    "inputs": {
+      "field0": [
+        "1090:1",
+        2
+      ],
+      "field1": [
+        "1090:2",
+        1
+      ],
+      "field2": [
+        "1090:3",
+        1
+      ],
+      "field3": [
+        "1090:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1090:6": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1090:5",
+        0
+      ],
+      "cond": [
+        "1090:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1091:0": {
+    "inputs": {
+      "label": "ip04",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1091:1": {
+    "inputs": {
+      "label": "image",
+      "image": "s9.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1091:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 0.9990000000000002,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1091:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0.10000000000000002,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent Input"
+    }
+  },
+  "1091:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent Input"
+    }
+  },
+  "1091:5": {
+    "inputs": {
+      "field0": [
+        "1091:1",
+        2
+      ],
+      "field1": [
+        "1091:2",
+        1
+      ],
+      "field2": [
+        "1091:3",
+        1
+      ],
+      "field3": [
+        "1091:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1091:6": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1091:5",
+        0
+      ],
+      "cond": [
+        "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1101:0": {
+    "inputs": {
+      "label": "cnet02",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1101:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1101:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1101:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent"
+    }
+  },
+  "1101:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent"
+    }
+  },
+  "1101:5": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
+      "value_type": "String",
+      "value": "depth",
+      "default": "depth",
+      "required": true,
+      "group": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "1101:6": {
+    "inputs": {
+      "field0": [
+        "1101:5",
+        1
+      ],
+      "field1": [
+        "1101:1",
+        2
+      ],
+      "field2": [
+        "1101:2",
+        1
+      ],
+      "field3": [
+        "1101:3",
+        1
+      ],
+      "field4": [
+        "1101:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1101:7": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1101:6",
+        0
+      ],
+      "cond": [
+        "1101:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1102:0": {
+    "inputs": {
+      "label": "cnet03",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1102:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1102:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1102:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent"
+    }
+  },
+  "1102:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent"
+    }
+  },
+  "1102:5": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
+      "value_type": "String",
+      "value": "depth",
+      "default": "depth",
+      "required": true,
+      "group": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "1102:6": {
+    "inputs": {
+      "field0": [
+        "1102:5",
+        1
+      ],
+      "field1": [
+        "1102:1",
+        2
+      ],
+      "field2": [
+        "1102:2",
+        1
+      ],
+      "field3": [
+        "1102:3",
+        1
+      ],
+      "field4": [
+        "1102:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1102:7": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1102:6",
+        0
+      ],
+      "cond": [
+        "1102:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1103:0": {
+    "inputs": {
+      "label": "cnet04",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1103:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1103:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1103:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent"
+    }
+  },
+  "1103:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent"
+    }
+  },
+  "1103:5": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
+      "value_type": "String",
+      "value": "depth",
+      "default": "depth",
+      "required": true,
+      "group": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "1103:6": {
+    "inputs": {
+      "field0": [
+        "1103:5",
+        1
+      ],
+      "field1": [
+        "1103:1",
+        2
+      ],
+      "field2": [
+        "1103:2",
+        1
+      ],
+      "field3": [
+        "1103:3",
+        1
+      ],
+      "field4": [
+        "1103:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1103:7": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1103:6",
+        0
+      ],
+      "cond": [
+        "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1110:0": {
+    "inputs": {
+      "label": "src02",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": false,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1110:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1110:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1110:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1110:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1110:3": {
+    "inputs": {
+      "field0": [
+        "1110:1",
+        2
+      ],
+      "field1": [
+        "1110:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1110:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1110:3",
+        0
+      ],
+      "cond": [
+        "1110:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1111:0": {
+    "inputs": {
+      "label": "src03",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": false,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1111:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1111:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1111:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1111:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1111:3": {
+    "inputs": {
+      "field0": [
+        "1111:1",
+        2
+      ],
+      "field1": [
+        "1111:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1111:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1111:3",
+        0
+      ],
+      "cond": [
+        "1111:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1112:0": {
+    "inputs": {
+      "label": "src04",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": false,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1112:1": {
+    "inputs": {
+      "label": "image",
+      "image": "6379334282762829764951050.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1112:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1112:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1112:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1112:3": {
+    "inputs": {
+      "field0": [
+        "1112:1",
+        2
+      ],
+      "field1": [
+        "1112:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1112:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1112:3",
+        0
+      ],
+      "cond": [
+        "1112:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  }
+}

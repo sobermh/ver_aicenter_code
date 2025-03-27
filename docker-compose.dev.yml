@@ -13,7 +13,6 @@
 # * rabbitmq: 5672, 15672
 # * mongodb: 27017
 
-version: "2.3"
 services:
   ai-taskserver-node-dev:
     image: ai-taskserver-dev:latest
@@ -24,6 +23,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -54,6 +54,7 @@ services:
     restart: always
     volumes:
       - ./taskserver:/app/taskserver:slave
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -78,7 +79,7 @@ services:
       [
         "bash",
         "-c",
-        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude "*/node/*" --reload-exclude "*/tests/*" --reload-include "config/*.yml" --reload-include "workflow/*.json"',
+        'python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude "*/node/*" --reload-exclude "*/tests/*" --reload-include "config/*.yml" --reload-include "../sharedata/workflow/*.json"',
       ]
 
   ai-webserver-dev:
@@ -90,6 +91,7 @@ services:
       - ./sslcert:/app/sslcert:ro
       - ./webui:/app/webui:ro
       - ./uploads:/tmp/aicenter/uploads
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env

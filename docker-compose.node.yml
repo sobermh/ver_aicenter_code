@@ -7,6 +7,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -28,6 +29,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -49,6 +51,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -70,6 +73,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -91,6 +95,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -112,6 +117,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -133,6 +139,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -154,6 +161,7 @@ services:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env

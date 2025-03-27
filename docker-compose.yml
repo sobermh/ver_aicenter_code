@@ -14,6 +14,8 @@ services:
     image: ai-taskserver:latest
     container_name: ai_taskserver_api
     restart: always
+    volumes:
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
@@ -47,6 +49,7 @@ services:
     volumes:
       - ./sslcert:/app/sslcert:ro
       - ./uploads:/tmp/aicenter/uploads
+      - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
