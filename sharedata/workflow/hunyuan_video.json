@@ -245,7 +245,7 @@
   },
   "86": {
     "inputs": {
-      "value": "i2v",
+      "value": "t2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -294,7 +294,7 @@
   "89": {
     "inputs": {
       "label": "pompt",
-      "value": "a dog close his mouse, quickly",
+      "value": "Futuristic robot dancing ballet, dynamic motion, fast motion, fast shot, moving scene",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -379,14 +379,15 @@
   },
   "113": {
     "inputs": {
-      "group": [
+      "neg": true,
+      "value": [
         "88",
         0
       ]
     },
-    "class_type": "ai: GroupToBoolean",
+    "class_type": "ai: IsNone",
     "_meta": {
-      "title": "Group To Boolean"
+      "title": "Is None"
     }
   },
   "115": {
@@ -467,20 +468,21 @@
   },
   "130": {
     "inputs": {
-      "group": [
+      "neg": true,
+      "value": [
         "88",
         0
       ]
     },
-    "class_type": "ai: GroupToBoolean",
+    "class_type": "ai: IsNone",
     "_meta": {
-      "title": "Group To Boolean"
+      "title": "Is None"
     }
   },
   "134": {
     "inputs": {
       "label": "pompt",
-      "value": "a dog close his mouse, quickly",
+      "value": "Futuristic robot dancing ballet, dynamic motion, fast motion, fast shot, moving scene",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -788,7 +790,7 @@
     "inputs": {
       "label": "image",
       "image": "adog.png",
-      "default": "",
+      "actived": "",
       "required": true,
       "group": [
         "88",
@@ -919,7 +921,7 @@
   "229": {
     "inputs": {
       "label": "seed",
-      "value": 1720,
+      "value": 1770,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -939,7 +941,7 @@
   "230": {
     "inputs": {
       "label": "seed",
-      "value": 1720,
+      "value": 1770,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1043,6 +1045,7 @@
       "lossless": true,
       "quality": 80,
       "method": "default",
+      "nullable": false,
       "images": [
         "73",
         0

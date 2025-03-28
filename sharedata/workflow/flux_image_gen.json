@@ -55,7 +55,10 @@
   "12": {
     "inputs": {
       "unet_name": "flux1-dev.safetensors",
-      "weight_dtype": "default"
+      "weight_dtype": [
+        "1134",
+        0
+      ]
     },
     "class_type": "UNETLoader",
     "_meta": {
@@ -87,7 +90,7 @@
     },
     "class_type": "SamplerCustomAdvanced",
     "_meta": {
-      "title": "SamplerCustomAdvanced"
+      "title": "base"
     }
   },
   "16": {
@@ -177,7 +180,7 @@
   "46": {
     "inputs": {
       "label": "prompt",
-      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "value": "Chen Tang Pass Li's Mansion, indoors, at night, with dim lighting. Nezha is looking down with a sad expression, using a handkerchief to wipe the helmet in front of him. It's a close-up shot of the character, being filmed directly.",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -241,7 +244,7 @@
       "output_dir": "",
       "nullable": false,
       "images": [
-        "8",
+        "1178",
         0
       ]
     },
@@ -419,7 +422,7 @@
   "153": {
     "inputs": {
       "label": "seed",
-      "value": 579,
+      "value": 1068,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -471,7 +474,10 @@
   "172": {
     "inputs": {
       "unet_name": "flux1-fill-dev.safetensors",
-      "weight_dtype": "default"
+      "weight_dtype": [
+        "1134",
+        0
+      ]
     },
     "class_type": "UNETLoader",
     "_meta": {
@@ -758,7 +764,7 @@
   "217": {
     "inputs": {
       "label": "prompt",
-      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "value": "Chen Tang Pass Li's Mansion, indoors, at night, with dim lighting. Nezha is looking down with a sad expression, using a handkerchief to wipe the helmet in front of him. It's a close-up shot of the character, being filmed directly.",
       "default": "",
       "required": false,
       "min_length": 0,
@@ -913,7 +919,7 @@
   "291": {
     "inputs": {
       "label": "seed",
-      "value": 579,
+      "value": 1068,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1223,7 +1229,7 @@
   "351": {
     "inputs": {
       "label": "prompt",
-      "value": "A close-up of a woman holding a dog in a photo, focusing on the faces of both the woman and the dog.",
+      "value": "Chen Tang Pass Li's Mansion, indoors, at night, with dim lighting. Nezha is looking down with a sad expression, using a handkerchief to wipe the helmet in front of him. It's a close-up shot of the character, being filmed directly.",
       "default": "",
       "required": false,
       "min_length": 0,
@@ -1261,7 +1267,7 @@
   "353": {
     "inputs": {
       "label": "seed",
-      "value": 579,
+      "value": 1068,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1477,7 +1483,7 @@
   "658": {
     "inputs": {
       "value1": [
-        "1108",
+        "1109:4",
         0
       ],
       "value2": [
@@ -1739,7 +1745,7 @@
   "707": {
     "inputs": {
       "value1": [
-        "1099",
+        "1100:7",
         0
       ],
       "value2": [
@@ -2204,14 +2210,15 @@
   },
   "778": {
     "inputs": {
-      "group": [
+      "neg": true,
+      "value": [
         "208",
         0
       ]
     },
-    "class_type": "ai: GroupToBoolean",
+    "class_type": "ai: IsNone",
     "_meta": {
-      "title": "Group To Boolean"
+      "title": "Is None"
     }
   },
   "781": {
@@ -2308,7 +2315,7 @@
   "809": {
     "inputs": {
       "value1": [
-        "1087",
+        "1088:6",
         0
       ],
       "value2": [
@@ -2683,7 +2690,7 @@
   "889": {
     "inputs": {
       "value1": [
-        "1052",
+        "1077:11",
         0
       ],
       "value2": [
@@ -2917,7 +2924,7 @@
     "inputs": {
       "neg": false,
       "any_0": [
-        "1052",
+        "1077:11",
         0
       ],
       "any_1": [
@@ -2955,7 +2962,7 @@
     "inputs": {
       "neg": false,
       "any_0": [
-        "1087",
+        "1088:6",
         0
       ],
       "any_1": [
@@ -3031,7 +3038,7 @@
     "inputs": {
       "neg": false,
       "any_0": [
-        "1099",
+        "1100:7",
         0
       ],
       "any_1": [
@@ -3140,7 +3147,7 @@
   },
   "1015": {
     "inputs": {
-      "image": "hgrident.png",
+      "image": "lQLPJyBPs9RGDLPNBaDNCgCwAKFHjGY6fQMHyEizKJrmAA_2560_1440.png",
       "channel": "alpha"
     },
     "class_type": "LoadImageMask",
@@ -3183,258 +3190,6 @@
     "class_type": "MaskToImage",
     "_meta": {
       "title": "Convert Mask to Image"
-    }
-  },
-  "1042": {
-    "inputs": {
-      "label": "id01",
-      "value": "",
-      "discriminator": false,
-      "required": false,
-      "nullable": true,
-      "default_is_null": true,
-      "actived": false,
-      "group": [
-        "208",
-        0
-      ]
-    },
-    "class_type": "ai: Input Group",
-    "_meta": {
-      "title": "Input Group"
-    }
-  },
-  "1043": {
-    "inputs": {
-      "label": "image",
-      "image": "mediu.jpg",
-      "actived": true,
-      "required": true,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Image Input",
-    "_meta": {
-      "title": "Image Input"
-    }
-  },
-  "1044": {
-    "inputs": {
-      "label": "weight",
-      "value": 1.0000000000000002,
-      "default": 1.0000000000000002,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1.0000000000000002,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "Weight Input"
-    }
-  },
-  "1045": {
-    "inputs": {
-      "label": "start_at",
-      "value": 0,
-      "default": 0,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1.0000000000000002,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "Start At Input"
-    }
-  },
-  "1046": {
-    "inputs": {
-      "label": "end_at",
-      "value": 1.0000000000000002,
-      "default": 1.0000000000000002,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1.0000000000000002,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "End At Input"
-    }
-  },
-  "1047": {
-    "inputs": {
-      "label": "faces_order",
-      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
-      "value_type": "String",
-      "value": "large-small",
-      "default": "large-small",
-      "required": false,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Literal Input",
-    "_meta": {
-      "title": "Faces Order"
-    }
-  },
-  "1048": {
-    "inputs": {
-      "label": "faces_index",
-      "value": 0,
-      "default": 0,
-      "required": false,
-      "max_cond": "none",
-      "maximum": 0,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Int Input",
-    "_meta": {
-      "title": "Faces Index"
-    }
-  },
-  "1049": {
-    "inputs": {
-      "label": "faces_align_mode",
-      "value": 1,
-      "default": 1,
-      "required": false,
-      "max_cond": "none",
-      "maximum": 0,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Int Input",
-    "_meta": {
-      "title": "Faces Align Mode"
-    }
-  },
-  "1050": {
-    "inputs": {
-      "label": "mask",
-      "image": "hgrident.png",
-      "channel": "blue",
-      "actived": true,
-      "required": false,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: MaskInput",
-    "_meta": {
-      "title": "Mask Input"
-    }
-  },
-  "1051": {
-    "inputs": {
-      "field0": [
-        "1043",
-        2
-      ],
-      "field1": [
-        "1044",
-        1
-      ],
-      "field2": [
-        "1045",
-        1
-      ],
-      "field3": [
-        "1046",
-        1
-      ],
-      "field4": [
-        "1047",
-        1
-      ],
-      "field5": [
-        "1048",
-        1
-      ],
-      "field6": [
-        "1049",
-        1
-      ],
-      "field7": [
-        "1050",
-        1
-      ],
-      "field8": [
-        "1054",
-        1
-      ]
-    },
-    "class_type": "ai: Object",
-    "_meta": {
-      "title": "Object"
-    }
-  },
-  "1052": {
-    "inputs": {
-      "mode": "ActivedGroup",
-      "signal": [
-        "1051",
-        0
-      ],
-      "cond": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Gate",
-    "_meta": {
-      "title": "Gate"
-    }
-  },
-  "1054": {
-    "inputs": {
-      "label": "invert_mask",
-      "value": false,
-      "default": false,
-      "required": false,
-      "group": [
-        "1042",
-        0
-      ]
-    },
-    "class_type": "ai: Boolean Input",
-    "_meta": {
-      "title": "invert_mask"
     }
   },
   "1056": {
@@ -3483,393 +3238,609 @@
       "title": "Is None"
     }
   },
-  "1081": {
+  "1117": {
     "inputs": {
-      "label": "ip01",
-      "value": "",
-      "discriminator": false,
+      "any_0": [
+        "1119",
+        0
+      ],
+      "any_1": [
+        "1120",
+        0
+      ],
+      "any_2": [
+        "1121",
+        0
+      ]
+    },
+    "class_type": "ai: Any Switch",
+    "_meta": {
+      "title": "ai: Any Switch"
+    }
+  },
+  "1119": {
+    "inputs": {
+      "label": "halffloat",
+      "value": false,
+      "default": false,
       "required": false,
-      "nullable": true,
-      "default_is_null": true,
-      "actived": false,
       "group": [
         "208",
         0
       ]
     },
-    "class_type": "ai: Input Group",
+    "class_type": "ai: Boolean Input",
     "_meta": {
-      "title": "Input Group"
+      "title": "Bool Input"
     }
   },
-  "1082": {
+  "1120": {
     "inputs": {
-      "label": "image",
-      "image": "s9.jpg",
-      "actived": true,
-      "required": true,
-      "group": [
-        "1081",
-        0
-      ]
-    },
-    "class_type": "ai: Image Input",
-    "_meta": {
-      "title": "Image Input"
-    }
-  },
-  "1083": {
-    "inputs": {
-      "label": "weight",
-      "value": 0.9990000000000002,
-      "default": 1,
+      "label": "halffloat",
+      "value": false,
+      "default": false,
       "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
       "group": [
-        "1081",
+        "209",
         0
       ]
     },
-    "class_type": "ai: Float Input",
+    "class_type": "ai: Boolean Input",
     "_meta": {
-      "title": "Weight Input"
+      "title": "Bool Input"
     }
   },
-  "1084": {
+  "1121": {
     "inputs": {
-      "label": "start_percent",
-      "value": 0.10000000000000002,
-      "default": 0,
+      "label": "halffloat",
+      "value": false,
+      "default": false,
       "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1081",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "Start Percent Input"
-    }
-  },
-  "1085": {
-    "inputs": {
-      "label": "end_percent",
-      "value": 0.9999900000000003,
-      "default": 1,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1081",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "End Percent Input"
-    }
-  },
-  "1086": {
-    "inputs": {
-      "field0": [
-        "1082",
-        2
-      ],
-      "field1": [
-        "1083",
-        1
-      ],
-      "field2": [
-        "1084",
-        1
-      ],
-      "field3": [
-        "1085",
-        1
-      ]
-    },
-    "class_type": "ai: Object",
-    "_meta": {
-      "title": "Object"
-    }
-  },
-  "1087": {
-    "inputs": {
-      "mode": "ActivedGroup",
-      "signal": [
-        "1086",
-        0
-      ],
-      "cond": [
-        "1081",
-        0
-      ]
-    },
-    "class_type": "ai: Gate",
-    "_meta": {
-      "title": "Gate"
-    }
-  },
-  "1092": {
-    "inputs": {
-      "label": "cnet01",
-      "value": "",
-      "discriminator": false,
-      "required": false,
-      "nullable": true,
-      "default_is_null": true,
-      "actived": false,
-      "group": [
-        "208",
-        0
-      ]
-    },
-    "class_type": "ai: Input Group",
-    "_meta": {
-      "title": "Input Group"
-    }
-  },
-  "1093": {
-    "inputs": {
-      "label": "image",
-      "image": "depth.png",
-      "actived": true,
-      "required": true,
-      "group": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Image Input",
-    "_meta": {
-      "title": "Image Input"
-    }
-  },
-  "1094": {
-    "inputs": {
-      "label": "strength",
-      "value": 1,
-      "default": 1,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "Strength"
-    }
-  },
-  "1095": {
-    "inputs": {
-      "label": "start_percent",
-      "value": 0,
-      "default": 0,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "Start Percent"
-    }
-  },
-  "1096": {
-    "inputs": {
-      "label": "end_percent",
-      "value": 1,
-      "default": 1,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Float Input",
-    "_meta": {
-      "title": "End Percent"
-    }
-  },
-  "1097": {
-    "inputs": {
-      "label": "nettype",
-      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
-      "value_type": "String",
-      "value": "depth",
-      "default": "depth",
-      "required": true,
-      "group": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Literal Input",
-    "_meta": {
-      "title": "Literal Input"
-    }
-  },
-  "1098": {
-    "inputs": {
-      "field0": [
-        "1097",
-        1
-      ],
-      "field1": [
-        "1093",
-        2
-      ],
-      "field2": [
-        "1094",
-        1
-      ],
-      "field3": [
-        "1095",
-        1
-      ],
-      "field4": [
-        "1096",
-        1
-      ]
-    },
-    "class_type": "ai: Object",
-    "_meta": {
-      "title": "Object"
-    }
-  },
-  "1099": {
-    "inputs": {
-      "mode": "ActivedGroup",
-      "signal": [
-        "1098",
-        0
-      ],
-      "cond": [
-        "1092",
-        0
-      ]
-    },
-    "class_type": "ai: Gate",
-    "_meta": {
-      "title": "Gate"
-    }
-  },
-  "1104": {
-    "inputs": {
-      "label": "src01",
-      "value": "",
-      "discriminator": false,
-      "required": true,
-      "nullable": false,
-      "default_is_null": false,
-      "actived": false,
       "group": [
         "346",
         0
       ]
     },
-    "class_type": "ai: Input Group",
+    "class_type": "ai: Boolean Input",
     "_meta": {
-      "title": "Input Group"
+      "title": "Bool Input"
     }
   },
-  "1105": {
+  "1124": {
     "inputs": {
-      "label": "image",
-      "image": "6379334282762829764951050.jpg",
-      "actived": true,
-      "required": true,
-      "group": [
-        "1104",
-        0
-      ]
+      "value": "default",
+      "isnull": false
     },
-    "class_type": "ai: Image Input",
+    "class_type": "ai: String Const",
     "_meta": {
-      "title": "Image Input"
+      "title": "String Const"
     }
   },
-  "1106": {
+  "1126": {
     "inputs": {
-      "label": "strength",
-      "value": 1,
-      "default": 1,
-      "required": false,
-      "max_cond": "le",
-      "maximum": 1,
-      "min_cond": "ge",
-      "minimum": 0,
-      "multiple_of": 0,
-      "group": [
-        "1104",
-        0
-      ]
+      "value": "fp8_e4m3fn_fast",
+      "isnull": false
     },
-    "class_type": "ai: Float Input",
+    "class_type": "ai: String Const",
     "_meta": {
-      "title": "Strength"
+      "title": "String Const"
     }
   },
-  "1107": {
+  "1130": {
     "inputs": {
-      "field0": [
-        "1105",
-        2
-      ],
-      "field1": [
-        "1106",
-        1
-      ]
-    },
-    "class_type": "ai: Object",
-    "_meta": {
-      "title": "Object"
-    }
-  },
-  "1108": {
-    "inputs": {
-      "mode": "ActivedGroup",
-      "signal": [
-        "1107",
-        0
-      ],
       "cond": [
-        "1104",
+        "1117",
+        0
+      ],
+      "tt_value": [
+        "1126",
+        0
+      ],
+      "ff_value": [
+        "1124",
         0
       ]
     },
-    "class_type": "ai: Gate",
+    "class_type": "ai: ConditionalBranch",
     "_meta": {
-      "title": "Gate"
+      "title": "Conditional Branch"
+    }
+  },
+  "1134": {
+    "inputs": {
+      "value": [
+        "1130",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Any",
+    "_meta": {
+      "title": "As Any"
+    }
+  },
+  "1137": {
+    "inputs": {
+      "rel_l1_thresh": [
+        "1245",
+        0
+      ],
+      "start_at": [
+        "1246",
+        0
+      ],
+      "end_at": [
+        "1247",
+        0
+      ],
+      "cache_device": "offload_device",
+      "wan_coefficients": "disabled",
+      "model": [
+        "1140",
+        0
+      ]
+    },
+    "class_type": "ApplyTeaCachePatchAdvanced",
+    "_meta": {
+      "title": "ApplyTeaCachePatchAdvanced"
+    }
+  },
+  "1139": {
+    "inputs": {
+      "residual_diff_threshold": [
+        "1249",
+        0
+      ],
+      "start_at": [
+        "1250",
+        0
+      ],
+      "end_at": [
+        "1251",
+        0
+      ],
+      "model": [
+        "1140",
+        0
+      ]
+    },
+    "class_type": "ApplyFirstBlockCachePatchAdvanced",
+    "_meta": {
+      "title": "ApplyFirstBlockCachePatchAdvanced"
+    }
+  },
+  "1140": {
+    "inputs": {
+      "model": [
+        "30",
+        0
+      ]
+    },
+    "class_type": "FluxForwardOverrider",
+    "_meta": {
+      "title": "FluxForwardOverrider"
+    }
+  },
+  "1141": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "1142",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "1143",
+        0
+      ],
+      "latent_image": [
+        "280",
+        6
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "teaCache"
+    }
+  },
+  "1142": {
+    "inputs": {
+      "model": [
+        "1137",
+        0
+      ],
+      "conditioning": [
+        "280",
+        4
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "1143": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": [
+        "305",
+        0
+      ],
+      "denoise": [
+        "306",
+        0
+      ],
+      "model": [
+        "1137",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "1144": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "1145",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "1146",
+        0
+      ],
+      "latent_image": [
+        "280",
+        6
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "first block cache"
+    }
+  },
+  "1145": {
+    "inputs": {
+      "model": [
+        "1139",
+        0
+      ],
+      "conditioning": [
+        "280",
+        4
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "1146": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": [
+        "305",
+        0
+      ],
+      "denoise": [
+        "306",
+        0
+      ],
+      "model": [
+        "1139",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "1147": {
+    "inputs": {
+      "samples": [
+        "1141",
+        0
+      ],
+      "vae": [
+        "280",
+        3
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "1148": {
+    "inputs": {
+      "samples": [
+        "1144",
+        0
+      ],
+      "vae": [
+        "280",
+        3
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "1173": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "208",
+        0
+      ],
+      "group_1": [
+        "346",
+        0
+      ],
+      "group_2": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "1178": {
+    "inputs": {
+      "cond": [
+        "1194",
+        0
+      ],
+      "tt_value": [
+        "1184",
+        0
+      ],
+      "ff_value": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "1184": {
+    "inputs": {
+      "cond": [
+        "1195",
+        0
+      ],
+      "tt_value": [
+        "1147",
+        0
+      ],
+      "ff_value": [
+        "1148",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "1194": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "1311",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "1195": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "1312",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "1245": {
+    "inputs": {
+      "label": "threshold",
+      "object": [
+        "1310",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1246": {
+    "inputs": {
+      "label": "start_at",
+      "object": [
+        "1310",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1247": {
+    "inputs": {
+      "label": "end_at",
+      "object": [
+        "1310",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1249": {
+    "inputs": {
+      "label": "threshold",
+      "object": [
+        "1333",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1250": {
+    "inputs": {
+      "label": "start_at",
+      "object": [
+        "1333",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1251": {
+    "inputs": {
+      "label": "end_at",
+      "object": [
+        "1333",
+        0
+      ]
+    },
+    "class_type": "ai: GetFloat",
+    "_meta": {
+      "title": "Get Float"
+    }
+  },
+  "1310": {
+    "inputs": {
+      "select": [
+        "1173",
+        0
+      ],
+      "input0": [
+        "1366:16",
+        0
+      ],
+      "input1": [
+        "1388:16",
+        0
+      ],
+      "input2": [
+        "1389:16",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "1311": {
+    "inputs": {
+      "select": [
+        "1173",
+        0
+      ],
+      "input0": [
+        "1366:3",
+        0
+      ],
+      "input1": [
+        "1388:3",
+        0
+      ],
+      "input2": [
+        "1389:3",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "1312": {
+    "inputs": {
+      "select": [
+        "1173",
+        0
+      ],
+      "input0": [
+        "1366:7",
+        0
+      ],
+      "input1": [
+        "1388:7",
+        0
+      ],
+      "input2": [
+        "1389:7",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "1333": {
+    "inputs": {
+      "select": [
+        "1173",
+        0
+      ],
+      "input0": [
+        "1366:17",
+        0
+      ],
+      "input1": [
+        "1388:17",
+        0
+      ],
+      "input2": [
+        "1389:17",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
     }
   },
   "855:0": {
@@ -4228,6 +4199,258 @@
       ],
       "cond": [
         "858:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1077:0": {
+    "inputs": {
+      "label": "id01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": true,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1077:1": {
+    "inputs": {
+      "label": "image",
+      "image": "lQLPJyBPs9RGDLPNBaDNCgCwAKFHjGY6fQMHyEizKJrmAA_2560_1440.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1077:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1077:3": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start At Input"
+    }
+  },
+  "1077:4": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End At Input"
+    }
+  },
+  "1077:5": {
+    "inputs": {
+      "label": "faces_order",
+      "definition": "left-right:left-right\nright-left:right-left\ntop-bottom:top-bottom\nbottom-top:bottom-top\nsmall-large:small-large\nlarge-small:large-small",
+      "value_type": "String",
+      "value": "large-small",
+      "default": "large-small",
+      "required": false,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Faces Order"
+    }
+  },
+  "1077:6": {
+    "inputs": {
+      "label": "faces_index",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Index"
+    }
+  },
+  "1077:7": {
+    "inputs": {
+      "label": "faces_align_mode",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Faces Align Mode"
+    }
+  },
+  "1077:8": {
+    "inputs": {
+      "label": "mask",
+      "image": "hgrident.png",
+      "channel": "blue",
+      "actived": false,
+      "required": false,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: MaskInput",
+    "_meta": {
+      "title": "Mask Input"
+    }
+  },
+  "1077:9": {
+    "inputs": {
+      "label": "invert_mask",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "1077:0",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "invert_mask"
+    }
+  },
+  "1077:10": {
+    "inputs": {
+      "field0": [
+        "1077:1",
+        2
+      ],
+      "field1": [
+        "1077:2",
+        1
+      ],
+      "field2": [
+        "1077:3",
+        1
+      ],
+      "field3": [
+        "1077:4",
+        1
+      ],
+      "field4": [
+        "1077:5",
+        1
+      ],
+      "field5": [
+        "1077:6",
+        1
+      ],
+      "field6": [
+        "1077:7",
+        1
+      ],
+      "field7": [
+        "1077:8",
+        1
+      ],
+      "field8": [
+        "1077:9",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1077:11": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1077:10",
+        0
+      ],
+      "cond": [
+        "1077:0",
         0
       ]
     },
@@ -4992,6 +5215,145 @@
       "title": "Gate"
     }
   },
+  "1088:0": {
+    "inputs": {
+      "label": "ip01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1088:1": {
+    "inputs": {
+      "label": "image",
+      "image": "s9.jpg",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1088:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1088:2": {
+    "inputs": {
+      "label": "weight",
+      "value": 0.9990000000000002,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1088:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Weight Input"
+    }
+  },
+  "1088:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0.10000000000000002,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1088:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent Input"
+    }
+  },
+  "1088:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 0.9999900000000003,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1088:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent Input"
+    }
+  },
+  "1088:5": {
+    "inputs": {
+      "field0": [
+        "1088:1",
+        2
+      ],
+      "field1": [
+        "1088:2",
+        1
+      ],
+      "field2": [
+        "1088:3",
+        1
+      ],
+      "field3": [
+        "1088:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1088:6": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1088:5",
+        0
+      ],
+      "cond": [
+        "1088:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
   "1089:0": {
     "inputs": {
       "label": "ip02",
@@ -5401,6 +5763,167 @@
       ],
       "cond": [
         "1091:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1100:0": {
+    "inputs": {
+      "label": "cnet01",
+      "value": "",
+      "discriminator": false,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1100:1": {
+    "inputs": {
+      "label": "image",
+      "image": "depth.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1100:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1100:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1100:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1100:3": {
+    "inputs": {
+      "label": "start_percent",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1100:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Start Percent"
+    }
+  },
+  "1100:4": {
+    "inputs": {
+      "label": "end_percent",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1100:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "End Percent"
+    }
+  },
+  "1100:5": {
+    "inputs": {
+      "label": "nettype",
+      "definition": "depth:flux-depth-controlnet-v3.safetensors\ncanny:flux-canny-controlnet-v3.safetensors\nhed:flux-hed-controlnet-v3.safetensors",
+      "value_type": "String",
+      "value": "depth",
+      "default": "depth",
+      "required": true,
+      "group": [
+        "1100:0",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "1100:6": {
+    "inputs": {
+      "field0": [
+        "1100:5",
+        1
+      ],
+      "field1": [
+        "1100:1",
+        2
+      ],
+      "field2": [
+        "1100:2",
+        1
+      ],
+      "field3": [
+        "1100:3",
+        1
+      ],
+      "field4": [
+        "1100:4",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1100:7": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1100:6",
+        0
+      ],
+      "cond": [
+        "1100:0",
         0
       ]
     },
@@ -5884,6 +6407,1046 @@
       ],
       "cond": [
         "1103:0",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1366:0": {
+    "inputs": {
+      "label": "cache",
+      "value": "firstblockcache",
+      "discriminator": true,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1366:1": {
+    "inputs": {
+      "label": "teacache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1366:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1366:2": {
+    "inputs": {
+      "label": "firstblockcache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1366:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1366:3": {
+    "inputs": {
+      "value": [
+        "1366:0",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1366:4": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.25000000000000006,
+      "default": 0.25000000000000006,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_threshold"
+    }
+  },
+  "1366:5": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_start_at"
+    }
+  },
+  "1366:6": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_end_at"
+    }
+  },
+  "1366:7": {
+    "inputs": {
+      "value": [
+        "1366:1",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1366:8": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.12000000000000002,
+      "default": 0.12000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_threshold"
+    }
+  },
+  "1366:9": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_start_at"
+    }
+  },
+  "1366:10": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1366:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_end_at"
+    }
+  },
+  "1366:11": {
+    "inputs": {
+      "value": [
+        "1366:2",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1366:12": {
+    "inputs": {
+      "field0": [
+        "1366:4",
+        1
+      ],
+      "field1": [
+        "1366:5",
+        1
+      ],
+      "field2": [
+        "1366:6",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1366:13": {
+    "inputs": {
+      "field0": [
+        "1366:8",
+        1
+      ],
+      "field1": [
+        "1366:9",
+        1
+      ],
+      "field2": [
+        "1366:10",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1366:14": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1366:12",
+        0
+      ],
+      "cond": [
+        "1366:1",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1366:15": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1366:13",
+        0
+      ],
+      "cond": [
+        "1366:2",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1366:16": {
+    "inputs": {
+      "value": [
+        "1366:14",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "teacache gate"
+    }
+  },
+  "1366:17": {
+    "inputs": {
+      "value": [
+        "1366:15",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "firstblock gate"
+    }
+  },
+  "1388:0": {
+    "inputs": {
+      "label": "cache",
+      "value": "firstblockcache",
+      "discriminator": true,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1388:1": {
+    "inputs": {
+      "label": "teacache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1388:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1388:2": {
+    "inputs": {
+      "label": "firstblockcache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1388:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1388:3": {
+    "inputs": {
+      "value": [
+        "1388:0",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1388:4": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.25000000000000006,
+      "default": 0.25000000000000006,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_threshold"
+    }
+  },
+  "1388:5": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_start_at"
+    }
+  },
+  "1388:6": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_end_at"
+    }
+  },
+  "1388:7": {
+    "inputs": {
+      "value": [
+        "1388:1",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1388:8": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.12000000000000002,
+      "default": 0.12000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_threshold"
+    }
+  },
+  "1388:9": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_start_at"
+    }
+  },
+  "1388:10": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1388:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_end_at"
+    }
+  },
+  "1388:11": {
+    "inputs": {
+      "value": [
+        "1388:2",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1388:12": {
+    "inputs": {
+      "field0": [
+        "1388:4",
+        1
+      ],
+      "field1": [
+        "1388:5",
+        1
+      ],
+      "field2": [
+        "1388:6",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1388:13": {
+    "inputs": {
+      "field0": [
+        "1388:8",
+        1
+      ],
+      "field1": [
+        "1388:9",
+        1
+      ],
+      "field2": [
+        "1388:10",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1388:14": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1388:12",
+        0
+      ],
+      "cond": [
+        "1388:1",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1388:15": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1388:13",
+        0
+      ],
+      "cond": [
+        "1388:2",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1388:16": {
+    "inputs": {
+      "value": [
+        "1388:14",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "teacache gate"
+    }
+  },
+  "1388:17": {
+    "inputs": {
+      "value": [
+        "1388:15",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "firstblock gate"
+    }
+  },
+  "1389:0": {
+    "inputs": {
+      "label": "cache",
+      "value": "firstblockcache",
+      "discriminator": true,
+      "required": false,
+      "nullable": true,
+      "default_is_null": true,
+      "actived": false,
+      "group": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1389:1": {
+    "inputs": {
+      "label": "teacache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1389:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1389:2": {
+    "inputs": {
+      "label": "firstblockcache",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "1389:0",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1389:3": {
+    "inputs": {
+      "value": [
+        "1389:0",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "cache root group"
+    }
+  },
+  "1389:4": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.25000000000000006,
+      "default": 0.25000000000000006,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_threshold"
+    }
+  },
+  "1389:5": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_start_at"
+    }
+  },
+  "1389:6": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:1",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "teacache_end_at"
+    }
+  },
+  "1389:7": {
+    "inputs": {
+      "value": [
+        "1389:1",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "teacache group"
+    }
+  },
+  "1389:8": {
+    "inputs": {
+      "label": "threshold",
+      "value": 0.12000000000000002,
+      "default": 0.12000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_threshold"
+    }
+  },
+  "1389:9": {
+    "inputs": {
+      "label": "start_at",
+      "value": 0,
+      "default": 0,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_start_at"
+    }
+  },
+  "1389:10": {
+    "inputs": {
+      "label": "end_at",
+      "value": 1.0000000000000002,
+      "default": 1.0000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1.0000000000000002,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1389:2",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "fistblock_end_at"
+    }
+  },
+  "1389:11": {
+    "inputs": {
+      "value": [
+        "1389:2",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Group",
+    "_meta": {
+      "title": "firstblockcache group"
+    }
+  },
+  "1389:12": {
+    "inputs": {
+      "field0": [
+        "1389:4",
+        1
+      ],
+      "field1": [
+        "1389:5",
+        1
+      ],
+      "field2": [
+        "1389:6",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1389:13": {
+    "inputs": {
+      "field0": [
+        "1389:8",
+        1
+      ],
+      "field1": [
+        "1389:9",
+        1
+      ],
+      "field2": [
+        "1389:10",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1389:14": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1389:12",
+        0
+      ],
+      "cond": [
+        "1389:1",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1389:15": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1389:13",
+        0
+      ],
+      "cond": [
+        "1389:2",
+        0
+      ]
+    },
+    "class_type": "ai: Gate",
+    "_meta": {
+      "title": "Gate"
+    }
+  },
+  "1389:16": {
+    "inputs": {
+      "value": [
+        "1389:14",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "teacache gate"
+    }
+  },
+  "1389:17": {
+    "inputs": {
+      "value": [
+        "1389:15",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Object",
+    "_meta": {
+      "title": "firstblock gate"
+    }
+  },
+  "1109:0": {
+    "inputs": {
+      "label": "src01",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "1109:1": {
+    "inputs": {
+      "label": "image",
+      "image": "adog.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "1109:0",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "1109:2": {
+    "inputs": {
+      "label": "strength",
+      "value": 1,
+      "default": 1,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 1,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "1109:0",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Strength"
+    }
+  },
+  "1109:3": {
+    "inputs": {
+      "field0": [
+        "1109:1",
+        2
+      ],
+      "field1": [
+        "1109:2",
+        1
+      ]
+    },
+    "class_type": "ai: Object",
+    "_meta": {
+      "title": "Object"
+    }
+  },
+  "1109:4": {
+    "inputs": {
+      "mode": "ActivedGroup",
+      "signal": [
+        "1109:3",
+        0
+      ],
+      "cond": [
+        "1109:0",
         0
       ]
     },
