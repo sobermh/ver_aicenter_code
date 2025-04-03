@@ -6,7 +6,7 @@
         0
       ],
       "clip": [
-        "769",
+        "1425",
         0
       ]
     },
@@ -180,7 +180,7 @@
   "46": {
     "inputs": {
       "label": "prompt",
-      "value": "look at the camera",
+      "value": "a girl play with a child",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -256,7 +256,7 @@
   "55": {
     "inputs": {
       "label": "steps",
-      "value": 28,
+      "value": 20,
       "default": 20,
       "required": false,
       "max_cond": "le",
@@ -422,7 +422,7 @@
   "153": {
     "inputs": {
       "label": "seed",
-      "value": 1074,
+      "value": 1265,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -532,7 +532,7 @@
         0
       ],
       "clip": [
-        "769",
+        "1425",
         0
       ]
     },
@@ -594,7 +594,7 @@
   },
   "207": {
     "inputs": {
-      "value": "redux",
+      "value": "gen",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -764,7 +764,7 @@
   "217": {
     "inputs": {
       "label": "prompt",
-      "value": "look at the camera",
+      "value": "a girl play with a child",
       "default": "",
       "required": false,
       "min_length": 0,
@@ -895,7 +895,7 @@
   "291": {
     "inputs": {
       "label": "seed",
-      "value": 1074,
+      "value": 1265,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1010,7 +1010,7 @@
   "303": {
     "inputs": {
       "label": "steps",
-      "value": 28,
+      "value": 20,
       "default": 20,
       "required": false,
       "max_cond": "le",
@@ -1205,7 +1205,7 @@
   "351": {
     "inputs": {
       "label": "prompt",
-      "value": "look at the camera",
+      "value": "a girl play with a child",
       "default": "",
       "required": false,
       "min_length": 0,
@@ -1243,7 +1243,7 @@
   "353": {
     "inputs": {
       "label": "seed",
-      "value": 1074,
+      "value": 1265,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1284,7 +1284,7 @@
   "355": {
     "inputs": {
       "label": "steps",
-      "value": 28,
+      "value": 20,
       "default": 20,
       "required": false,
       "max_cond": "le",
@@ -1603,7 +1603,7 @@
         0
       ]
     },
-    "class_type": "ai: GetImage",
+    "class_type": "ai: getfield_Image",
     "_meta": {
       "title": "Get Image"
     }
@@ -1641,7 +1641,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -1667,7 +1667,7 @@
         0
       ]
     },
-    "class_type": "ai: GetImage",
+    "class_type": "ai: getfield_Image",
     "_meta": {
       "title": "Get Image"
     }
@@ -1912,7 +1912,7 @@
         0
       ]
     },
-    "class_type": "ai: GetAny",
+    "class_type": "ai: getfield_Any",
     "_meta": {
       "title": "Get Any"
     }
@@ -1925,7 +1925,7 @@
         0
       ]
     },
-    "class_type": "ai: GetImage",
+    "class_type": "ai: getfield_Image",
     "_meta": {
       "title": "Get Image"
     }
@@ -1938,7 +1938,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -1951,7 +1951,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -1964,7 +1964,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2111,7 +2111,7 @@
         0
       ]
     },
-    "class_type": "ai: GetAny",
+    "class_type": "ai: getfield_Any",
     "_meta": {
       "title": "Get Any"
     }
@@ -2124,7 +2124,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2442,7 +2442,7 @@
         0
       ]
     },
-    "class_type": "ai: GetImage",
+    "class_type": "ai: getfield_Image",
     "_meta": {
       "title": "Get Image"
     }
@@ -2455,7 +2455,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2468,7 +2468,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2481,7 +2481,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2809,7 +2809,7 @@
         0
       ]
     },
-    "class_type": "ai: GetImage",
+    "class_type": "ai: getfield_Image",
     "_meta": {
       "title": "Get Image"
     }
@@ -2822,7 +2822,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2835,7 +2835,7 @@
         0
       ]
     },
-    "class_type": "ai: GetInt",
+    "class_type": "ai: getfield_Int",
     "_meta": {
       "title": "Get Int"
     }
@@ -2848,7 +2848,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2861,7 +2861,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -2874,7 +2874,7 @@
         0
       ]
     },
-    "class_type": "ai: GetInt",
+    "class_type": "ai: getfield_Int",
     "_meta": {
       "title": "Get Int"
     }
@@ -3048,19 +3048,6 @@
       "title": "Is None"
     }
   },
-  "1005": {
-    "inputs": {
-      "output": "",
-      "source": [
-        "996",
-        0
-      ]
-    },
-    "class_type": "ai: Display Any",
-    "_meta": {
-      "title": "Display Any"
-    }
-  },
   "1008": {
     "inputs": {
       "label": "last_seed",
@@ -3096,7 +3083,7 @@
         0
       ]
     },
-    "class_type": "ai: GetBoolean",
+    "class_type": "ai: getfield_Boolean",
     "_meta": {
       "title": "Get Boolean"
     }
@@ -3123,7 +3110,7 @@
   },
   "1015": {
     "inputs": {
-      "image": "hgrident.png",
+      "image": "mask_1024x1024.png",
       "channel": "alpha"
     },
     "class_type": "LoadImageMask",
@@ -3139,7 +3126,7 @@
         0
       ]
     },
-    "class_type": "ai: GetMask",
+    "class_type": "ai: getfield_Mask",
     "_meta": {
       "title": "Get Mask"
     }
@@ -3176,7 +3163,7 @@
         0
       ]
     },
-    "class_type": "ai: GetAny",
+    "class_type": "ai: getfield_Any",
     "_meta": {
       "title": "Get Any"
     }
@@ -3653,7 +3640,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3666,7 +3653,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3679,7 +3666,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3692,7 +3679,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3705,7 +3692,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3718,7 +3705,7 @@
         0
       ]
     },
-    "class_type": "ai: GetFloat",
+    "class_type": "ai: getfield_Float",
     "_meta": {
       "title": "Get Float"
     }
@@ -3850,6 +3837,87 @@
     "class_type": "ai: GeneralSwitch",
     "_meta": {
       "title": "General Switch"
+    }
+  },
+  "1420": {
+    "inputs": {
+      "apply_to_conds": true,
+      "schedule_clip": false,
+      "clip": [
+        "769",
+        0
+      ],
+      "hooks": [
+        "1421",
+        0
+      ]
+    },
+    "class_type": "SetClipHooks",
+    "_meta": {
+      "title": "Set CLIP Hooks"
+    }
+  },
+  "1421": {
+    "inputs": {
+      "lora_name": "flux/Hyper-FLUX.1-dev-8steps-lora.safetensors",
+      "strength_model": 1
+    },
+    "class_type": "CreateHookLoraModelOnly",
+    "_meta": {
+      "title": "Create Hook LoRA (MO)"
+    }
+  },
+  "1422": {
+    "inputs": {
+      "label": "use_8step_lora",
+      "value": false,
+      "default": false,
+      "required": false,
+      "group": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "ai: Boolean Input",
+    "_meta": {
+      "title": "Bool Input"
+    }
+  },
+  "1425": {
+    "inputs": {
+      "cond": [
+        "1427",
+        0
+      ],
+      "tt_value": [
+        "1420",
+        0
+      ],
+      "ff_value": [
+        "769",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "1427": {
+    "inputs": {
+      "operator": "and",
+      "bool_a": [
+        "1422",
+        0
+      ],
+      "bool_b": [
+        "778",
+        0
+      ]
+    },
+    "class_type": "ai: LogicalOperators",
+    "_meta": {
+      "title": "Logical Operators"
     }
   },
   "855:0": {
@@ -4224,7 +4292,7 @@
       "required": false,
       "nullable": true,
       "default_is_null": true,
-      "actived": false,
+      "actived": true,
       "group": [
         "208",
         0
@@ -4359,8 +4427,8 @@
       "value": 1,
       "default": 1,
       "required": false,
-      "max_cond": "none",
-      "maximum": 0,
+      "max_cond": "le",
+      "maximum": 1,
       "min_cond": "ge",
       "minimum": 0,
       "multiple_of": 0,
@@ -4377,9 +4445,9 @@
   "1077:8": {
     "inputs": {
       "label": "mask",
-      "image": "hgrident.png",
+      "image": "mask_1024x1024.png",
       "channel": "blue",
-      "actived": false,
+      "actived": true,
       "required": false,
       "group": [
         "1077:0",
@@ -4476,7 +4544,7 @@
       "required": false,
       "nullable": true,
       "default_is_null": true,
-      "actived": false,
+      "actived": true,
       "group": [
         "208",
         0
@@ -4490,7 +4558,7 @@
   "1078:1": {
     "inputs": {
       "label": "image",
-      "image": "adog.png",
+      "image": "mediu.jpg",
       "actived": true,
       "required": true,
       "group": [
@@ -4611,8 +4679,8 @@
       "value": 1,
       "default": 1,
       "required": false,
-      "max_cond": "none",
-      "maximum": 0,
+      "max_cond": "le",
+      "maximum": 1,
       "min_cond": "ge",
       "minimum": 0,
       "multiple_of": 0,
@@ -4629,7 +4697,7 @@
   "1078:8": {
     "inputs": {
       "label": "mask",
-      "image": "hgrident.png",
+      "image": "mask_1024x1024.png",
       "channel": "blue",
       "actived": true,
       "required": false,
@@ -4863,8 +4931,8 @@
       "value": 1,
       "default": 1,
       "required": false,
-      "max_cond": "none",
-      "maximum": 0,
+      "max_cond": "le",
+      "maximum": 1,
       "min_cond": "ge",
       "minimum": 0,
       "multiple_of": 0,
@@ -5115,8 +5183,8 @@
       "value": 1,
       "default": 1,
       "required": false,
-      "max_cond": "none",
-      "maximum": 0,
+      "max_cond": "le",
+      "maximum": 1,
       "min_cond": "ge",
       "minimum": 0,
       "multiple_of": 0,
