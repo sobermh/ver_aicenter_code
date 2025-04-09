@@ -4,3 +4,8 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile.nodebase
+  ai-ct-base:
+    image: ai-ct-base:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile.ctbase
