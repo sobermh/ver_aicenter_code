@@ -16,7 +16,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -38,7 +38,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -60,7 +60,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -82,7 +82,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -104,7 +104,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -126,7 +126,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -148,7 +148,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -170,7 +170,7 @@ services:
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv -- python  -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync -- python  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
