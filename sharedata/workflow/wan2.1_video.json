@@ -1,0 +1,1138 @@
+{
+  "55": {
+    "inputs": {
+      "unet_name": "wan2.1_i2v_720p_14B_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "56": {
+    "inputs": {
+      "model": [
+        "161",
+        0
+      ],
+      "clip": [
+        "60",
+        0
+      ],
+      "vae": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "58": {
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "60": {
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "65": {
+    "inputs": {
+      "base_ctx": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "66": {
+    "inputs": {
+      "width": [
+        "136",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "length": [
+        "153",
+        0
+      ],
+      "batch_size": 1,
+      "positive": [
+        "104",
+        0
+      ],
+      "negative": [
+        "103",
+        0
+      ],
+      "vae": [
+        "65",
+        3
+      ],
+      "clip_vision_output": [
+        "68",
+        0
+      ],
+      "start_image": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "WanImageToVideo",
+    "_meta": {
+      "title": "Wan图像到视频"
+    }
+  },
+  "67": {
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "加载CLIP视觉"
+    }
+  },
+  "68": {
+    "inputs": {
+      "crop": "none",
+      "clip_vision": [
+        "67",
+        0
+      ],
+      "image": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP视觉编码"
+    }
+  },
+  "69": {
+    "inputs": {
+      "value": "t2v",
+      "discriminator": true
+    },
+    "class_type": "ai: Input Root",
+    "_meta": {
+      "title": "Root"
+    }
+  },
+  "72": {
+    "inputs": {
+      "label": "i2v",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "75": {
+    "inputs": {
+      "label": "image",
+      "image": "wan2.1_720_input.d095e4bd.jpg",
+      "actived": false,
+      "required": true,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "86": {
+    "inputs": {
+      "label": "prompt",
+      "value": "a girl eat food",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "88": {
+    "inputs": {
+      "base_ctx": [
+        "65",
+        0
+      ],
+      "positive": [
+        "66",
+        0
+      ],
+      "negative": [
+        "66",
+        1
+      ],
+      "latent": [
+        "66",
+        2
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "94": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "95": {
+    "inputs": {
+      "cond": [
+        "94",
+        0
+      ],
+      "tt_value": [
+        "88",
+        0
+      ],
+      "ff_value": [
+        "110",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "98": {
+    "inputs": {
+      "seed": [
+        "178",
+        0
+      ],
+      "steps": [
+        "170",
+        0
+      ],
+      "cfg": [
+        "185",
+        0
+      ],
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "197",
+        0
+      ],
+      "positive": [
+        "99",
+        4
+      ],
+      "negative": [
+        "99",
+        5
+      ],
+      "latent_image": [
+        "99",
+        6
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器"
+    }
+  },
+  "99": {
+    "inputs": {
+      "base_ctx": [
+        "95",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "100": {
+    "inputs": {
+      "samples": [
+        "98",
+        0
+      ],
+      "vae": [
+        "99",
+        3
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "101": {
+    "inputs": {
+      "label": "video",
+      "output_dir": "",
+      "fps": 16.000000000000004,
+      "lossless": false,
+      "quality": 90,
+      "method": "default",
+      "nullable": false,
+      "images": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "ai: Video Output",
+    "_meta": {
+      "title": "Video Output"
+    }
+  },
+  "103": {
+    "inputs": {
+      "text": "Overexposure, static, blurred details, subtitles, paintings, pictures, still, overall gray, worst quality, low quality, JPEG compression residue, ugly, mutilated, redundant fingers, poorly painted hands, poorly painted faces, deformed, disfigured, deformed limbs, fused fingers, cluttered background, three legs, a lot of people in the background, upside down",
+      "clip": [
+        "65",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "104": {
+    "inputs": {
+      "text": [
+        "122",
+        0
+      ],
+      "clip": [
+        "65",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "107": {
+    "inputs": {
+      "base_ctx": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "109": {
+    "inputs": {
+      "text": [
+        "122",
+        0
+      ],
+      "clip": [
+        "107",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "110": {
+    "inputs": {
+      "base_ctx": [
+        "107",
+        0
+      ],
+      "positive": [
+        "109",
+        0
+      ],
+      "negative": [
+        "111",
+        0
+      ],
+      "latent": [
+        "112",
+        0
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "111": {
+    "inputs": {
+      "text": "Overexposure, static, blurred details, subtitles, paintings, pictures, still, overall gray, worst quality, low quality, JPEG compression residue, ugly, mutilated, redundant fingers, poorly painted hands, poorly painted faces, deformed, disfigured, deformed limbs, fused fingers, cluttered background, three legs, a lot of people in the background, upside down",
+      "clip": [
+        "107",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "112": {
+    "inputs": {
+      "width": [
+        "136",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "length": [
+        "153",
+        0
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyHunyuanLatentVideo",
+    "_meta": {
+      "title": "空Latent视频（混元）"
+    }
+  },
+  "121": {
+    "inputs": {
+      "label": "prompt",
+      "value": "a girl eat food",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "122": {
+    "inputs": {
+      "select": [
+        "123",
+        0
+      ],
+      "input0": [
+        "121",
+        0
+      ],
+      "input1": [
+        "86",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "123": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "126": {
+    "inputs": {
+      "label": "t2v",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "130": {
+    "inputs": {
+      "label": "width",
+      "value": 832,
+      "default": 832,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "131": {
+    "inputs": {
+      "label": "width",
+      "value": 832,
+      "default": 832,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "133": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "136": {
+    "inputs": {
+      "select": [
+        "133",
+        0
+      ],
+      "input0": [
+        "130",
+        0
+      ],
+      "input1": [
+        "131",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "140": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "141": {
+    "inputs": {
+      "select": [
+        "140",
+        0
+      ],
+      "input0": [
+        "143",
+        0
+      ],
+      "input1": [
+        "144",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "143": {
+    "inputs": {
+      "label": "height",
+      "value": 480,
+      "default": 480,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "144": {
+    "inputs": {
+      "label": "height",
+      "value": 480,
+      "default": 480,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "149": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "150": {
+    "inputs": {
+      "label": "length",
+      "value": 33,
+      "default": 33,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "151": {
+    "inputs": {
+      "label": "length",
+      "value": 33,
+      "default": 33,
+      "required": true,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "153": {
+    "inputs": {
+      "select": [
+        "149",
+        0
+      ],
+      "input0": [
+        "151",
+        0
+      ],
+      "input1": [
+        "150",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "160": {
+    "inputs": {
+      "unet_name": "wan2.1_t2v_14B_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "161": {
+    "inputs": {
+      "cond": [
+        "164",
+        0
+      ],
+      "tt_value": [
+        "55",
+        0
+      ],
+      "ff_value": [
+        "160",
+        0
+      ]
+    },
+    "class_type": "ai: ConditionalBranch",
+    "_meta": {
+      "title": "Conditional Branch"
+    }
+  },
+  "164": {
+    "inputs": {
+      "neg": true,
+      "value": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: IsNone",
+    "_meta": {
+      "title": "Is None"
+    }
+  },
+  "169": {
+    "inputs": {
+      "label": "step",
+      "value": 30,
+      "default": 30,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "170": {
+    "inputs": {
+      "select": [
+        "172",
+        0
+      ],
+      "input0": [
+        "169",
+        0
+      ],
+      "input1": [
+        "171",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "171": {
+    "inputs": {
+      "label": "step",
+      "value": 30,
+      "default": 20,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "172": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "175": {
+    "inputs": {
+      "label": "seed",
+      "value": 1990,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "176": {
+    "inputs": {
+      "label": "seed",
+      "value": 1990,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "177": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "178": {
+    "inputs": {
+      "select": [
+        "177",
+        0
+      ],
+      "input0": [
+        "175",
+        0
+      ],
+      "input1": [
+        "176",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "181": {
+    "inputs": {
+      "label": "guidance",
+      "value": 6.000000000000002,
+      "default": 6.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "182": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "184": {
+    "inputs": {
+      "label": "guidance",
+      "value": 6.000000000000002,
+      "default": 6.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "185": {
+    "inputs": {
+      "select": [
+        "182",
+        0
+      ],
+      "input0": [
+        "181",
+        0
+      ],
+      "input1": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "191": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "126",
+        0
+      ],
+      "group_1": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "192": {
+    "inputs": {
+      "label": "shift",
+      "value": 8.000000000000002,
+      "default": 8.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "194": {
+    "inputs": {
+      "select": [
+        "191",
+        0
+      ],
+      "input0": [
+        "192",
+        0
+      ],
+      "input1": [
+        "195",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "195": {
+    "inputs": {
+      "label": "shift",
+      "value": 8.000000000000002,
+      "default": 8.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "197": {
+    "inputs": {
+      "shift": [
+        "194",
+        0
+      ],
+      "model": [
+        "99",
+        1
+      ]
+    },
+    "class_type": "ModelSamplingSD3",
+    "_meta": {
+      "title": "采样算法（SD3）"
+    }
+  }
+}
