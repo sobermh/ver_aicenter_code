@@ -887,7 +887,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": 1990,
+      "value": 1744,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -907,7 +907,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": 1990,
+      "value": 1744,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1133,6 +1133,21 @@
     "class_type": "ModelSamplingSD3",
     "_meta": {
       "title": "采样算法（SD3）"
+    }
+  },
+  "199": {
+    "inputs": {
+      "label": "last_seed",
+      "value": [
+        "178",
+        0
+      ],
+      "nullable": false,
+      "output": ""
+    },
+    "class_type": "ai: IntOutput",
+    "_meta": {
+      "title": "Int Output"
     }
   }
 }
