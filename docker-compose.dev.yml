@@ -79,7 +79,7 @@ services:
       [
         "bash",
         "-c",
-        'uv run --no-sync -- python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(uv run --no-sync -- python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude "*/node/*" --reload-exclude "*/tests/*" --reload-include "config/*.yml" --reload-include "../sharedata/workflow/*.json"',
+        'uv run --no-sync -- python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5678 "$(uv run --no-sync -- python -c "import sysconfig; print(sysconfig.get_paths()[\"scripts\"])")/uvicorn" api:app --host 0.0.0.0 --port 6199 --reload --reload-exclude "*/node/*" --reload-exclude "*/tests/*" --reload-include "config/*.yml"',
       ]
 
   ai-webserver-dev:
