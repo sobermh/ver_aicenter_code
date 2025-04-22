@@ -12,7 +12,7 @@
   "56": {
     "inputs": {
       "model": [
-        "161",
+        "230",
         0
       ],
       "clip": [
@@ -64,7 +64,7 @@
   "66": {
     "inputs": {
       "width": [
-        "136",
+        "298",
         0
       ],
       "height": [
@@ -130,7 +130,7 @@
   },
   "69": {
     "inputs": {
-      "value": "t2v",
+      "value": "i2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -161,7 +161,7 @@
     "inputs": {
       "label": "image",
       "image": "wan2.1_720_input.d095e4bd.jpg",
-      "actived": false,
+      "actived": true,
       "required": true,
       "group": [
         "72",
@@ -176,7 +176,7 @@
   "86": {
     "inputs": {
       "label": "prompt",
-      "value": "a girl eat food",
+      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -216,39 +216,6 @@
       "title": "Context Build"
     }
   },
-  "94": {
-    "inputs": {
-      "neg": true,
-      "value": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: IsNone",
-    "_meta": {
-      "title": "Is None"
-    }
-  },
-  "95": {
-    "inputs": {
-      "cond": [
-        "94",
-        0
-      ],
-      "tt_value": [
-        "88",
-        0
-      ],
-      "ff_value": [
-        "110",
-        0
-      ]
-    },
-    "class_type": "ai: ConditionalBranch",
-    "_meta": {
-      "title": "Conditional Branch"
-    }
-  },
   "98": {
     "inputs": {
       "seed": [
@@ -267,7 +234,7 @@
       "scheduler": "simple",
       "denoise": 1,
       "model": [
-        "197",
+        "307",
         0
       ],
       "positive": [
@@ -291,7 +258,7 @@
   "99": {
     "inputs": {
       "base_ctx": [
-        "95",
+        "259",
         0
       ]
     },
@@ -351,7 +318,7 @@
   "104": {
     "inputs": {
       "text": [
-        "122",
+        "295",
         0
       ],
       "clip": [
@@ -379,7 +346,7 @@
   "109": {
     "inputs": {
       "text": [
-        "122",
+        "295",
         0
       ],
       "clip": [
@@ -432,7 +399,7 @@
   "112": {
     "inputs": {
       "width": [
-        "136",
+        "298",
         0
       ],
       "height": [
@@ -453,7 +420,7 @@
   "121": {
     "inputs": {
       "label": "prompt",
-      "value": "a girl eat food",
+      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -467,43 +434,6 @@
     "class_type": "ai: String Input",
     "_meta": {
       "title": "String Input"
-    }
-  },
-  "122": {
-    "inputs": {
-      "select": [
-        "123",
-        0
-      ],
-      "input0": [
-        "121",
-        0
-      ],
-      "input1": [
-        "86",
-        0
-      ]
-    },
-    "class_type": "ai: GeneralSwitch",
-    "_meta": {
-      "title": "General Switch"
-    }
-  },
-  "123": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
     }
   },
   "126": {
@@ -528,7 +458,7 @@
   "130": {
     "inputs": {
       "label": "width",
-      "value": 832,
+      "value": 720,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -549,7 +479,7 @@
   "131": {
     "inputs": {
       "label": "width",
-      "value": 832,
+      "value": 720,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -567,72 +497,22 @@
       "title": "Int Input"
     }
   },
-  "133": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "136": {
-    "inputs": {
-      "select": [
-        "133",
-        0
-      ],
-      "input0": [
-        "130",
-        0
-      ],
-      "input1": [
-        "131",
-        0
-      ]
-    },
-    "class_type": "ai: GeneralSwitch",
-    "_meta": {
-      "title": "General Switch"
-    }
-  },
-  "140": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "141": {
     "inputs": {
       "select": [
-        "140",
+        "299",
         0
       ],
       "input0": [
-        "143",
+        "144",
         0
       ],
       "input1": [
-        "144",
+        "143",
+        0
+      ],
+      "input2": [
+        "269",
         0
       ]
     },
@@ -644,7 +524,7 @@
   "143": {
     "inputs": {
       "label": "height",
-      "value": 480,
+      "value": 1280,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -665,7 +545,7 @@
   "144": {
     "inputs": {
       "label": "height",
-      "value": 480,
+      "value": 1280,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -681,23 +561,6 @@
     "class_type": "ai: Int Input",
     "_meta": {
       "title": "Int Input"
-    }
-  },
-  "149": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
     }
   },
   "150": {
@@ -745,15 +608,19 @@
   "153": {
     "inputs": {
       "select": [
-        "149",
+        "300",
         0
       ],
       "input0": [
-        "151",
+        "150",
         0
       ],
       "input1": [
-        "150",
+        "151",
+        0
+      ],
+      "input2": [
+        "270",
         0
       ]
     },
@@ -772,43 +639,10 @@
       "title": "UNet加载器"
     }
   },
-  "161": {
-    "inputs": {
-      "cond": [
-        "164",
-        0
-      ],
-      "tt_value": [
-        "55",
-        0
-      ],
-      "ff_value": [
-        "160",
-        0
-      ]
-    },
-    "class_type": "ai: ConditionalBranch",
-    "_meta": {
-      "title": "Conditional Branch"
-    }
-  },
-  "164": {
-    "inputs": {
-      "neg": true,
-      "value": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: IsNone",
-    "_meta": {
-      "title": "Is None"
-    }
-  },
   "169": {
     "inputs": {
       "label": "step",
-      "value": 30,
+      "value": 20,
       "default": 30,
       "required": false,
       "max_cond": "none",
@@ -829,15 +663,19 @@
   "170": {
     "inputs": {
       "select": [
-        "172",
+        "301",
         0
       ],
       "input0": [
-        "169",
+        "171",
         0
       ],
       "input1": [
-        "171",
+        "169",
+        0
+      ],
+      "input2": [
+        "271",
         0
       ]
     },
@@ -849,7 +687,7 @@
   "171": {
     "inputs": {
       "label": "step",
-      "value": 30,
+      "value": 20,
       "default": 20,
       "required": false,
       "max_cond": "none",
@@ -867,27 +705,10 @@
       "title": "Int Input"
     }
   },
-  "172": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "175": {
     "inputs": {
       "label": "seed",
-      "value": 1744,
+      "value": -359340510424258,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -907,7 +728,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": 1744,
+      "value": -359340510424258,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -924,35 +745,22 @@
       "title": "Seed Input"
     }
   },
-  "177": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "178": {
     "inputs": {
       "select": [
-        "177",
+        "302",
         0
       ],
       "input0": [
-        "175",
+        "176",
         0
       ],
       "input1": [
-        "176",
+        "175",
+        0
+      ],
+      "input2": [
+        "272",
         0
       ]
     },
@@ -964,7 +772,7 @@
   "181": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 3.000000000000001,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -982,27 +790,10 @@
       "title": "Float Input"
     }
   },
-  "182": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "184": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 3.000000000000001,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -1023,38 +814,25 @@
   "185": {
     "inputs": {
       "select": [
-        "182",
+        "303",
         0
       ],
       "input0": [
-        "181",
+        "184",
         0
       ],
       "input1": [
-        "184",
+        "181",
+        0
+      ],
+      "input2": [
+        "273",
         0
       ]
     },
     "class_type": "ai: GeneralSwitch",
     "_meta": {
       "title": "General Switch"
-    }
-  },
-  "191": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "126",
-        0
-      ],
-      "group_1": [
-        "72",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
     }
   },
   "192": {
@@ -1081,15 +859,19 @@
   "194": {
     "inputs": {
       "select": [
-        "191",
+        "304",
         0
       ],
       "input0": [
-        "192",
+        "195",
         0
       ],
       "input1": [
-        "195",
+        "192",
+        0
+      ],
+      "input2": [
+        "274",
         0
       ]
     },
@@ -1119,7 +901,715 @@
       "title": "Float Input"
     }
   },
-  "197": {
+  "199": {
+    "inputs": {
+      "label": "last_seed",
+      "value": [
+        "178",
+        0
+      ],
+      "nullable": false,
+      "output": ""
+    },
+    "class_type": "ai: IntOutput",
+    "_meta": {
+      "title": "Int Output"
+    }
+  },
+  "203": {
+    "inputs": {
+      "label": "flf2v",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "205": {
+    "inputs": {
+      "label": "first_image",
+      "image": "flf2v_input_first_frame.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "206": {
+    "inputs": {
+      "label": "last_image",
+      "image": "flf2v_input_last_frame.png",
+      "actived": true,
+      "required": true,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "230": {
+    "inputs": {
+      "select": [
+        "291",
+        0
+      ],
+      "input0": [
+        "55",
+        0
+      ],
+      "input1": [
+        "160",
+        0
+      ],
+      "input2": [
+        "238",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "238": {
+    "inputs": {
+      "unet_name": "wan2.1_flf2v_720p_14B_fp16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "241": {
+    "inputs": {
+      "text": [
+        "295",
+        0
+      ],
+      "clip": [
+        "251",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "242": {
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走,过曝，",
+      "clip": [
+        "251",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "243": {
+    "inputs": {
+      "base_ctx": [
+        "251",
+        0
+      ],
+      "vae": [
+        "251",
+        3
+      ],
+      "positive": [
+        "260",
+        0
+      ],
+      "negative": [
+        "260",
+        1
+      ],
+      "latent": [
+        "260",
+        2
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "251": {
+    "inputs": {
+      "base_ctx": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "259": {
+    "inputs": {
+      "select": [
+        "293",
+        0
+      ],
+      "input0": [
+        "88",
+        0
+      ],
+      "input1": [
+        "110",
+        0
+      ],
+      "input2": [
+        "243",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "260": {
+    "inputs": {
+      "width": [
+        "298",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "length": [
+        "153",
+        0
+      ],
+      "batch_size": 1,
+      "positive": [
+        "241",
+        0
+      ],
+      "negative": [
+        "242",
+        0
+      ],
+      "vae": [
+        "251",
+        3
+      ],
+      "clip_vision_start_image": [
+        "262",
+        0
+      ],
+      "clip_vision_end_image": [
+        "265",
+        0
+      ],
+      "start_image": [
+        "205",
+        0
+      ],
+      "end_image": [
+        "206",
+        0
+      ]
+    },
+    "class_type": "WanFirstLastFrameToVideo",
+    "_meta": {
+      "title": "WanFirstLastFrameToVideo"
+    }
+  },
+  "261": {
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "加载CLIP视觉"
+    }
+  },
+  "262": {
+    "inputs": {
+      "crop": "none",
+      "clip_vision": [
+        "261",
+        0
+      ],
+      "image": [
+        "205",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP视觉编码"
+    }
+  },
+  "265": {
+    "inputs": {
+      "crop": "none",
+      "clip_vision": [
+        "261",
+        0
+      ],
+      "image": [
+        "206",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP视觉编码"
+    }
+  },
+  "267": {
+    "inputs": {
+      "label": "prompt",
+      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "268": {
+    "inputs": {
+      "label": "width",
+      "value": 720,
+      "default": 720,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "269": {
+    "inputs": {
+      "label": "height",
+      "value": 1280,
+      "default": 1280,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "270": {
+    "inputs": {
+      "label": "length",
+      "value": 33,
+      "default": 33,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "271": {
+    "inputs": {
+      "label": "step",
+      "value": 20,
+      "default": 20,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "272": {
+    "inputs": {
+      "label": "seed",
+      "value": -359340510424258,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "273": {
+    "inputs": {
+      "label": "guidance",
+      "value": 3.000000000000001,
+      "default": 3.000000000000001,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "274": {
+    "inputs": {
+      "label": "shift",
+      "value": 8.000000000000002,
+      "default": 8.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "291": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "293": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "294": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "295": {
+    "inputs": {
+      "select": [
+        "294",
+        0
+      ],
+      "input0": [
+        "86",
+        0
+      ],
+      "input1": [
+        "121",
+        0
+      ],
+      "input2": [
+        "267",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "296": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "298": {
+    "inputs": {
+      "select": [
+        "296",
+        0
+      ],
+      "input0": [
+        "131",
+        0
+      ],
+      "input1": [
+        "130",
+        0
+      ],
+      "input2": [
+        "268",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "299": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "300": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "301": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "302": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "303": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "304": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "307": {
     "inputs": {
       "shift": [
         "194",
@@ -1133,20 +1623,6 @@
     "class_type": "ModelSamplingSD3",
     "_meta": {
       "title": "采样算法（SD3）"
-    }
-  },
-  "199": {
-    "inputs": {
-      "label": "last_seed",
-      "value": [
-        "178",
-        0
-      ],
-      "nullable": false
-    },
-    "class_type": "ai: IntOutput",
-    "_meta": {
-      "title": "Int Output"
     }
   }
 }
