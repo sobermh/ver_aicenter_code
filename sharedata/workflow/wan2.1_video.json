@@ -1535,7 +1535,7 @@
   },
   "327": {
     "inputs": {
-      "label": "reference_image",
+      "label": "reference_image1",
       "image": "fox_girl.webp",
       "actived": true,
       "required": true,
