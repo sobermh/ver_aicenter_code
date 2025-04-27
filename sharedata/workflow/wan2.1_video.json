@@ -130,7 +130,7 @@
   },
   "69": {
     "inputs": {
-      "value": "i2v",
+      "value": "fun2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -176,7 +176,7 @@
   "86": {
     "inputs": {
       "label": "prompt",
-      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
+      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -420,7 +420,7 @@
   "121": {
     "inputs": {
       "label": "prompt",
-      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
+      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -458,7 +458,7 @@
   "130": {
     "inputs": {
       "label": "width",
-      "value": 720,
+      "value": 512,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -479,7 +479,7 @@
   "131": {
     "inputs": {
       "label": "width",
-      "value": 720,
+      "value": 512,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -500,7 +500,7 @@
   "141": {
     "inputs": {
       "select": [
-        "299",
+        "423",
         0
       ],
       "input0": [
@@ -514,6 +514,14 @@
       "input2": [
         "269",
         0
+      ],
+      "input3": [
+        "332",
+        0
+      ],
+      "input4": [
+        "411",
+        0
       ]
     },
     "class_type": "ai: GeneralSwitch",
@@ -524,7 +532,7 @@
   "143": {
     "inputs": {
       "label": "height",
-      "value": 1280,
+      "value": 512,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -545,7 +553,7 @@
   "144": {
     "inputs": {
       "label": "height",
-      "value": 1280,
+      "value": 512,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -566,7 +574,7 @@
   "150": {
     "inputs": {
       "label": "length",
-      "value": 33,
+      "value": 81,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -587,7 +595,7 @@
   "151": {
     "inputs": {
       "label": "length",
-      "value": 33,
+      "value": 81,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -608,7 +616,7 @@
   "153": {
     "inputs": {
       "select": [
-        "300",
+        "424",
         0
       ],
       "input0": [
@@ -621,6 +629,14 @@
       ],
       "input2": [
         "270",
+        0
+      ],
+      "input3": [
+        "333",
+        0
+      ],
+      "input4": [
+        "412",
         0
       ]
     },
@@ -663,7 +679,7 @@
   "170": {
     "inputs": {
       "select": [
-        "301",
+        "425",
         0
       ],
       "input0": [
@@ -676,6 +692,14 @@
       ],
       "input2": [
         "271",
+        0
+      ],
+      "input3": [
+        "334",
+        0
+      ],
+      "input4": [
+        "414",
         0
       ]
     },
@@ -708,7 +732,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": -359340510424258,
+      "value": 946959005559626,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -728,7 +752,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": -359340510424258,
+      "value": 946959005559626,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -748,7 +772,7 @@
   "178": {
     "inputs": {
       "select": [
-        "302",
+        "426",
         0
       ],
       "input0": [
@@ -762,6 +786,14 @@
       "input2": [
         "272",
         0
+      ],
+      "input3": [
+        "335",
+        0
+      ],
+      "input4": [
+        "415",
+        0
       ]
     },
     "class_type": "ai: GeneralSwitch",
@@ -772,7 +804,7 @@
   "181": {
     "inputs": {
       "label": "guidance",
-      "value": 3.000000000000001,
+      "value": 6.000000000000002,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -793,7 +825,7 @@
   "184": {
     "inputs": {
       "label": "guidance",
-      "value": 3.000000000000001,
+      "value": 6.000000000000002,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -814,7 +846,7 @@
   "185": {
     "inputs": {
       "select": [
-        "303",
+        "427",
         0
       ],
       "input0": [
@@ -827,6 +859,14 @@
       ],
       "input2": [
         "273",
+        0
+      ],
+      "input3": [
+        "336",
+        0
+      ],
+      "input4": [
+        "416",
         0
       ]
     },
@@ -859,7 +899,7 @@
   "194": {
     "inputs": {
       "select": [
-        "304",
+        "428",
         0
       ],
       "input0": [
@@ -872,6 +912,14 @@
       ],
       "input2": [
         "274",
+        0
+      ],
+      "input3": [
+        "337",
+        0
+      ],
+      "input4": [
+        "417",
         0
       ]
     },
@@ -970,7 +1018,7 @@
   "230": {
     "inputs": {
       "select": [
-        "291",
+        "371",
         0
       ],
       "input0": [
@@ -983,6 +1031,14 @@
       ],
       "input2": [
         "238",
+        0
+      ],
+      "input3": [
+        "372",
+        0
+      ],
+      "input4": [
+        "419",
         0
       ]
     },
@@ -1073,7 +1129,7 @@
   "259": {
     "inputs": {
       "select": [
-        "293",
+        "369",
         0
       ],
       "input0": [
@@ -1086,6 +1142,14 @@
       ],
       "input2": [
         "243",
+        0
+      ],
+      "input3": [
+        "350",
+        0
+      ],
+      "input4": [
+        "382",
         0
       ]
     },
@@ -1189,7 +1253,7 @@
   "267": {
     "inputs": {
       "label": "prompt",
-      "value": "CG animation style, a small blue bird takes off from the ground, flapping its wings. The bird’s feathers are delicate, with a unique pattern on its chest. The background shows a blue sky with white clouds under bright sunshine. The camera follows the bird upward, capturing its flight and the vastness of the sky from a close-up, low-angle perspective",
+      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -1208,7 +1272,7 @@
   "268": {
     "inputs": {
       "label": "width",
-      "value": 720,
+      "value": 512,
       "default": 720,
       "required": false,
       "max_cond": "none",
@@ -1229,7 +1293,7 @@
   "269": {
     "inputs": {
       "label": "height",
-      "value": 1280,
+      "value": 512,
       "default": 1280,
       "required": false,
       "max_cond": "none",
@@ -1250,7 +1314,7 @@
   "270": {
     "inputs": {
       "label": "length",
-      "value": 33,
+      "value": 81,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -1292,7 +1356,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": -359340510424258,
+      "value": 946959005559626,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1312,7 +1376,7 @@
   "273": {
     "inputs": {
       "label": "guidance",
-      "value": 3.000000000000001,
+      "value": 6.000000000000002,
       "default": 3.000000000000001,
       "required": false,
       "max_cond": "le",
@@ -1351,73 +1415,10 @@
       "title": "Float Input"
     }
   },
-  "291": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "293": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "294": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "295": {
     "inputs": {
       "select": [
-        "294",
+        "421",
         0
       ],
       "input0": [
@@ -1431,6 +1432,14 @@
       "input2": [
         "267",
         0
+      ],
+      "input3": [
+        "316",
+        0
+      ],
+      "input4": [
+        "377",
+        0
       ]
     },
     "class_type": "ai: GeneralSwitch",
@@ -1438,31 +1447,10 @@
       "title": "General Switch"
     }
   },
-  "296": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
   "298": {
     "inputs": {
       "select": [
-        "296",
+        "422",
         0
       ],
       "input0": [
@@ -1476,137 +1464,19 @@
       "input2": [
         "268",
         0
+      ],
+      "input3": [
+        "331",
+        0
+      ],
+      "input4": [
+        "410",
+        0
       ]
     },
     "class_type": "ai: GeneralSwitch",
     "_meta": {
       "title": "General Switch"
-    }
-  },
-  "299": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "300": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "301": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "302": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "303": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
-    }
-  },
-  "304": {
-    "inputs": {
-      "mode": "first",
-      "group_0": [
-        "72",
-        0
-      ],
-      "group_1": [
-        "126",
-        0
-      ],
-      "group_2": [
-        "203",
-        0
-      ]
-    },
-    "class_type": "ai: Any Group",
-    "_meta": {
-      "title": "Any Group"
     }
   },
   "307": {
@@ -1623,6 +1493,1147 @@
     "class_type": "ModelSamplingSD3",
     "_meta": {
       "title": "采样算法（SD3）"
+    }
+  },
+  "316": {
+    "inputs": {
+      "label": "prompt",
+      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "320": {
+    "inputs": {
+      "label": "v2v",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "327": {
+    "inputs": {
+      "label": "reference_image",
+      "image": "fox_girl.webp",
+      "actived": true,
+      "required": true,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "331": {
+    "inputs": {
+      "label": "width",
+      "value": 480,
+      "default": 480,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "332": {
+    "inputs": {
+      "label": "height",
+      "value": 832,
+      "default": 832,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "333": {
+    "inputs": {
+      "label": "length",
+      "value": 81,
+      "default": 81,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "334": {
+    "inputs": {
+      "label": "step",
+      "value": 40,
+      "default": 40,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "335": {
+    "inputs": {
+      "label": "seed",
+      "value": -264093413131718,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "336": {
+    "inputs": {
+      "label": "guidance",
+      "value": 3.000000000000001,
+      "default": 3.000000000000001,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "337": {
+    "inputs": {
+      "label": "shift",
+      "value": 8.000000000000002,
+      "default": 8.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "340": {
+    "inputs": {
+      "text": [
+        "295",
+        0
+      ],
+      "clip": [
+        "348",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "342": {
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走,过曝，",
+      "clip": [
+        "348",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "348": {
+    "inputs": {
+      "base_ctx": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "350": {
+    "inputs": {
+      "base_ctx": [
+        "348",
+        0
+      ],
+      "vae": [
+        "348",
+        3
+      ],
+      "positive": [
+        "354",
+        0
+      ],
+      "negative": [
+        "354",
+        1
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "354": {
+    "inputs": {
+      "width": [
+        "298",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "length": [
+        "153",
+        0
+      ],
+      "batch_size": 1,
+      "strength": 1,
+      "positive": [
+        "340",
+        0
+      ],
+      "negative": [
+        "342",
+        0
+      ],
+      "vae": [
+        "348",
+        3
+      ],
+      "control_video": [
+        "375",
+        0
+      ],
+      "control_masks": [
+        "359",
+        1
+      ],
+      "reference_image": [
+        "327",
+        0
+      ]
+    },
+    "class_type": "WanVaceToVideo",
+    "_meta": {
+      "title": "WanVaceToVideo"
+    }
+  },
+  "357": {
+    "inputs": {
+      "prompt": [
+        "362",
+        0
+      ],
+      "sort_method": "left_to_right",
+      "bbox_select": "all",
+      "select_index": "0,",
+      "image": [
+        "375",
+        0
+      ],
+      "florence2_model": [
+        "358",
+        0
+      ]
+    },
+    "class_type": "LayerMask: ObjectDetectorFL2",
+    "_meta": {
+      "title": "图层遮罩：对象检测器 Florence2（高级）"
+    }
+  },
+  "358": {
+    "inputs": {
+      "version": "Florence-2-Flux-Large"
+    },
+    "class_type": "LayerMask: LoadFlorence2Model",
+    "_meta": {
+      "title": "图层遮罩：加载Florence2模型（高级）"
+    }
+  },
+  "359": {
+    "inputs": {
+      "sam2_model": "sam2.1_hiera_base_plus.safetensors",
+      "precision": "fp16",
+      "bbox_select": "all",
+      "select_index": "0,",
+      "cache_model": false,
+      "detail_method": "VITMatte",
+      "detail_erode": 6,
+      "detail_dilate": 4,
+      "black_point": 0.15,
+      "white_point": 0.99,
+      "process_detail": true,
+      "device": "cuda",
+      "max_megapixels": 2,
+      "bboxes": [
+        "357",
+        0
+      ]
+    },
+    "class_type": "LayerMask: SAM2Ultra",
+    "_meta": {
+      "title": "图层遮罩：SAM2 Ultra"
+    }
+  },
+  "362": {
+    "inputs": {
+      "label": "segement_prompt",
+      "value": "man",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "369": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "371": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "372": {
+    "inputs": {
+      "unet_name": "wan2.1-vace_1.3B-Preview.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "375": {
+    "inputs": {
+      "label": "control_video",
+      "video": "furen.mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "actived": true,
+      "required": true,
+      "format": "AnimateDiff",
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: VideoInput",
+    "_meta": {
+      "title": "Video Input"
+    }
+  },
+  "377": {
+    "inputs": {
+      "label": "prompt",
+      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "default": "",
+      "required": true,
+      "min_length": 0,
+      "max_length": 0,
+      "pattern": "",
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: String Input",
+    "_meta": {
+      "title": "String Input"
+    }
+  },
+  "379": {
+    "inputs": {
+      "label": "fun2v",
+      "value": "",
+      "discriminator": false,
+      "required": true,
+      "nullable": false,
+      "default_is_null": false,
+      "actived": true,
+      "group": [
+        "69",
+        0
+      ]
+    },
+    "class_type": "ai: Input Group",
+    "_meta": {
+      "title": "Input Group"
+    }
+  },
+  "382": {
+    "inputs": {
+      "base_ctx": [
+        "383",
+        0
+      ],
+      "vae": [
+        "383",
+        3
+      ],
+      "positive": [
+        "402",
+        0
+      ],
+      "negative": [
+        "402",
+        1
+      ],
+      "latent": [
+        "402",
+        2
+      ]
+    },
+    "class_type": "ai: Context Build",
+    "_meta": {
+      "title": "Context Build"
+    }
+  },
+  "383": {
+    "inputs": {
+      "base_ctx": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ai: Context Split",
+    "_meta": {
+      "title": "Context Split"
+    }
+  },
+  "387": {
+    "inputs": {
+      "text": [
+        "295",
+        0
+      ],
+      "clip": [
+        "383",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "388": {
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走,过曝，",
+      "clip": [
+        "383",
+        2
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "398": {
+    "inputs": {
+      "label": "reference_image",
+      "image": "fox_girl.webp",
+      "actived": true,
+      "required": true,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Image Input",
+    "_meta": {
+      "title": "Image Input"
+    }
+  },
+  "401": {
+    "inputs": {
+      "label": "control_video",
+      "video": "wan2.1_fun_control.mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "actived": true,
+      "required": true,
+      "format": "AnimateDiff",
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: VideoInput",
+    "_meta": {
+      "title": "Video Input"
+    }
+  },
+  "402": {
+    "inputs": {
+      "width": [
+        "298",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "length": [
+        "153",
+        0
+      ],
+      "batch_size": 1,
+      "positive": [
+        "387",
+        0
+      ],
+      "negative": [
+        "388",
+        0
+      ],
+      "vae": [
+        "383",
+        3
+      ],
+      "clip_vision_output": [
+        "405",
+        0
+      ],
+      "start_image": [
+        "435",
+        0
+      ],
+      "control_video": [
+        "438",
+        0
+      ]
+    },
+    "class_type": "WanFunControlToVideo",
+    "_meta": {
+      "title": "WanFunControlToVideo"
+    }
+  },
+  "404": {
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "加载CLIP视觉"
+    }
+  },
+  "405": {
+    "inputs": {
+      "crop": "none",
+      "clip_vision": [
+        "404",
+        0
+      ],
+      "image": [
+        "435",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP视觉编码"
+    }
+  },
+  "410": {
+    "inputs": {
+      "label": "width",
+      "value": 512,
+      "default": 512,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "411": {
+    "inputs": {
+      "label": "height",
+      "value": 512,
+      "default": 512,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "412": {
+    "inputs": {
+      "label": "length",
+      "value": 81,
+      "default": 81,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "none",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "414": {
+    "inputs": {
+      "label": "step",
+      "value": 40,
+      "default": 40,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 1,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Int Input",
+    "_meta": {
+      "title": "Int Input"
+    }
+  },
+  "415": {
+    "inputs": {
+      "label": "seed",
+      "value": 946959005559626,
+      "default": 0,
+      "required": false,
+      "max_cond": "none",
+      "maximum": 0,
+      "min_cond": "ge",
+      "minimum": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Seed Input",
+    "_meta": {
+      "title": "Seed Input"
+    }
+  },
+  "416": {
+    "inputs": {
+      "label": "guidance",
+      "value": 6.000000000000002,
+      "default": 3.000000000000001,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "417": {
+    "inputs": {
+      "label": "shift",
+      "value": 8.000000000000002,
+      "default": 8.000000000000002,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 15.000000000000004,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "419": {
+    "inputs": {
+      "unet_name": "wan2.1-Fun-14B-Control.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "421": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "422": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "423": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "424": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "425": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "426": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "427": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "428": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "435": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": [
+        "298",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "crop": "disabled",
+      "image": [
+        "398",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "缩放图像"
+    }
+  },
+  "437": {
+    "inputs": {
+      "preprocessor": "OpenposePreprocessor",
+      "resolution": 512,
+      "image": [
+        "401",
+        0
+      ]
+    },
+    "class_type": "AIO_Preprocessor",
+    "_meta": {
+      "title": "AIO Aux Preprocessor"
+    }
+  },
+  "438": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "width": [
+        "298",
+        0
+      ],
+      "height": [
+        "141",
+        0
+      ],
+      "crop": "disabled",
+      "image": [
+        "437",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "缩放图像"
     }
   }
 }
