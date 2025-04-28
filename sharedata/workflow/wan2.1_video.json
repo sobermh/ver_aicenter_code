@@ -1,7 +1,10 @@
 {
   "55": {
     "inputs": {
-      "unet_name": "wan2.1_i2v_720p_14B_bf16.safetensors",
+      "unet_name": [
+        "455",
+        0
+      ],
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
@@ -130,7 +133,7 @@
   },
   "69": {
     "inputs": {
-      "value": "fun2v",
+      "value": "i2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -285,9 +288,12 @@
   },
   "101": {
     "inputs": {
-      "label": "video",
+      "label": "videos",
       "output_dir": "",
-      "fps": 16.000000000000004,
+      "fps": [
+        "441",
+        0
+      ],
       "lossless": false,
       "quality": 90,
       "method": "default",
@@ -574,7 +580,7 @@
   "150": {
     "inputs": {
       "label": "length",
-      "value": 81,
+      "value": 49,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -595,7 +601,7 @@
   "151": {
     "inputs": {
       "label": "length",
-      "value": 81,
+      "value": 49,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -647,7 +653,10 @@
   },
   "160": {
     "inputs": {
-      "unet_name": "wan2.1_t2v_14B_bf16.safetensors",
+      "unet_name": [
+        "459",
+        0
+      ],
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
@@ -732,7 +741,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": 946959005559626,
+      "value": 938640864475502,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -752,7 +761,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": 946959005559626,
+      "value": 938640864475502,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1314,7 +1323,7 @@
   "270": {
     "inputs": {
       "label": "length",
-      "value": 81,
+      "value": 49,
       "default": 33,
       "required": false,
       "max_cond": "none",
@@ -1356,7 +1365,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": 946959005559626,
+      "value": 938640864475502,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1516,7 +1525,7 @@
   },
   "320": {
     "inputs": {
-      "label": "v2v",
+      "label": "vace2v",
       "value": "",
       "discriminator": false,
       "required": true,
@@ -1535,7 +1544,7 @@
   },
   "327": {
     "inputs": {
-      "label": "reference_image1",
+      "label": "reference_image",
       "image": "fox_girl.webp",
       "actived": true,
       "required": true,
@@ -2235,7 +2244,7 @@
   "412": {
     "inputs": {
       "label": "length",
-      "value": 81,
+      "value": 49,
       "default": 81,
       "required": false,
       "max_cond": "none",
@@ -2277,7 +2286,7 @@
   "415": {
     "inputs": {
       "label": "seed",
-      "value": 946959005559626,
+      "value": 938640864475502,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2634,6 +2643,233 @@
     "class_type": "ImageScale",
     "_meta": {
       "title": "缩放图像"
+    }
+  },
+  "439": {
+    "inputs": {
+      "label": "fps",
+      "value": [
+        "450",
+        0
+      ],
+      "default": 24.000000000000007,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 120.00000000000003,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "440": {
+    "inputs": {
+      "mode": "first",
+      "group_0": [
+        "72",
+        0
+      ],
+      "group_1": [
+        "126",
+        0
+      ],
+      "group_2": [
+        "203",
+        0
+      ],
+      "group_3": [
+        "320",
+        0
+      ],
+      "group_4": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Any Group",
+    "_meta": {
+      "title": "Any Group"
+    }
+  },
+  "441": {
+    "inputs": {
+      "select": [
+        "440",
+        0
+      ],
+      "input0": [
+        "439",
+        0
+      ],
+      "input1": [
+        "443",
+        0
+      ],
+      "input2": [
+        "444",
+        0
+      ],
+      "input3": [
+        "445",
+        0
+      ],
+      "input4": [
+        "446",
+        0
+      ]
+    },
+    "class_type": "ai: GeneralSwitch",
+    "_meta": {
+      "title": "General Switch"
+    }
+  },
+  "443": {
+    "inputs": {
+      "label": "fps",
+      "value": [
+        "450",
+        0
+      ],
+      "default": 24.000000000000007,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 120.00000000000003,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "444": {
+    "inputs": {
+      "label": "fps",
+      "value": [
+        "450",
+        0
+      ],
+      "default": 24.000000000000007,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 120.00000000000003,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "445": {
+    "inputs": {
+      "label": "fps",
+      "value": [
+        "450",
+        0
+      ],
+      "default": 24.000000000000007,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 120.00000000000003,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "446": {
+    "inputs": {
+      "label": "fps",
+      "value": [
+        "450",
+        0
+      ],
+      "default": 24.000000000000007,
+      "required": false,
+      "max_cond": "le",
+      "maximum": 120.00000000000003,
+      "min_cond": "ge",
+      "minimum": 0,
+      "multiple_of": 0,
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: Float Input",
+    "_meta": {
+      "title": "Float Input"
+    }
+  },
+  "450": {
+    "inputs": {
+      "value": 24.000000000000007,
+      "isnull": false
+    },
+    "class_type": "ai: Float Const",
+    "_meta": {
+      "title": "Float Const"
+    }
+  },
+  "455": {
+    "inputs": {
+      "label": "unet",
+      "definition": "wan2.1_standard:wan2.1_i2v_720p_14B_bf16.safetensors\nskyreels_standard:Wan2_1-SkyReels-V2-I2V-14B-720P_fp16.safetensors\nskyreels_df:Wan2_1-SkyReels-V2-DF-14B-720P_fp16.safetensors",
+      "value_type": "String",
+      "value": "wan2.1_standard",
+      "default": "wan2.1_standard",
+      "required": true,
+      "group": [
+        "72",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
+    }
+  },
+  "459": {
+    "inputs": {
+      "label": "unet",
+      "definition": "wan2.1_standard:wan2.1_t2v_14B_bf16.safetensors\nskyreels_standard:Wan2_1-SkyReels-V2-T2V-14B-720P_fp16.safetensors\nskyreels_df:Wan2_1-SkyReels-V2-DF-14B-720P_fp16.safetensors",
+      "value_type": "String",
+      "value": "wan2.1_standard",
+      "default": "wan2.1_standard",
+      "required": true,
+      "group": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "ai: Literal Input",
+    "_meta": {
+      "title": "Literal Input"
     }
   }
 }
