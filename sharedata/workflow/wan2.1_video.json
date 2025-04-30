@@ -133,7 +133,7 @@
   },
   "69": {
     "inputs": {
-      "value": "i2v",
+      "value": "vace2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -741,7 +741,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": 938640864475502,
+      "value": -992068498196087,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -761,7 +761,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": 938640864475502,
+      "value": -992068498196087,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1365,7 +1365,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": 938640864475502,
+      "value": -992068498196087,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1645,7 +1645,7 @@
   "335": {
     "inputs": {
       "label": "seed",
-      "value": -264093413131718,
+      "value": -992068498196087,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1762,6 +1762,10 @@
       "negative": [
         "354",
         1
+      ],
+      "latent": [
+        "354",
+        2
       ]
     },
     "class_type": "ai: Context Build",
@@ -1862,6 +1866,10 @@
       "process_detail": true,
       "device": "cuda",
       "max_megapixels": 2,
+      "image": [
+        "357",
+        1
+      ],
       "bboxes": [
         "357",
         0
@@ -2286,7 +2294,7 @@
   "415": {
     "inputs": {
       "label": "seed",
-      "value": 938640864475502,
+      "value": -992068498196087,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2843,7 +2851,7 @@
       "value_type": "String",
       "value": "wan2.1_standard",
       "default": "wan2.1_standard",
-      "required": true,
+      "required": false,
       "group": [
         "72",
         0
@@ -2861,7 +2869,7 @@
       "value_type": "String",
       "value": "wan2.1_standard",
       "default": "wan2.1_standard",
-      "required": true,
+      "required": false,
       "group": [
         "126",
         0
