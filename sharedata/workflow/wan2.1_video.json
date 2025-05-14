@@ -9,7 +9,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "UNet加载器"
+      "title": "Load Diffusion Model"
     }
   },
   "56": {
@@ -38,7 +38,7 @@
     },
     "class_type": "VAELoader",
     "_meta": {
-      "title": "加载VAE"
+      "title": "Load VAE"
     }
   },
   "60": {
@@ -49,7 +49,7 @@
     },
     "class_type": "CLIPLoader",
     "_meta": {
-      "title": "加载CLIP"
+      "title": "Load CLIP"
     }
   },
   "65": {
@@ -102,7 +102,7 @@
     },
     "class_type": "WanImageToVideo",
     "_meta": {
-      "title": "Wan图像到视频"
+      "title": "WanImageToVideo"
     }
   },
   "67": {
@@ -111,7 +111,7 @@
     },
     "class_type": "CLIPVisionLoader",
     "_meta": {
-      "title": "加载CLIP视觉"
+      "title": "Load CLIP Vision"
     }
   },
   "68": {
@@ -128,12 +128,12 @@
     },
     "class_type": "CLIPVisionEncode",
     "_meta": {
-      "title": "CLIP视觉编码"
+      "title": "CLIP Vision Encode"
     }
   },
   "69": {
     "inputs": {
-      "value": "vace2v",
+      "value": "fun2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -163,8 +163,8 @@
   "75": {
     "inputs": {
       "label": "image",
-      "image": "wan2.1_720_input.d095e4bd.jpg",
-      "actived": true,
+      "image": "xiaobaixiong.png",
+      "actived": false,
       "required": true,
       "group": [
         "72",
@@ -255,7 +255,7 @@
     },
     "class_type": "KSampler",
     "_meta": {
-      "title": "K采样器"
+      "title": "KSampler"
     }
   },
   "99": {
@@ -283,7 +283,7 @@
     },
     "class_type": "VAEDecode",
     "_meta": {
-      "title": "VAE解码"
+      "title": "VAE Decode"
     }
   },
   "101": {
@@ -299,7 +299,7 @@
       "method": "default",
       "nullable": false,
       "images": [
-        "100",
+        "478",
         0
       ]
     },
@@ -420,7 +420,7 @@
     },
     "class_type": "EmptyHunyuanLatentVideo",
     "_meta": {
-      "title": "空Latent视频（混元）"
+      "title": "EmptyHunyuanLatentVideo"
     }
   },
   "121": {
@@ -661,7 +661,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "UNet加载器"
+      "title": "Load Diffusion Model"
     }
   },
   "169": {
@@ -741,7 +741,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": -992068498196087,
+      "value": -745708988616763,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -761,7 +761,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": -992068498196087,
+      "value": -745708988616763,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -996,7 +996,7 @@
     "inputs": {
       "label": "first_image",
       "image": "flf2v_input_first_frame.png",
-      "actived": true,
+      "actived": false,
       "required": true,
       "group": [
         "203",
@@ -1012,7 +1012,7 @@
     "inputs": {
       "label": "last_image",
       "image": "flf2v_input_last_frame.png",
-      "actived": true,
+      "actived": false,
       "required": true,
       "group": [
         "203",
@@ -1063,7 +1063,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "UNet加载器"
+      "title": "Load Diffusion Model"
     }
   },
   "241": {
@@ -1222,7 +1222,7 @@
     },
     "class_type": "CLIPVisionLoader",
     "_meta": {
-      "title": "加载CLIP视觉"
+      "title": "Load CLIP Vision"
     }
   },
   "262": {
@@ -1239,7 +1239,7 @@
     },
     "class_type": "CLIPVisionEncode",
     "_meta": {
-      "title": "CLIP视觉编码"
+      "title": "CLIP Vision Encode"
     }
   },
   "265": {
@@ -1256,7 +1256,7 @@
     },
     "class_type": "CLIPVisionEncode",
     "_meta": {
-      "title": "CLIP视觉编码"
+      "title": "CLIP Vision Encode"
     }
   },
   "267": {
@@ -1365,7 +1365,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": -992068498196087,
+      "value": -745708988616763,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1501,7 +1501,7 @@
     },
     "class_type": "ModelSamplingSD3",
     "_meta": {
-      "title": "采样算法（SD3）"
+      "title": "ModelSamplingSD3"
     }
   },
   "316": {
@@ -1546,7 +1546,7 @@
     "inputs": {
       "label": "reference_image",
       "image": "fox_girl.webp",
-      "actived": true,
+      "actived": false,
       "required": true,
       "group": [
         "320",
@@ -1645,7 +1645,7 @@
   "335": {
     "inputs": {
       "label": "seed",
-      "value": -992068498196087,
+      "value": -745708988616763,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1839,7 +1839,7 @@
     },
     "class_type": "LayerMask: ObjectDetectorFL2",
     "_meta": {
-      "title": "图层遮罩：对象检测器 Florence2（高级）"
+      "title": "LayerMask: Object Detector Florence2(Advance)"
     }
   },
   "358": {
@@ -1848,7 +1848,7 @@
     },
     "class_type": "LayerMask: LoadFlorence2Model",
     "_meta": {
-      "title": "图层遮罩：加载Florence2模型（高级）"
+      "title": "LayerMask: Load Florence2 Model(Advance)"
     }
   },
   "359": {
@@ -1877,7 +1877,7 @@
     },
     "class_type": "LayerMask: SAM2Ultra",
     "_meta": {
-      "title": "图层遮罩：SAM2 Ultra"
+      "title": "LayerMask: SAM2 Ultra"
     }
   },
   "362": {
@@ -1964,7 +1964,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "UNet加载器"
+      "title": "Load Diffusion Model"
     }
   },
   "375": {
@@ -1977,7 +1977,7 @@
       "frame_load_cap": 0,
       "skip_first_frames": 0,
       "select_every_nth": 1,
-      "actived": true,
+      "actived": false,
       "required": true,
       "format": "AnimateDiff",
       "group": [
@@ -2100,7 +2100,7 @@
   "398": {
     "inputs": {
       "label": "reference_image",
-      "image": "fox_girl.webp",
+      "image": "fun2v_reference_image.png",
       "actived": true,
       "required": true,
       "group": [
@@ -2111,29 +2111,6 @@
     "class_type": "ai: Image Input",
     "_meta": {
       "title": "Image Input"
-    }
-  },
-  "401": {
-    "inputs": {
-      "label": "control_video",
-      "video": "wan2.1_fun_control.mp4",
-      "force_rate": 0,
-      "custom_width": 0,
-      "custom_height": 0,
-      "frame_load_cap": 0,
-      "skip_first_frames": 0,
-      "select_every_nth": 1,
-      "actived": true,
-      "required": true,
-      "format": "AnimateDiff",
-      "group": [
-        "379",
-        0
-      ]
-    },
-    "class_type": "ai: VideoInput",
-    "_meta": {
-      "title": "Video Input"
     }
   },
   "402": {
@@ -2187,7 +2164,7 @@
     },
     "class_type": "CLIPVisionLoader",
     "_meta": {
-      "title": "加载CLIP视觉"
+      "title": "Load CLIP Vision"
     }
   },
   "405": {
@@ -2204,7 +2181,7 @@
     },
     "class_type": "CLIPVisionEncode",
     "_meta": {
-      "title": "CLIP视觉编码"
+      "title": "CLIP Vision Encode"
     }
   },
   "410": {
@@ -2294,7 +2271,7 @@
   "415": {
     "inputs": {
       "label": "seed",
-      "value": -992068498196087,
+      "value": -745708988616763,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2360,7 +2337,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "UNet加载器"
+      "title": "Load Diffusion Model"
     }
   },
   "421": {
@@ -2614,7 +2591,7 @@
     },
     "class_type": "ImageScale",
     "_meta": {
-      "title": "缩放图像"
+      "title": "Upscale Image"
     }
   },
   "437": {
@@ -2622,7 +2599,7 @@
       "preprocessor": "OpenposePreprocessor",
       "resolution": 512,
       "image": [
-        "401",
+        "481",
         0
       ]
     },
@@ -2650,16 +2627,13 @@
     },
     "class_type": "ImageScale",
     "_meta": {
-      "title": "缩放图像"
+      "title": "Upscale Image"
     }
   },
   "439": {
     "inputs": {
       "label": "fps",
-      "value": [
-        "450",
-        0
-      ],
+      "value": 32.00000000000001,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2741,10 +2715,7 @@
   "443": {
     "inputs": {
       "label": "fps",
-      "value": [
-        "450",
-        0
-      ],
+      "value": 32.00000000000001,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2765,10 +2736,7 @@
   "444": {
     "inputs": {
       "label": "fps",
-      "value": [
-        "450",
-        0
-      ],
+      "value": 32.00000000000001,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2789,10 +2757,7 @@
   "445": {
     "inputs": {
       "label": "fps",
-      "value": [
-        "450",
-        0
-      ],
+      "value": 32.00000000000001,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2813,11 +2778,8 @@
   "446": {
     "inputs": {
       "label": "fps",
-      "value": [
-        "450",
-        0
-      ],
-      "default": 24.000000000000007,
+      "value": 32.00000000000001,
+      "default": 16.000000000000004,
       "required": false,
       "max_cond": "le",
       "maximum": 120.00000000000003,
@@ -2832,16 +2794,6 @@
     "class_type": "ai: Float Input",
     "_meta": {
       "title": "Float Input"
-    }
-  },
-  "450": {
-    "inputs": {
-      "value": 24.000000000000007,
-      "isnull": false
-    },
-    "class_type": "ai: Float Const",
-    "_meta": {
-      "title": "Float Const"
     }
   },
   "455": {
@@ -2878,6 +2830,102 @@
     "class_type": "ai: Literal Input",
     "_meta": {
       "title": "Literal Input"
+    }
+  },
+  "467": {
+    "inputs": {
+      "output": "",
+      "source": [
+        "481",
+        3
+      ]
+    },
+    "class_type": "ai: Display Any",
+    "_meta": {
+      "title": "Display Any"
+    }
+  },
+  "478": {
+    "inputs": {
+      "ckpt_name": "rife47.pth",
+      "clear_cache_after_n_frames": 10,
+      "multiplier": [
+        "487",
+        0
+      ],
+      "fast_mode": true,
+      "ensemble": true,
+      "scale_factor": 1,
+      "frames": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "RIFE VFI",
+    "_meta": {
+      "title": "RIFE VFI (recommend rife47 and rife49)"
+    }
+  },
+  "479": {
+    "inputs": {
+      "a": [
+        "480",
+        0
+      ],
+      "b": 16,
+      "operation": "divide"
+    },
+    "class_type": "ai: IntMathOperation",
+    "_meta": {
+      "title": "Int Math Operation"
+    }
+  },
+  "480": {
+    "inputs": {
+      "value": [
+        "441",
+        0
+      ]
+    },
+    "class_type": "ai: cvt_Any",
+    "_meta": {
+      "title": "As Any"
+    }
+  },
+  "481": {
+    "inputs": {
+      "label": "control_video",
+      "video": "fun2v_control_video.mp4",
+      "force_rate": 16,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "actived": true,
+      "required": true,
+      "format": "AnimateDiff",
+      "group": [
+        "379",
+        0
+      ]
+    },
+    "class_type": "ai: VideoInput",
+    "_meta": {
+      "title": "Video Input"
+    }
+  },
+  "487": {
+    "inputs": {
+      "preserve_none": true,
+      "value": [
+        "479",
+        0
+      ]
+    },
+    "class_type": "ai: ToInt",
+    "_meta": {
+      "title": "To Int"
     }
   }
 }
