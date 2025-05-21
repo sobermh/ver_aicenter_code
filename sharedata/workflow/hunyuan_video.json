@@ -1037,25 +1037,6 @@
       "title": "General Switch"
     }
   },
-  "240": {
-    "inputs": {
-      "label": "video",
-      "output_dir": "",
-      "fps": 24.000000000000004,
-      "lossless": true,
-      "quality": 80,
-      "method": "default",
-      "nullable": false,
-      "images": [
-        "73",
-        0
-      ]
-    },
-    "class_type": "ai: Video Output",
-    "_meta": {
-      "title": "Video Output"
-    }
-  },
   "241": {
     "inputs": {
       "cond": [
@@ -1094,6 +1075,25 @@
     "class_type": "ai: ConditionalBranch",
     "_meta": {
       "title": "Conditional Branch"
+    }
+  },
+  "246": {
+    "inputs": {
+      "label": "video",
+      "pix_fmt": "yuv420p",
+      "frame_rate": 8,
+      "crf": 20,
+      "trim_to_audio": false,
+      "output_dir": "",
+      "nullable": false,
+      "images": [
+        "73",
+        0
+      ]
+    },
+    "class_type": "ai: VideoOutput",
+    "_meta": {
+      "title": "Video Output"
     }
   }
 }

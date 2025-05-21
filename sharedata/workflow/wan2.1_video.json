@@ -286,28 +286,6 @@
       "title": "VAE Decode"
     }
   },
-  "101": {
-    "inputs": {
-      "label": "videos",
-      "output_dir": "",
-      "fps": [
-        "441",
-        0
-      ],
-      "lossless": false,
-      "quality": 90,
-      "method": "default",
-      "nullable": false,
-      "images": [
-        "478",
-        0
-      ]
-    },
-    "class_type": "ai: Video Output",
-    "_meta": {
-      "title": "Video Output"
-    }
-  },
   "103": {
     "inputs": {
       "text": "Overexposure, static, blurred details, subtitles, paintings, pictures, still, overall gray, worst quality, low quality, JPEG compression residue, ugly, mutilated, redundant fingers, poorly painted hands, poorly painted faces, deformed, disfigured, deformed limbs, fused fingers, cluttered background, three legs, a lot of people in the background, upside down",
@@ -741,7 +719,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": -745708988616763,
+      "value": 363010355075799,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -761,7 +739,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": -745708988616763,
+      "value": 363010355075799,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1365,7 +1343,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": -745708988616763,
+      "value": 363010355075799,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1645,7 +1623,7 @@
   "335": {
     "inputs": {
       "label": "seed",
-      "value": -745708988616763,
+      "value": 363010355075799,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2230,7 +2208,7 @@
     "inputs": {
       "label": "length",
       "value": 49,
-      "default": 81,
+      "default": 48,
       "required": false,
       "max_cond": "none",
       "maximum": 0,
@@ -2271,7 +2249,7 @@
   "415": {
     "inputs": {
       "label": "seed",
-      "value": -745708988616763,
+      "value": 363010355075799,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2633,7 +2611,7 @@
   "439": {
     "inputs": {
       "label": "fps",
-      "value": 32.00000000000001,
+      "value": 16.000000000000004,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2715,7 +2693,7 @@
   "443": {
     "inputs": {
       "label": "fps",
-      "value": 32.00000000000001,
+      "value": 16.000000000000004,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2736,7 +2714,7 @@
   "444": {
     "inputs": {
       "label": "fps",
-      "value": 32.00000000000001,
+      "value": 16.000000000000004,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2757,7 +2735,7 @@
   "445": {
     "inputs": {
       "label": "fps",
-      "value": 32.00000000000001,
+      "value": 16.000000000000004,
       "default": 24.000000000000007,
       "required": false,
       "max_cond": "le",
@@ -2778,7 +2756,7 @@
   "446": {
     "inputs": {
       "label": "fps",
-      "value": 32.00000000000001,
+      "value": 16.000000000000004,
       "default": 16.000000000000004,
       "required": false,
       "max_cond": "le",
@@ -2926,6 +2904,28 @@
     "class_type": "ai: ToInt",
     "_meta": {
       "title": "To Int"
+    }
+  },
+  "490": {
+    "inputs": {
+      "label": "videos",
+      "pix_fmt": "yuv420p",
+      "frame_rate": [
+        "441",
+        0
+      ],
+      "crf": 20,
+      "trim_to_audio": false,
+      "output_dir": "",
+      "nullable": false,
+      "images": [
+        "478",
+        0
+      ]
+    },
+    "class_type": "ai: VideoOutput",
+    "_meta": {
+      "title": "Video Output"
     }
   }
 }
