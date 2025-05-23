@@ -133,7 +133,7 @@
   },
   "69": {
     "inputs": {
-      "value": "fun2v",
+      "value": "vace2v",
       "discriminator": true
     },
     "class_type": "ai: Input Root",
@@ -179,7 +179,7 @@
   "86": {
     "inputs": {
       "label": "prompt",
-      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "value": "The girl is dancing in a sea of flowers, slowly moving her hands. There is a close - up shot of her upper body. The character is surrounded by other transparent glass flowers in the style of Nicoletta Ceccoli, creating a beautiful, surreal, and emotionally expressive movie scene with a white, transparent feel and a dreamy atmosphere. ",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -404,7 +404,7 @@
   "121": {
     "inputs": {
       "label": "prompt",
-      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "value": "The girl is dancing in a sea of flowers, slowly moving her hands. There is a close - up shot of her upper body. The character is surrounded by other transparent glass flowers in the style of Nicoletta Ceccoli, creating a beautiful, surreal, and emotionally expressive movie scene with a white, transparent feel and a dreamy atmosphere. ",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -442,7 +442,7 @@
   "130": {
     "inputs": {
       "label": "width",
-      "value": 512,
+      "value": 720,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -463,7 +463,7 @@
   "131": {
     "inputs": {
       "label": "width",
-      "value": 512,
+      "value": 720,
       "default": 832,
       "required": false,
       "max_cond": "none",
@@ -516,7 +516,7 @@
   "143": {
     "inputs": {
       "label": "height",
-      "value": 512,
+      "value": 720,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -537,7 +537,7 @@
   "144": {
     "inputs": {
       "label": "height",
-      "value": 512,
+      "value": 720,
       "default": 480,
       "required": false,
       "max_cond": "none",
@@ -719,7 +719,7 @@
   "175": {
     "inputs": {
       "label": "seed",
-      "value": 363010355075799,
+      "value": 903608465102284,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -739,7 +739,7 @@
   "176": {
     "inputs": {
       "label": "seed",
-      "value": 363010355075799,
+      "value": 903608465102284,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -791,7 +791,7 @@
   "181": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 4.000000000000001,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -812,7 +812,7 @@
   "184": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 4.000000000000001,
       "default": 6.000000000000002,
       "required": false,
       "max_cond": "le",
@@ -1240,7 +1240,7 @@
   "267": {
     "inputs": {
       "label": "prompt",
-      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "value": "The girl is dancing in a sea of flowers, slowly moving her hands. There is a close - up shot of her upper body. The character is surrounded by other transparent glass flowers in the style of Nicoletta Ceccoli, creating a beautiful, surreal, and emotionally expressive movie scene with a white, transparent feel and a dreamy atmosphere. ",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -1259,7 +1259,7 @@
   "268": {
     "inputs": {
       "label": "width",
-      "value": 512,
+      "value": 720,
       "default": 720,
       "required": false,
       "max_cond": "none",
@@ -1280,7 +1280,7 @@
   "269": {
     "inputs": {
       "label": "height",
-      "value": 512,
+      "value": 720,
       "default": 1280,
       "required": false,
       "max_cond": "none",
@@ -1343,7 +1343,7 @@
   "272": {
     "inputs": {
       "label": "seed",
-      "value": 363010355075799,
+      "value": 903608465102284,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1363,7 +1363,7 @@
   "273": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 4.000000000000001,
       "default": 3.000000000000001,
       "required": false,
       "max_cond": "le",
@@ -1485,7 +1485,7 @@
   "316": {
     "inputs": {
       "label": "prompt",
-      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "value": "The girl is dancing in a sea of flowers, slowly moving her hands. There is a close - up shot of her upper body. The character is surrounded by other transparent glass flowers in the style of Nicoletta Ceccoli, creating a beautiful, surreal, and emotionally expressive movie scene with a white, transparent feel and a dreamy atmosphere. ",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -1523,9 +1523,9 @@
   "327": {
     "inputs": {
       "label": "reference_image",
-      "image": "fox_girl.webp",
+      "image": "input.jpg",
       "actived": false,
-      "required": true,
+      "required": false,
       "group": [
         "320",
         0
@@ -1539,8 +1539,8 @@
   "331": {
     "inputs": {
       "label": "width",
-      "value": 480,
-      "default": 480,
+      "value": 720,
+      "default": 720,
       "required": false,
       "max_cond": "none",
       "maximum": 0,
@@ -1560,8 +1560,8 @@
   "332": {
     "inputs": {
       "label": "height",
-      "value": 832,
-      "default": 832,
+      "value": 720,
+      "default": 720,
       "required": false,
       "max_cond": "none",
       "maximum": 0,
@@ -1581,8 +1581,8 @@
   "333": {
     "inputs": {
       "label": "length",
-      "value": 81,
-      "default": 81,
+      "value": 49,
+      "default": 49,
       "required": false,
       "max_cond": "none",
       "maximum": 0,
@@ -1602,8 +1602,8 @@
   "334": {
     "inputs": {
       "label": "step",
-      "value": 40,
-      "default": 40,
+      "value": 20,
+      "default": 20,
       "required": false,
       "max_cond": "none",
       "maximum": 0,
@@ -1623,7 +1623,7 @@
   "335": {
     "inputs": {
       "label": "seed",
-      "value": 363010355075799,
+      "value": 903608465102284,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -1643,8 +1643,8 @@
   "336": {
     "inputs": {
       "label": "guidance",
-      "value": 3.000000000000001,
-      "default": 3.000000000000001,
+      "value": 4.000000000000001,
+      "default": 4.000000000000001,
       "required": false,
       "max_cond": "le",
       "maximum": 15.000000000000004,
@@ -1700,7 +1700,7 @@
   },
   "342": {
     "inputs": {
-      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走,过曝，",
+      "text": "bad quality, blurry, messy, chaotic",
       "clip": [
         "348",
         2
@@ -1783,10 +1783,6 @@
         "375",
         0
       ],
-      "control_masks": [
-        "359",
-        1
-      ],
       "reference_image": [
         "327",
         0
@@ -1795,86 +1791,6 @@
     "class_type": "WanVaceToVideo",
     "_meta": {
       "title": "WanVaceToVideo"
-    }
-  },
-  "357": {
-    "inputs": {
-      "prompt": [
-        "362",
-        0
-      ],
-      "sort_method": "left_to_right",
-      "bbox_select": "all",
-      "select_index": "0,",
-      "image": [
-        "375",
-        0
-      ],
-      "florence2_model": [
-        "358",
-        0
-      ]
-    },
-    "class_type": "LayerMask: ObjectDetectorFL2",
-    "_meta": {
-      "title": "LayerMask: Object Detector Florence2(Advance)"
-    }
-  },
-  "358": {
-    "inputs": {
-      "version": "Florence-2-Flux-Large"
-    },
-    "class_type": "LayerMask: LoadFlorence2Model",
-    "_meta": {
-      "title": "LayerMask: Load Florence2 Model(Advance)"
-    }
-  },
-  "359": {
-    "inputs": {
-      "sam2_model": "sam2.1_hiera_base_plus.safetensors",
-      "precision": "fp16",
-      "bbox_select": "all",
-      "select_index": "0,",
-      "cache_model": false,
-      "detail_method": "VITMatte",
-      "detail_erode": 6,
-      "detail_dilate": 4,
-      "black_point": 0.15,
-      "white_point": 0.99,
-      "process_detail": true,
-      "device": "cuda",
-      "max_megapixels": 2,
-      "image": [
-        "357",
-        1
-      ],
-      "bboxes": [
-        "357",
-        0
-      ]
-    },
-    "class_type": "LayerMask: SAM2Ultra",
-    "_meta": {
-      "title": "LayerMask: SAM2 Ultra"
-    }
-  },
-  "362": {
-    "inputs": {
-      "label": "segement_prompt",
-      "value": "man",
-      "default": "",
-      "required": true,
-      "min_length": 0,
-      "max_length": 0,
-      "pattern": "",
-      "group": [
-        "320",
-        0
-      ]
-    },
-    "class_type": "ai: String Input",
-    "_meta": {
-      "title": "String Input"
     }
   },
   "369": {
@@ -1937,7 +1853,7 @@
   },
   "372": {
     "inputs": {
-      "unet_name": "wan2.1-vace_1.3B-Preview.safetensors",
+      "unet_name": "wan2.1_vace_14B_fp16.safetensors",
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
@@ -1948,7 +1864,7 @@
   "375": {
     "inputs": {
       "label": "control_video",
-      "video": "furen.mp4",
+      "video": "post+depth.mp4",
       "force_rate": 0,
       "custom_width": 0,
       "custom_height": 0,
@@ -1956,7 +1872,7 @@
       "skip_first_frames": 0,
       "select_every_nth": 1,
       "actived": false,
-      "required": true,
+      "required": false,
       "format": "AnimateDiff",
       "group": [
         "320",
@@ -1971,7 +1887,7 @@
   "377": {
     "inputs": {
       "label": "prompt",
-      "value": "A pure girl in her twenties, with flowing long hair, fair skin like jade, big watery eyes, wearing youthful casual clothes, is dancing gracefully in the morning light, just like an elf in a fairy tale.",
+      "value": "The girl is dancing in a sea of flowers, slowly moving her hands. There is a close - up shot of her upper body. The character is surrounded by other transparent glass flowers in the style of Nicoletta Ceccoli, creating a beautiful, surreal, and emotionally expressive movie scene with a white, transparent feel and a dreamy atmosphere. ",
       "default": "",
       "required": true,
       "min_length": 0,
@@ -2165,7 +2081,7 @@
   "410": {
     "inputs": {
       "label": "width",
-      "value": 512,
+      "value": 720,
       "default": 512,
       "required": false,
       "max_cond": "none",
@@ -2186,7 +2102,7 @@
   "411": {
     "inputs": {
       "label": "height",
-      "value": 512,
+      "value": 720,
       "default": 512,
       "required": false,
       "max_cond": "none",
@@ -2249,7 +2165,7 @@
   "415": {
     "inputs": {
       "label": "seed",
-      "value": 363010355075799,
+      "value": 903608465102284,
       "default": 0,
       "required": false,
       "max_cond": "none",
@@ -2269,7 +2185,7 @@
   "416": {
     "inputs": {
       "label": "guidance",
-      "value": 6.000000000000002,
+      "value": 4.000000000000001,
       "default": 3.000000000000001,
       "required": false,
       "max_cond": "le",
@@ -2736,7 +2652,7 @@
     "inputs": {
       "label": "fps",
       "value": 16.000000000000004,
-      "default": 24.000000000000007,
+      "default": 16.000000000000004,
       "required": false,
       "max_cond": "le",
       "maximum": 120.00000000000003,
