@@ -1,24 +1,24 @@
 [submodule "webserver"]
 	path = webserver
-	url = http://git.3dbox.com/ai/aicenter.webserver.git
+	url = http://jira.ver.cn:8091/ai/aicenter.webserver.git
 [submodule "taskserver"]
 	path = taskserver
-	url = http://git.3dbox.com/ai/aicenter.taskserver.git
+	url = http://jira.ver.cn:8091/ai/aicenter.taskserver.git
 [submodule "webui"]
 	path = webui
-	url = http://git.3dbox.com/ai/aicenter.webui.git
+	url = http://jira.ver.cn:8091/ai/aicenter.webui.git
 [submodule "dockerbridge"]
 	path = dockerbridge
-	url = http://git.3dbox.com/ai/aicenter.dockerbridge.git
+	url = http://jira.ver.cn:8091/ai/aicenter.dockerbridge.git
 [submodule "dockerbridge_tmp"]
 	path = dockerbridge_tmp
-	url = http://git.3dbox.com/ai/aicenter.dockerbridge.tmp.git
+	url = http://jira.ver.cn:8091/ai/aicenter.dockerbridge.tmp.git
 [submodule "nodemanager"]
 	path = nodemanager
-	url = http://git.3dbox.com/ai/aicenter.nodemanager
+	url = http://jira.ver.cn:8091/ai/aicenter.nodemanager
 [submodule "taskui"]
 	path = taskui
-	url = http://git.3dbox.com/ai/aicenter.taskui
+	url = http://jira.ver.cn:8091/ai/aicenter.taskui
 [submodule "portal_cliet"]
 	path = portal_cliet
-	url = http://git.3dbox.com/ai/aicenter.portal_client.git
+	url = http://jira.ver.cn:8091/ai/aicenter.portal_client.git
