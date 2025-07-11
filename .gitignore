@@ -28,3 +28,4 @@ rabbitmq
 builddepends/open-webui
 builddepends/cache.tar
 sharedata/.sync.ffs_db
+sharedata/.sync.ffs_db
