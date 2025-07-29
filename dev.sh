@@ -2,6 +2,9 @@
 
 echo "build all ..." &&
   sudo docker compose -f docker-compose.build.yml \
+    --profile base \
+    build &&
+  sudo docker compose -f docker-compose.build.yml \
     --profile dev \
     build &&
   echo "up service" &&

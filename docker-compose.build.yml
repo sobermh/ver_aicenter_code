@@ -4,14 +4,14 @@ services:
     build:
       context: .
       dockerfile: ./taskserver/Dockerfile
+    profiles:
+      - base
 
   ai-taskserver-dev-build:
     image: ai-taskserver-dev:latest
     build:
       context: .
       dockerfile: ./taskserver/Dockerfile.dev
-    depends_on:
-      - ai-taskserver-base
     profiles:
       - dev
 
@@ -20,8 +20,6 @@ services:
     build:
       context: .
       dockerfile: ./taskserver/Dockerfile.export
-    depends_on:
-      - ai-taskserver-base
     profiles:
       - export
 
@@ -30,14 +28,14 @@ services:
     build:
       context: .
       dockerfile: ./webserver/Dockerfile
+    profiles:
+      - base
 
   ai-webserver-dev-build:
     image: ai-webserver-dev:latest
     build:
       context: .
       dockerfile: ./webserver/Dockerfile.dev
-    depends_on:
-      - ai-webserver-base
     profiles:
       - dev
 
@@ -46,8 +44,6 @@ services:
     build:
       context: .
       dockerfile: ./webserver/Dockerfile.export
-    depends_on:
-      - ai-webserver-base
     profiles:
       - export
 
