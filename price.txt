@@ -1,0 +1,44 @@
+clarityupscaler:
+gptsovits:
+kandisuperres:
+sensevoice:
+realviformer:
+chattts:
+liveportrait:
+facefusion:
+filmlab:
+bodycapture:
+trellis:
+audiox:
+
+comfyui:
+  3d_texturing_adv:
+  anitalker:
+  audio_indextts2_a2a:
+  flux_icedit_img:
+  flux_image_gen:
+  flux_kontext:
+  hunyuan_custom:
+  hunyuan_video:
+  img_lbm_relighting:
+  img_qwen_edit:
+  minmax_remover:
+  video_anitalker:
+  video_face_swap2step:
+  video_face_swap:
+  video_infinitetalk_i2v:
+  video_infinitetalk_v2v:
+  video_stableavator_ai2v:
+  video_wan2.2_animate:
+  video_wan2.2_animate_replace_role:
+  video_wan2.2_fun_camera:
+  video_wan2.2_fun_control:
+  video_wan2.2_fun_flf2v:
+  video_wan2.2_i2v:
+  video_wan2.2_s2v:
+  video_wan2.2_t2v:
+  wan2.1_fusionx_i2v:
+  wan2.1_fusionx_phantom:
+  wan2.1_fusionx_t2v:
+  wan2.1_fusionx_vace:
+  wan2.1_video:
