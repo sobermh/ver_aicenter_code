@@ -1,0 +1,28 @@
+docker:
+  subnet: "192.168.66.0/24"
+  host: 192.168.66.1
+  images_root: "/home/maxzhao/Data/DockerImages"
+  data_root: "/home/maxzhao/Data/DockerData"
+
+logfire_enabled: true
+
+share_volumes:
+  - ../fscaches:/tmp/aicenter/fscaches
+  - ../sessions:/tmp/aicenter/sessions
+  - ../gradio:/tmp/gradio
+
+models:
+  kandisuperres:
+    image: "kandisuperres:latest"
+    image_src: "{IMAGES_ROOT}/kandisuperres"
+    enabled: true
+    restart_always: false
+    volumes:
+      - "{DATA_ROOT}/kandisuperres:/workspace/pretrained_models:ro"
+  sensevoice:
+    image: "sensevoice:latest"
+    image_src: "{IMAGES_ROOT}/sensevoice"
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0
+    volumes:
+      - "{DATA_ROOT}/sensevoice:/workspace/checkpoints:ro"
