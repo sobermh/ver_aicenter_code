@@ -1,25 +1,73 @@
 services:
-  ai-taskserver-node-0:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_0
-    restart: always
+  #  stepvideo_api:
+  #    image: stepvideo_ti2v:latest
+  #    container_name: stepvideo_api
+  #    restart: always
+  #    volumes:
+  #      - "/Data01/DockerData/stepvideo_ti2v:/workspace/ckpts:ro"
+  #    runtime: nvidia
+  #    deploy:
+  #      resources:
+  #        reservations:
+  #          devices:
+  #            - driver: nvidia
+  #              device_ids: ["0"]
+  #              capabilities: [gpu]
+  #    networks:
+  #      - ai_node
+  #    command: uv run --frozen --no-sync -m api.call_remote_server --model_dir ./ckpts
+
+  comfyui-dev:
+    image: comfyui:latest
+    container_name: comfyui-dev
+    stdin_open: true # 对应 -i
+    tty: true # 对应 -t
+    ports:
+      - "8188:8188"
     volumes:
       - ./fscaches:/tmp/aicenter/fscaches
       - ./sessions:/tmp/aicenter/sessions
       - ./gradio:/tmp/gradio
       - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /root/comfyui/user:/workspace/user
+      - /root/comfyui/input:/workspace/input
+      - /root/comfyui/output:/workspace/output
     environment:
-      AI_NODE_CONFIG__GPU_INDEX: 0
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+      - NVIDIA_VISIBLE_DEVICES=0 # 指定使用 0 号 GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  #  ai-taskserver-node-0:
+  #    image: ai-taskserver:latest
+  #    container_name: ai_taskserver_node_0
+  #    restart: always
+  #    volumes:
+  #      - ./fscaches:/tmp/aicenter/fscaches
+  #      - ./sessions:/tmp/aicenter/sessions
+  #      - ./gradio:/tmp/gradio
+  #      - ./sharedata:/app/sharedata:ro
+  #    configs:
+  #      - source: env_config
+  #        target: /app/.env
+  #      - source: env_video_config
+  #        target: /app/.env_extra
+  #    environment:
+  #      AI_NODE_CONFIG__GPU_INDEX: 0
+  #    networks:
+  #      - default
+  #      - ai_node
+  #    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+  #      #depends_on:
+  #      #  rabbitmq_health_check:
+  #      #    condition: service_healthy
 
   ai-taskserver-node-1:
     image: ai-taskserver:latest
@@ -33,12 +81,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_video_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 1
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -55,12 +105,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_video_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 2
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -77,12 +129,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_video_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 3
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -99,12 +153,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_image_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 4
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -121,12 +177,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_image_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 5
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -143,12 +201,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_image_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 6
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -165,12 +225,14 @@ services:
     configs:
       - source: env_config
         target: /app/.env
+      - source: env_audio_config
+        target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 7
     networks:
       - default
       - ai_node
-    command: ["bash", "-c", "uv run --no-sync -m node.main"]
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
     # depends_on:
     #   rabbitmq_health_check:
     #     condition: service_healthy
@@ -197,6 +259,12 @@ services:
 configs:
   env_config:
     file: ./.env
+  env_video_config:
+    file: ./.env_video
+  env_image_config:
+    file: ./.env_image
+  env_audio_config:
+    file: ./.env_audio
 
 networks:
   ai_node:
