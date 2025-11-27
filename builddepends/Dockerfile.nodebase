@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.4.1-cudnn-devel-ubuntu22.04
+FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
 
 # set bash env
 SHELL ["/bin/bash", "-c"]
@@ -6,7 +6,7 @@ ENV BASH_ENV="/etc/bash_env"
 RUN echo -e "\nPROXY_IP=\"172.17.0.1\"\nproxy () {\n  export ALL_PROXY=\"socks5://\$PROXY_IP:20173\"\n  export all_proxy=\"socks5://\$PROXY_IP:20173\"\n  export http_proxy=\"http://\$PROXY_IP:20172\"\n  export HTTP_PROXY=\"http://\$PROXY_IP:20172\"\n  export https_proxy=\"http://\$PROXY_IP:20172\"\n  export HTTPS_PROXY=\"http://\$PROXY_IP:20172\"\n}\nnoproxy () {\n  unset ALL_PROXY\n unset all_proxy\n  unset http_proxy\n  unset HTTP_PROXY\n  unset https_proxy\n  unset HTTPS_PROXY\n}\n" >> /etc/bash_env
 
 # apt use proxies
-RUN echo 'Acquire::HTTP::Proxy "http://172.17.0.1:3142";' >> /etc/apt/apt.conf.d/01proxy \
+RUN echo 'Acquire::HTTP::Proxy "http://172.17.0.1:20172";' >> /etc/apt/apt.conf.d/01proxy \
   && echo 'Acquire::HTTPS::Proxy "false";' >> /etc/apt/apt.conf.d/01proxy
 
 # fix sources.list
