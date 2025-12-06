@@ -125,12 +125,12 @@ services:
 
   # third party ---
 
-  mlflow:
-    image: erictsai90/mlflow-server
-    restart: always
-    container_name: mlflow
-    ports:
-      - "5673:8080"
+  # mlflow:
+  #   image: erictsai90/mlflow-server
+  #   restart: always
+  #   container_name: mlflow
+  #   ports:
+  #     - "5673:8080"
 
   rabbitmq:
     image: rabbitmq_ver:4-management
@@ -183,38 +183,38 @@ services:
       - ${DOCKER__DATA_ROOT:-.}/mongodb:/data/db
     cpu_shares: 2048
 
-  mongo-express:
-    image: mongo-express
-    container_name: mongo-express
-    restart: always
-    environment:
-      ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
-      ME_CONFIG_BASICAUTH: true
-      ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
-      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASS}
-    ports:
-      - "5675:8081"
-    depends_on:
-      - mongodb
+  # mongo-express:
+  #   image: mongo-express
+  #   container_name: mongo-express
+  #   restart: always
+  #   environment:
+  #     ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASS_ENC}@${MONGODB_HOST}
+  #     ME_CONFIG_BASICAUTH: true
+  #     ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
+  #     ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASS}
+  #   ports:
+  #     - "5675:8081"
+  #   depends_on:
+  #     - mongodb
 
-  rabbitmq_health_check:
-    image: appropriate/curl
-    container_name: rabbitmq_health_check
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "curl",
-          "-f",
-          "http://${RABBITMQ_HOST}/api/overview",
-          "-u",
-          "${RABBITMQ_USER}:${RABBITMQ_PASS}",
-        ]
-      interval: 1m30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-      start_interval: 5s
+  # rabbitmq_health_check:
+  #   image: appropriate/curl
+  #   container_name: rabbitmq_health_check
+  #   healthcheck:
+  #     test:
+  #       [
+  #         "CMD",
+  #         "curl",
+  #         "-f",
+  #         "http://${RABBITMQ_HOST}/api/overview",
+  #         "-u",
+  #         "${RABBITMQ_USER}:${RABBITMQ_PASS}",
+  #       ]
+  #     interval: 1m30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 40s
+  #     start_interval: 5s
 
 configs:
   rabbit_config:
