@@ -18,70 +18,238 @@ services:
   #    command: uv run --frozen --no-sync -m api.call_remote_server --model_dir ./ckpts
 
   comfyui-dev:
-    image: comfyui:latest
+    image: comfyui-ins:latest
     container_name: comfyui-dev
     stdin_open: true # 对应 -i
-    tty: true # 对应 -t
+    tty: true        # 对应 -t
     ports:
       - "8188:8188"
     volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
       - ./sharedata:/app/sharedata:ro
       - /Data01/DockerData/comfyui/models:/workspace/models:ro
       - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
       - ./.env:/app/.env
-      - /root/comfyui/user:/workspace/user
-      - /root/comfyui/input:/workspace/input
-      - /root/comfyui/output:/workspace/output
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
     environment:
       - NVIDIA_VISIBLE_DEVICES=0 # 指定使用 0 号 GPU
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header --multi-user --user-directory /workspace/user"
+      ]
     deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
-              count: 1
+              device_ids: ['6']
               capabilities: [gpu]
 
-  #  ai-taskserver-node-0:
-  #    image: ai-taskserver:latest
-  #    container_name: ai_taskserver_node_0
-  #    restart: always
-  #    volumes:
-  #      - ./fscaches:/tmp/aicenter/fscaches
-  #      - ./sessions:/tmp/aicenter/sessions
-  #      - ./gradio:/tmp/gradio
-  #      - ./sharedata:/app/sharedata:ro
-  #    configs:
-  #      - source: env_config
-  #        target: /app/.env
-  #      - source: env_video_config
-  #        target: /app/.env_extra
-  #    environment:
-  #      AI_NODE_CONFIG__GPU_INDEX: 0
-  #    networks:
-  #      - default
-  #      - ai_node
-  #    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-  #      #depends_on:
-  #      #  rabbitmq_health_check:
-  #      #    condition: service_healthy
+  comfyui-dev1:
+    image: comfyui-ins:latest
+    container_name: comfyui-dev1
+    stdin_open: true # 对应 -i
+    tty: true        # 对应 -t
+    ports:
+      - "8288:8188"
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+      ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['7']
+              capabilities: [gpu]
+  
+  comfyui-dev2:
+    image: comfyui-ins:latest
+    container_name: comfyui-dev2
+    stdin_open: true # 对应 -i
+    tty: true        # 对应 -t
+    ports:
+      - "8388:8188"
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+      ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['2']
+              capabilities: [gpu]
+  
+  comfyui-dev3:
+    image: comfyui-ins:latest
+    container_name: comfyui-dev3
+    stdin_open: true # 对应 -i
+    tty: true        # 对应 -t
+    ports:
+      - "8488:8188"
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+      ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['3']
+              capabilities: [gpu]
+
+
+  comfyui-dev4:
+    image: comfyui-ins:latest
+    container_name: comfyui-dev4
+    stdin_open: true # 对应 -i
+    tty: true        # 对应 -t
+    ports:
+      - "8588:8188"
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+      ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['4']
+              capabilities: [gpu]
+     
+                
+  comfyui-dev5:
+    image: comfyui-ins:latest
+    container_name: comfyui-dev5
+    stdin_open: true # 对应 -i
+    tty: true        # 对应 -t
+    ports:
+      - "8688:8188"
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+      - /Data01/DockerData/comfyui/models:/workspace/models:ro
+      - /Data01/DockerData/argos-translate:/root/.local/cache/argos-translate:ro
+      - ./.env:/app/.env
+      - /Data01/comfyui/user:/workspace/user
+      - /Data01/comfyui/input:/workspace/input
+      - /Data01/comfyui/output:/workspace/output
+    command:
+      [
+        "bash",
+        "-c",
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header "
+      ]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['5']
+              capabilities: [gpu]
+
+  ai-taskserver-node-0:
+    image: ai-taskserver:latest
+    container_name: ai_taskserver_node_0
+    restart: always
+    volumes:
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
+      - ./sharedata:/app/sharedata:ro
+    configs:
+      - source: env_config
+        target: /app/.env
+      - source: env_full_config
+        target: /app/.env_extra
+    environment:
+      AI_NODE_CONFIG__GPU_INDEX: 0
+    networks:
+      - default
+      - ai_node
+    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+    # depends_on:
+    #  rabbitmq_health_check:
+    #    condition: service_healthy
 
   ai-taskserver-node-1:
     image: ai-taskserver:latest
     container_name: ai_taskserver_node_1
     restart: always
     volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
+      - /Data01/fscaches:/tmp/aicenter/fscaches
+      - /Data01/sessions:/tmp/aicenter/sessions
+      - /Data01/gradio:/tmp/gradio
       - ./sharedata:/app/sharedata:ro
     configs:
       - source: env_config
         target: /app/.env
-      - source: env_video_config
+      - source: env_full_config
         target: /app/.env_extra
     environment:
       AI_NODE_CONFIG__GPU_INDEX: 1
@@ -93,149 +261,149 @@ services:
     #   rabbitmq_health_check:
     #     condition: service_healthy
 
-  ai-taskserver-node-2:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_2
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_video_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 2
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-2:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_2
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_image_video_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 2
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
-  ai-taskserver-node-3:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_3
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_video_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 3
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-3:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_3
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_image_video_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 3
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
-  ai-taskserver-node-4:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_4
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_image_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 4
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-4:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_4
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_image_video_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 4
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
-  ai-taskserver-node-5:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_5
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_image_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 5
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-5:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_5
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_image_video_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 5
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
-  ai-taskserver-node-6:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_6
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_image_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 6
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-6:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_6
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_image_video_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 6
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
-  ai-taskserver-node-7:
-    image: ai-taskserver:latest
-    container_name: ai_taskserver_node_7
-    restart: always
-    volumes:
-      - ./fscaches:/tmp/aicenter/fscaches
-      - ./sessions:/tmp/aicenter/sessions
-      - ./gradio:/tmp/gradio
-      - ./sharedata:/app/sharedata:ro
-    configs:
-      - source: env_config
-        target: /app/.env
-      - source: env_audio_config
-        target: /app/.env_extra
-    environment:
-      AI_NODE_CONFIG__GPU_INDEX: 7
-    networks:
-      - default
-      - ai_node
-    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
-    # depends_on:
-    #   rabbitmq_health_check:
-    #     condition: service_healthy
+#  ai-taskserver-node-7:
+#    image: ai-taskserver:latest
+#    container_name: ai_taskserver_node_7
+#    restart: always
+#    volumes:
+#      - /Data01/fscaches:/tmp/aicenter/fscaches
+#      - /Data01/sessions:/tmp/aicenter/sessions
+#      - /Data01/gradio:/tmp/gradio
+#      - ./sharedata:/app/sharedata:ro
+#    configs:
+#      - source: env_config
+#        target: /app/.env
+#      - source: env_audio_config
+#        target: /app/.env_extra
+#    environment:
+#      AI_NODE_CONFIG__GPU_INDEX: 7
+#    networks:
+#      - default
+#      - ai_node
+#    command: ["bash", "-c", "uv run --no-sync  -m node.main"]
+#    # depends_on:
+#    #   rabbitmq_health_check:
+#    #     condition: service_healthy
 
   # rabbitmq_health_check:
   #   image: appropriate/curl
@@ -265,6 +433,10 @@ configs:
     file: ./.env_image
   env_audio_config:
     file: ./.env_audio
+  env_image_video_config:
+    file: ./.env_image_video
+  env_full_config:
+    file: ./.env_full
 
 networks:
   ai_node:
