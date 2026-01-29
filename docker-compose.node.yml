@@ -41,7 +41,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header --multi-user --user-directory /workspace/user"
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header --multi-user --user-directory /workspace/user --max-upload-size 520"
       ]
     deploy:
       resources:
@@ -73,7 +73,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user --max-upload-size 520"
       ]
     deploy:
       resources:
@@ -105,7 +105,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user --max-upload-size 520"
       ]
     deploy:
       resources:
@@ -137,7 +137,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user --max-upload-size 520"
       ]
     deploy:
       resources:
@@ -170,7 +170,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user"
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header  --multi-user --user-directory /workspace/user --max-upload-size 520"
       ]
     deploy:
       resources:
@@ -203,7 +203,7 @@ services:
       [
         "bash",
         "-c",
-        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header "
+        "uv run --no-sync -- python -Xfrozen_modules=off main.py --listen 0.0.0.0 --disable-auto-launch --normalvram --enable-cors-header --max-upload-size 520 "
       ]
     deploy:
       resources:
